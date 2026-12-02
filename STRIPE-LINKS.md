@@ -201,7 +201,7 @@ field. **Entry numbers still have to be watched manually.**
 
 ### Field sizes, for reference
 
-November 2026 **42** · March Mini **20** ·
+November 2026 **42** · March Mini **uncapped** (Harry, 2 Dec 2026; was 20) ·
 May Open **30** · December Depth Camp **9** · Matt Hill camp 16-payment link cap.
 
 The 42 is not currently stated anywhere on the site — the other three

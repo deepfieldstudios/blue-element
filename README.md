@@ -176,7 +176,7 @@ grown further pages (event pages, `plan-your-trip`, `host-with-us`, `enquire`, `
 |---|---|---|---|---|
 | Nov AIDA | `comp-nov-aida` | WR | $850 | 44 |
 | Nov CMAS Invitational | `comp-nov-cmas` | NR | $600 | 12 |
-| March Mini AIDA | `comp-mar-aida` | NR | $600 | 20 |
+| March Mini AIDA | `comp-mar-aida` | NR | $600 | none (uncapped, Harry 2 Dec 2026; was 20) |
 | May Open (CMAS & AIDA) | `comp-may-open` | WR | $850 | 30 |
 
 - Nov CMAS and March Mini were raised **$500 → $600 on 2026-08-22**.
