@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Projects & Productions — Blue Element Freediving, Dominica</title>
+<meta name="description" content="Science expeditions, live broadcasts and brand shoots hosted on the Blue Element platform in Soufrière Bay, Dominica: a 145 m line, a professional safety team and warm, still water. Plan your production with us." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&amp;display=swap" />
+<link rel="stylesheet" href="site.css" />
+<!-- Icons & PWA -->
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon/favicon-16x16.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+<meta name="theme-color" content="#021b2e" />
+<link rel="canonical" href="https://blueelementstore.com/projects.html" />
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Blue Element Freediving" />
+<meta property="og:title" content="Projects & Productions — Blue Element Freediving, Dominica" />
+<meta property="og:description" content="Science expeditions, live broadcasts and brand shoots hosted on the Blue Element platform in Soufrière Bay, Dominica. Plan your production with us." />
+<meta property="og:url" content="https://blueelementstore.com/projects.html" />
+<meta property="og:image" content="https://blueelementstore.com/assets/media/og-default.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Blue Element Freediving — Soufrière, Dominica" />
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Projects & Productions — Blue Element Freediving, Dominica" />
+<meta name="twitter:description" content="Science expeditions, live broadcasts and brand shoots hosted on the Blue Element platform in Soufrière Bay, Dominica. Plan your production with us." />
+<meta name="twitter:image" content="https://blueelementstore.com/assets/media/og-default.jpg" />
+<style>
+/* ===== Projects page ===== */
+.page-hero-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pj-hero-ctas { margin-top: 34px; display: flex; gap: 14px; flex-wrap: wrap; justify-content: flex-start; }
+
+/* filter chips */
+.pj-filter { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 34px; }
+.pj-chip { font: 600 12px/1 var(--be-font-body); letter-spacing: .12em; text-transform: uppercase; padding: 11px 18px; border-radius: var(--be-radius-pill);
+  border: 1px solid var(--be-border-strong); background: rgba(255,255,255,.04); color: var(--be-sky-blue); cursor: pointer;
+  transition: background var(--be-dur) var(--be-ease-out), border-color var(--be-dur) var(--be-ease-out), color var(--be-dur) var(--be-ease-out); }
+.pj-chip:hover { border-color: var(--be-surface-teal); color: #fff; }
+.pj-chip.active { background: var(--be-teal); border-color: var(--be-teal); color: #fff; }
+
+/* shared card bits */
+.pj-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin: clamp(40px,5vw,64px) 0 20px; }
+.pj-group-head p { color: var(--be-sky-blue); font-size: 14.5px; margin: 0; }
+.pj-live { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(16px, 2vw, 28px); }
+.pj-locked { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: clamp(14px, 1.6vw, 22px); }
+.pj-card, .pj-flip { all: unset; box-sizing: border-box; position: relative; display: block; width: 100%; cursor: pointer; border-radius: var(--be-radius-lg); overflow: hidden;
+  color: #fff; text-align: left; background: var(--be-ink); box-shadow: var(--be-shadow-lg); isolation: isolate; }
+.pj-card { aspect-ratio: 4 / 3; }
+.pj-card[hidden], .pj-lock[hidden], [data-group][hidden] { display: none !important; }
+.pj-card:focus-visible, .pj-flip:focus-visible, .pj-svc:focus-visible, .pj-facade:focus-visible { outline: 3px solid var(--be-surface-teal); outline-offset: 3px; }
+.pj-poster { position: absolute; inset: 0; z-index: -2; }
+.pj-poster img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.02); transition: transform 1.2s var(--be-ease-out), filter var(--be-dur-slow) var(--be-ease-out); }
+.pj-card:hover .pj-poster img { transform: scale(1.07); }
+.pj-shade { position: absolute; inset: 0; z-index: -1; background:
+  linear-gradient(180deg, rgba(2,27,46,.55) 0%, rgba(2,27,46,0) 26%, rgba(2,27,46,.3) 44%, rgba(2,27,46,.9) 68%, rgba(2,27,46,.97) 100%); }
+.pj-top { position: absolute; top: 18px; left: 18px; right: 18px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pj-tag { display: inline-flex; align-items: center; gap: 7px; font: 600 10.5px/1 var(--be-font-body); letter-spacing: .16em; text-transform: uppercase;
+  padding: 8px 12px; border-radius: var(--be-radius-pill); background: rgba(2,27,46,.55); border: 1px solid var(--be-border-strong); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.pj-tag svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.pj-when { font: 600 11px/1 var(--be-font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--be-sky-blue); text-shadow: 0 1px 10px rgba(2,27,46,.8); }
+.pj-body { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(18px, 2.2vw, 30px); display: flex; flex-direction: column; gap: 8px; }
+.pj-client { font: 600 11px/1.3 var(--be-font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--be-surface-teal); }
+.pj-card .pj-client { color: var(--be-sky-100); text-shadow: 0 1px 12px rgba(2,27,46,.95); }
+.pj-title { font-family: var(--be-font-display); font-stretch: var(--be-width-display); font-weight: var(--be-w-display); text-transform: uppercase;
+  letter-spacing: .04em; line-height: 1.08; font-size: clamp(22px, 2.3vw, 32px); }
+.pj-blurb { color: var(--be-sky-blue); font-size: 15px; line-height: 1.55; max-width: 52ch; }
+.pj-foot { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--be-border); }
+.pj-depth { font-family: var(--be-font-impact); font-stretch: var(--be-width-impact); font-weight: var(--be-w-impact); text-transform: uppercase; font-size: 15px; letter-spacing: .06em; }
+.pj-open { font: 600 12px/1 var(--be-font-body); letter-spacing: .15em; text-transform: uppercase; color: #fff; white-space: nowrap; }
+.pj-open .arrow { display: inline-block; transition: transform var(--be-dur) var(--be-ease-out); }
+.pj-card:hover .pj-open .arrow, .pj-lock.flipped .pj-open .arrow { transform: translateX(5px); }
+
+/* play button */
+.pj-play { position: absolute; top: 34%; left: 50%; width: 76px; height: 76px; margin: -38px 0 0 -38px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  transition: transform var(--be-dur) var(--be-ease-out), background var(--be-dur) var(--be-ease-out); }
+.pj-play span { border-left: 19px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 6px; }
+.pj-play::after { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 1px solid rgba(255,255,255,.5); animation: pj-ping 2.6s var(--be-ease-out) infinite; }
+@keyframes pj-ping { 0% { transform: scale(1); opacity: .8; } 80%, 100% { transform: scale(1.7); opacity: 0; } }
+.pj-card:hover .pj-play { transform: scale(1.1); background: rgba(32,125,146,.55); }
+
+/* embargoed cards: flip */
+.pj-flip { aspect-ratio: 4 / 4.4; background: transparent; box-shadow: none; overflow: visible; perspective: 1400px; }
+.pj-face { position: absolute; inset: 0; border-radius: var(--be-radius-lg); overflow: hidden; isolation: isolate; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  transition: transform .8s var(--be-ease-out); box-shadow: var(--be-shadow-lg); background: var(--be-ink); }
+.pj-back { transform: rotateY(180deg); background: linear-gradient(160deg, var(--be-deep) 0%, var(--be-abyss) 100%); border: 1px solid var(--be-border); }
+/* Chrome lets blurred children leak through backface-visibility, so each face is also hidden outright at the half-turn */
+.pj-front { transition: transform .8s var(--be-ease-out), visibility 0s linear .2s; }
+.pj-back { visibility: hidden; transition: transform .8s var(--be-ease-out), visibility 0s linear .2s; }
+.pj-lock.flipped .pj-front { transform: rotateY(-180deg); visibility: hidden; }
+.pj-lock.flipped .pj-back { transform: rotateY(0deg); visibility: visible; }
+.pj-lock .pj-tag { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(2,27,46,.7); }
+.pj-front .pj-poster img { filter: blur(14px) saturate(.7) brightness(.7); transform: scale(1.15); }
+.pj-lock:hover .pj-front .pj-poster img { filter: blur(10px) saturate(.8) brightness(.8); }
+.pj-tag-lock { color: var(--be-sky-blue); }
+.pj-redact { display: flex; flex-direction: column; gap: 9px; margin: 6px 0 4px; }
+.pj-redact i { display: block; height: 20px; border-radius: 3px; background: linear-gradient(90deg, #0b1b28 0%, #16384f 45%, #0b1b28 90%); background-size: 220% 100%; animation: pj-shimmer 3.2s linear infinite; }
+@keyframes pj-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.pj-lock .pj-blurb { font-size: 14px; }
+.pj-back-in { position: absolute; inset: 0; padding: clamp(20px, 2.2vw, 30px); display: flex; flex-direction: column; justify-content: flex-end; gap: 12px; }
+.pj-back-in .pj-tag { align-self: flex-start; margin-bottom: auto; }
+.pj-back-in .pj-title { font-size: clamp(20px, 1.9vw, 26px); }
+.pj-back-in .pj-open { color: var(--be-surface-teal); margin-top: 6px; }
+
+/* case file dialog */
+html.pj-locked { overflow: hidden; }
+.pj-case { width: min(1180px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 1px solid var(--be-border); border-radius: var(--be-radius-lg);
+  background: var(--be-abyss); color: #fff; box-shadow: 0 40px 120px rgba(0,0,0,.6); overflow: auto; overscroll-behavior: contain; }
+.pj-case::backdrop { background: rgba(2,12,20,.78); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.pj-case[open] { animation: pj-in .45s var(--be-ease-out); }
+@keyframes pj-in { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+.pj-case-in { position: relative; display: grid; grid-template-columns: 1.35fr 1fr; }
+.pj-close { position: absolute; top: 12px; right: 12px; z-index: 3; width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--be-border-strong);
+  background: rgba(2,27,46,.7); color: #fff; font-size: 24px; line-height: 1; cursor: pointer; backdrop-filter: blur(6px); }
+.pj-close:hover { background: var(--be-teal); }
+.pj-case-media { padding: clamp(16px, 2vw, 28px); background: #000c14; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+.pj-screen { position: relative; aspect-ratio: 16 / 9; border-radius: var(--be-radius-md); overflow: hidden; background: #000; }
+.pj-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.pj-facade { all: unset; position: absolute; inset: 0; cursor: pointer; display: block; }
+.pj-facade img { width: 100%; height: 100%; object-fit: cover; }
+.pj-facade .pj-play { top: 50%; margin-top: -38px; }
+.pj-facade:hover .pj-play { transform: scale(1.1); background: rgba(32,125,146,.6); }
+.pj-tabs { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-right: 48px; }
+.pj-tabs::-webkit-scrollbar { display: none; }
+.pj-tabbtn { flex: none; font: 600 11.5px/1 var(--be-font-body); letter-spacing: .12em; text-transform: uppercase; padding: 10px 14px; border-radius: var(--be-radius-pill);
+  border: 1px solid var(--be-border-strong); background: transparent; color: var(--be-sky-blue); cursor: pointer; }
+.pj-tabbtn:hover { color: #fff; border-color: var(--be-surface-teal); }
+.pj-tabbtn.active { background: var(--be-teal); border-color: var(--be-teal); color: #fff; }
+.pj-yt { align-self: flex-start; font: 600 12px/1 var(--be-font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--be-surface-teal); }
+.pj-yt:hover { color: #fff; }
+.pj-case-text { padding: clamp(22px, 3vw, 40px); padding-top: clamp(56px, 5vw, 64px); }
+.pj-case-text h2 { font-family: var(--be-font-display); font-stretch: var(--be-width-display); font-weight: var(--be-w-display); text-transform: uppercase;
+  letter-spacing: .05em; line-height: 1.08; font-size: clamp(24px, 2.6vw, 34px); margin-top: 14px; }
+.pj-case-client { color: var(--be-surface-teal); font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; margin-top: 10px !important; }
+.pj-case-p { color: var(--be-sky-blue); font-size: 15.5px; line-height: 1.7; margin-top: 16px !important; }
+.pj-case-h { margin-top: 26px !important; font: 600 11px/1 var(--be-font-body); letter-spacing: .18em; text-transform: uppercase; color: #fff; }
+.pj-provided { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.pj-provided li { font-size: 13px; padding: 7px 12px; border-radius: var(--be-radius-pill); background: var(--be-panel-light); border: 1px solid var(--be-border); }
+.pj-facts { margin: 24px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--be-border); border: 1px solid var(--be-border); border-radius: var(--be-radius-sm); overflow: hidden; }
+.pj-facts div { background: var(--be-abyss); padding: 12px 14px; }
+.pj-facts dt { font: 600 10px/1 var(--be-font-body); letter-spacing: .16em; text-transform: uppercase; color: var(--be-surface-teal); }
+.pj-facts dd { margin: 6px 0 0; font-size: 14px; }
+.pj-case-cta { margin-top: 26px; }
+
+/* production brief */
+.pj-plan { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(28px, 4vw, 56px); align-items: start; margin-top: clamp(32px, 4vw, 52px); }
+.pj-services { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 12px; }
+.pj-svc { all: unset; box-sizing: border-box; cursor: pointer; position: relative; display: flex; flex-direction: column; gap: 8px; padding: 18px 16px 16px; border-radius: var(--be-radius-md);
+  background: #fff; border: 1px solid var(--be-border-ink); color: var(--be-text);
+  transition: border-color var(--be-dur) var(--be-ease-out), box-shadow var(--be-dur) var(--be-ease-out), transform var(--be-dur-fast) var(--be-ease-out), background var(--be-dur) var(--be-ease-out); }
+.pj-svc:hover { border-color: rgba(32,125,146,.5); box-shadow: var(--be-shadow-sm); transform: translateY(-2px); }
+.pj-svc[aria-pressed="true"] { background: var(--be-sky-50); border-color: var(--be-teal); box-shadow: inset 0 0 0 1px var(--be-teal); }
+.pj-svc-ic { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: var(--be-sky-50); color: var(--be-ocean-blue); transition: background var(--be-dur), color var(--be-dur); }
+.pj-svc[aria-pressed="true"] .pj-svc-ic { background: var(--be-teal); color: #fff; }
+.pj-svc-ic svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.pj-svc-t { font-weight: 700; font-size: 15px; color: var(--be-ocean-blue); line-height: 1.25; }
+.pj-svc-s { font-size: 13px; line-height: 1.5; color: var(--be-text-soft); }
+.pj-svc-add { margin-top: auto; padding-top: 6px; font: 600 11px/1 var(--be-font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--be-teal); }
+.pj-svc-add .tick { display: none; }
+.pj-svc[aria-pressed="true"] .pj-svc-add .plus { display: none; }
+.pj-svc[aria-pressed="true"] .pj-svc-add .tick { display: inline; }
+
+.pj-brief { position: sticky; top: calc(var(--header-h) + 12px); background: var(--be-abyss); color: #fff; border-radius: var(--be-radius-lg); padding: clamp(22px, 2.6vw, 32px); box-shadow: var(--be-shadow-lg); }
+.pj-brief h3 { font-family: var(--be-font-display); font-stretch: var(--be-width-display); font-weight: var(--be-w-display); text-transform: uppercase; letter-spacing: .06em; font-size: 22px; }
+.pj-brief-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.pj-count { font: 600 11px/1 var(--be-font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--be-surface-teal); }
+.pj-picked { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pj-picked li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14px; padding: 9px 12px; border-radius: var(--be-radius-sm); background: var(--be-panel-light); border: 1px solid var(--be-border); }
+.pj-picked li.empty { color: var(--be-sky-blue); background: transparent; border-style: dashed; font-size: 13.5px; line-height: 1.5; }
+.pj-picked button { all: unset; cursor: pointer; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; color: var(--be-sky-blue); font-size: 18px; }
+.pj-picked button:hover { background: rgba(255,255,255,.12); color: #fff; }
+.pj-form { margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pj-form label { display: flex; flex-direction: column; gap: 6px; font: 600 10.5px/1 var(--be-font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--be-sky-blue); }
+.pj-form .full { grid-column: 1 / -1; }
+.pj-form input, .pj-form select, .pj-form textarea { font: 400 15px/1.4 var(--be-font-body); letter-spacing: 0; text-transform: none; color: #fff; background: rgba(255,255,255,.06);
+  border: 1px solid var(--be-border-strong); border-radius: var(--be-radius-sm); padding: 11px 12px; width: 100%; box-sizing: border-box; }
+.pj-form select option { color: #000; }
+.pj-form textarea { min-height: 84px; resize: vertical; }
+.pj-form input:focus, .pj-form select:focus, .pj-form textarea:focus { outline: none; border-color: var(--be-surface-teal); box-shadow: 0 0 0 3px rgba(42,147,168,.25); }
+.pj-actions { grid-column: 1 / -1; display: flex; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
+.pj-actions .btn { flex: 1 1 auto; }
+.pj-note { grid-column: 1 / -1; font-size: 12.5px; color: var(--be-sky-blue); line-height: 1.55; }
+.pj-note a { color: var(--be-surface-teal); }
+.pj-done { grid-column: 1 / -1; font-size: 13.5px; line-height: 1.55; padding: 12px 14px; border-radius: var(--be-radius-sm); background: rgba(147,159,66,.16); border: 1px solid rgba(147,159,66,.45); }
+
+@media (max-width: 1024px) {
+  .pj-plan { grid-template-columns: 1fr; }
+  .pj-brief { position: static; }
+  .pj-case-in { grid-template-columns: 1fr; }
+  .pj-case-text { padding-top: clamp(22px, 3vw, 40px); }
+}
+@media (max-width: 880px) {
+  .pj-live { grid-template-columns: 1fr; }
+  .pj-locked { grid-template-columns: 1fr 1fr; }
+  .pj-services { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .pj-card { aspect-ratio: 4 / 5; }
+  .pj-locked { grid-template-columns: 1fr; }
+  .pj-flip { aspect-ratio: 4 / 3.6; }
+  .pj-services { grid-template-columns: 1fr; }
+  .pj-svc { display: grid; grid-template-columns: 38px 1fr; column-gap: 14px; row-gap: 4px; }
+  .pj-svc-ic { grid-row: span 3; }
+  .pj-form { grid-template-columns: 1fr; }
+  .pj-facts { grid-template-columns: 1fr; }
+  .pj-hero-ctas .btn { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pj-play::after, .pj-redact i { animation: none; }
+  .pj-face, .pj-poster img, .pj-case[open] { transition: none; animation: none; }
+}
+</style>
+</head>
+<body data-page="projects">
+
+<!-- ============================== PAGE HERO ============================== -->
+<section class="page-hero" data-screen-label="Projects — Hero" style="min-height:clamp(600px,92vh,960px);">
+  <div class="page-hero-media">
+    <video id="heroImg" autoplay muted loop playsinline preload="metadata" poster="assets/media/projects/platform-loop.jpg" aria-hidden="true">
+      <source src="assets/media/projects/platform-loop.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="page-hero-inner">
+    <div class="container">
+      <nav class="breadcrumb reveal"><a href="index.html">Home</a> <span class="sep">/</span> Projects</nav>
+      <h1 class="reveal d1">Made in<br />Soufrière Bay</h1>
+      <p class="ph-sub reveal d2">Science expeditions, live broadcasts and brand shoots run from our platform, with our safety team and the calmest deep water in the Caribbean. Here’s some of the work we’ve hosted.</p>
+      <div class="ph-meta reveal d2">
+        <div class="mi"><span class="v">145 m</span><span class="l">Sonar-tracked line</span></div>
+        <div class="mi"><span class="v">2</span><span class="l">Counter-ballasted platforms</span></div>
+        <div class="mi"><span class="v">28 °C</span><span class="l">No current</span></div>
+        <div class="mi"><span class="v">20–30 m</span><span class="l">Visibility</span></div>
+      </div>
+      <div class="pj-hero-ctas hero-ctas reveal d3">
+        <a class="btn btn-teal btn-lg" href="#brief">Plan a production</a>
+        <a class="btn btn-ghost-light btn-lg" href="#work">See the work</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== THE WORK ============================== -->
+<section class="section bg-deep" id="work" data-screen-label="Projects — Work">
+  <div class="container-wide">
+    <div class="section-head reveal">
+      <p class="eyebrow on-dark">The work</p>
+      <h2 class="display">Hosted on our line.</h2>
+      <p class="lead on-dark">From blood samples at 80 metres to a live world-record broadcast. Here’s what we’ve helped make, and a few things we can’t show you yet.</p>
+    </div>
+
+    <div class="pj-filter reveal" role="group" aria-label="Filter projects">
+      <button type="button" class="pj-chip active" aria-pressed="true" data-filter="all">All</button>
+      <button type="button" class="pj-chip" aria-pressed="false" data-filter="science">Science</button>
+      <button type="button" class="pj-chip" aria-pressed="false" data-filter="broadcast">Broadcast</button>
+      <button type="button" class="pj-chip" aria-pressed="false" data-filter="film">Film &amp; campaigns</button>
+    </div>
+
+    <div data-group>
+      <div class="pj-group-head reveal"><p class="eyebrow on-dark">Out now</p><p>Tap a project to open the case file and watch.</p></div>
+      <div class="pj-live" id="pjLive"></div>
+    </div>
+
+    <div data-group>
+      <div class="pj-group-head reveal"><p class="eyebrow on-dark">Under wraps</p><p>Shot here, not out yet. They go up the day they launch.</p></div>
+      <div class="pj-locked" id="pjLocked"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== PLAN A PRODUCTION ============================== -->
+<section class="section bg-light" id="brief" data-screen-label="Projects — Brief">
+  <div class="container-wide">
+    <div class="section-head reveal">
+      <p class="eyebrow">Plan a production</p>
+      <h2 class="display">Bring your crew. We’ll run the water.</h2>
+      <p class="lead">Pick what you need and send us a brief. We’ll come back with dates and a quote. Everything is optional, and if it isn’t listed, ask.</p>
+    </div>
+
+    <div class="pj-plan">
+      <div class="pj-services reveal" id="pjServices" aria-label="Services you can add to your brief"></div>
+
+      <aside class="pj-brief reveal d1" aria-labelledby="pjBriefTitle">
+        <div class="pj-brief-top"><h3 id="pjBriefTitle">Your brief</h3><span class="pj-count" id="pjCount" aria-live="polite">Nothing yet</span></div>
+        <ul class="pj-picked" id="pjPicked"></ul>
+        <form class="pj-form" id="pjForm" novalidate>
+          <label>Your name<input id="pjName" name="name" autocomplete="name" required /></label>
+          <label>Email<input id="pjEmail" name="email" type="email" autocomplete="email" required /></label>
+          <label>Company / production<input id="pjCompany" name="company" autocomplete="organization" /></label>
+          <label>Type
+            <select id="pjType" name="type">
+              <option value="">Choose one</option>
+              <option>Film or TV</option>
+              <option>Commercial or campaign</option>
+              <option>Stills</option>
+              <option>Science or research</option>
+              <option>Live event or broadcast</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Dates<input id="pjDates" name="dates" placeholder="e.g. 2–6 March 2027" /></label>
+          <label>Crew size<input id="pjCrew" name="crew" inputmode="numeric" placeholder="e.g. 8" /></label>
+          <label class="full">How deep?
+            <select id="pjDepth" name="depth">
+              <option value="">Not sure yet</option>
+              <option>Surface to 20 m</option>
+              <option>20 to 60 m</option>
+              <option>Deeper than 60 m</option>
+            </select>
+          </label>
+          <label class="full">Anything else?<textarea id="pjNotes" name="notes" placeholder="The idea, the shots, the people in the water"></textarea></label>
+          <div class="pj-actions">
+            <button type="submit" class="btn btn-teal">Send brief</button>
+            <a class="btn btn-ghost-light" id="pjWhatsApp" href="https://wa.me/447554739347" target="_blank" rel="noopener">WhatsApp us</a>
+          </div>
+          <p class="pj-done" id="pjDone" hidden>Your email app should open with the brief written out. Just hit send. Prefer WhatsApp? Use the button above.</p>
+          <p class="pj-note">Sending a brief costs nothing. Or email <a href="mailto:blueelementfreediving@gmail.com">blueelementfreediving@gmail.com</a>.</p>
+        </form>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<dialog class="pj-case" id="pjCase" aria-labelledby="pjCaseTitle"><div class="pj-case-in"></div></dialog>
+
+<script src="chrome.js" defer></script>
+<script src="projects.js" defer></script>
+</body>
+</html>
