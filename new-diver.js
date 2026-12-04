@@ -224,7 +224,8 @@
     ev.preventDefault();
     if (sending) return;
     clearBad(); errBox.hidden = true;
-    if (el('company').value) return;
+    // anti-spam field: no name, so phone autofill can't fill it and it is never sent (was name="company": Chrome filled it and Submit did nothing, 4 Dec 2026)
+    if (el('ndHp').value) return;
     var r = validate(false);
     if (r.errs.length) {
       showErrors(r.errs);
