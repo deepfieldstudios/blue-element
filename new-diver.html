@@ -132,6 +132,20 @@
   .nd-errors[hidden]{display:none;}
   .nd-errors ul{margin:6px 0 0;padding-left:18px;}
   .nd-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
+  /* what they'd like to do (tick-boxes as chips) */
+  .nd-plans{margin-top:22px;gap:6px;}
+  .nd-plabel{font-family:var(--be-font-body);font-weight:600;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--be-steel-navy);}
+  .nd-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px;}
+  .nd-plans .nd-chip{position:relative;cursor:pointer;text-transform:none;letter-spacing:0;font-weight:400;font-size:14px;}
+  .nd-chip input{position:absolute;opacity:0;width:1px;height:1px;}
+  .nd-chip span{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;border:1px solid var(--be-sky-100);border-radius:999px;background:#fff;font-size:14px;line-height:1.25;color:var(--be-text);transition:border-color .15s,background .15s;}
+  .nd-chip span::before{content:"";width:16px;height:16px;flex:none;border-radius:5px;border:1.5px solid var(--be-sky-100);background:#fff;}
+  .nd-chip input:checked + span{border-color:var(--be-teal);background:rgba(42,147,168,.08);color:var(--be-ocean-blue);}
+  .nd-chip input:checked + span::before{background:var(--be-teal);border-color:var(--be-teal);box-shadow:inset 0 0 0 3px #fff;}
+  .nd-chip input:focus-visible + span{outline:2px solid var(--be-teal);outline-offset:2px;}
+  .nd-plans.is-bad .nd-chip span{border-color:#9a2b2b;}
+  .nd-plans.is-bad .nd-plabel{color:#9a2b2b;}
+  .nd-else textarea{min-height:64px;}
   .nd-done{display:none;padding:44px 32px;text-align:center;}
   .nd-card.is-done form{display:none;}
   .nd-card.is-done .nd-done{display:block;}
@@ -179,7 +193,7 @@
       <div class="nd-ready">
         <h2>Have these handy · about&nbsp;5&nbsp;minutes</h2>
         <ul>
-          <li>The date you arrive in Dominica.</li>
+          <li>The date you arrive in Dominica, and the date you leave if you know it.</li>
           <li>Your dive insurance and any freediving certificate, if you have them. Both are optional.</li>
           <li>A finger or a mouse to sign with. If you're under 18, a parent or guardian signs too.</li>
           <li>When you're done, you get the link to our WhatsApp group, where training sessions are arranged.</li>
@@ -190,23 +204,36 @@
         <form id="ndForm" novalidate>
           <input class="nd-hp" type="text" id="ndHp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input type="hidden" name="for" value="" />
+          <input type="hidden" name="form_v" value="2" />
 
           <!-- 01 You -->
           <fieldset class="nd-sec">
             <div class="nd-head"><span class="nd-num">01</span><h2>You</h2></div>
-            <p class="nd-intro">How we reach you, and when you land.</p>
+            <p class="nd-intro">How we reach you, when you're here, and what you'd like to do.</p>
             <div class="nd-row">
               <div class="ci-field"><label for="fName">Full name</label><input id="fName" name="name" type="text" autocomplete="name" /><p class="nd-help">First name and surname.</p></div>
               <div class="ci-field"><label for="fEmail">Email</label><input id="fEmail" name="email" type="email" autocomplete="email" /></div>
             </div>
             <div class="nd-row">
               <div class="ci-field"><label for="fWhatsapp">WhatsApp number</label><input id="fWhatsapp" name="whatsapp" type="tel" autocomplete="tel" placeholder="+1 767 …" /><p class="nd-help">With the country code. This is how we'll message you.</p></div>
-              <div class="ci-field"><label for="fArrive">Arrival date in Dominica</label><input id="fArrive" name="arrival_date" type="date" /></div>
+              <div class="ci-field"><label for="fDob">Date of birth</label><input id="fDob" name="dob" type="date" autocomplete="bday" /><p class="nd-help">The AIDA medical statement asks for it.</p></div>
             </div>
             <div class="nd-row">
-              <div class="ci-field"><label for="fDob">Date of birth</label><input id="fDob" name="dob" type="date" autocomplete="bday" /><p class="nd-help">The AIDA medical statement asks for it.</p></div>
-              <div></div>
+              <div class="ci-field"><label for="fArrive">Arrival date in Dominica</label><input id="fArrive" name="arrival_date" type="date" /></div>
+              <div class="ci-field"><label for="fLeave">Leaving Dominica <span class="ci-opt">If you know</span></label><input id="fLeave" name="departure_date" type="date" /></div>
             </div>
+            <div class="ci-field nd-plans" role="group" aria-labelledby="ndPlansLabel">
+              <span class="nd-plabel" id="ndPlansLabel">What would you like to do with us?</span>
+              <p class="nd-help">Tick all that apply.</p>
+              <div class="nd-chips">
+                <label class="nd-chip"><input type="checkbox" name="plans" value="aida-course" /><span>AIDA course (AIDA 1–4)</span></label>
+                <label class="nd-chip"><input type="checkbox" name="plans" value="training" /><span>Training / autonomous sessions</span></label>
+                <label class="nd-chip"><input type="checkbox" name="plans" value="coaching" /><span>Coaching</span></label>
+                <label class="nd-chip"><input type="checkbox" name="plans" value="camp-event" /><span>Depth camp or event</span></label>
+                <label class="nd-chip"><input type="checkbox" name="plans" value="not-sure" /><span>Not sure yet</span></label>
+              </div>
+            </div>
+            <div class="ci-field nd-else"><label for="fPlansNote">Anything else? <span class="ci-opt">Optional</span></label><textarea id="fPlansNote" name="plans_note" rows="2" maxlength="500" placeholder="Depth goals, flexible dates, travelling with a friend…"></textarea></div>
           </fieldset>
 
           <!-- 02 Experience and insurance (optional) -->
@@ -395,7 +422,7 @@
   </div>
 </section>
 
-<script src="new-diver.js?v=20261126b"></script>
+<script src="new-diver.js?v=20261202"></script>
 <script src="chrome.js" defer></script>
 <script src="pages.js" defer></script>
 </body>

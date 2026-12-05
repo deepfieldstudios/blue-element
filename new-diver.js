@@ -8,7 +8,8 @@
    password-protected tracker at <worker>/admin.
 
    ?for=<product> (same slugs as onboarding.html) is recorded with the
-   submission. Built 26 Nov 2026.
+   submission. Built 26 Nov 2026. Leaving date (optional) and "What would
+   you like to do with us?" (tick at least one) added 2 Dec 2026.
    ============================================================ */
 (function () {
   var API = 'https://be-new-diver.deepfieldstudios.workers.dev';
@@ -47,12 +48,32 @@
 
   el('dob').max = today;
   el('arrival_date').min = new Date(nowAst.getTime() - 60 * 86400000).toISOString().slice(0, 10);
+  function daysBetween(a, b) { return Math.round((Date.parse(b + 'T00:00:00Z') - Date.parse(a + 'T00:00:00Z')) / 86400000); }
+  // the leaving date can't be before the arrival date
+  function syncLeave() { el('departure_date').min = /^\d{4}-\d{2}-\d{2}$/.test(v('arrival_date')) ? v('arrival_date') : el('arrival_date').min; }
+  el('arrival_date').addEventListener('change', syncLeave); el('arrival_date').addEventListener('input', syncLeave); syncLeave();
 
   // ?for=<product>
   try {
     var forParam = new URLSearchParams(location.search).get('for') || '';
     if (/^[a-z0-9-]{2,60}$/.test(forParam)) el('for').value = forParam;
   } catch (e) {}
+
+  /* ---------- what they'd like to do ---------- */
+  var planBoxes = [].slice.call(form.querySelectorAll('input[name="plans"]'));
+  function plans() { return planBoxes.filter(function (c) { return c.checked; }).map(function (c) { return c.value; }); }
+  // "Not sure yet" and the real choices exclude each other
+  planBoxes.forEach(function (c) {
+    c.addEventListener('change', function () {
+      if (!c.checked) return;
+      planBoxes.forEach(function (o) { if (o !== c && (c.value === 'not-sure' || o.value === 'not-sure')) o.checked = false; });
+      c.closest('.nd-plans').classList.remove('is-bad');
+    });
+  });
+  // arriving from a booking email (?for=<product>): tick what they bought
+  var PLAN_FOR = { 'course-freediver': 'aida-course', 'course-advanced': 'aida-course', 'course-master': 'aida-course', 'coaching-private': 'coaching', 'camp-week': 'camp-event', 'retreat-matt-hill': 'camp-event' };
+  var pre = PLAN_FOR[el('for').value] || (/^train-/.test(el('for').value) ? 'training' : '');
+  planBoxes.forEach(function (c) { if (c.value === pre) c.checked = true; });
 
   /* ---------- echo name / dates into the documents ---------- */
   function echo() {
@@ -160,6 +181,15 @@
     need(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')), 'A valid email address.', el('email'), 'you');
     need(v('whatsapp').replace(/\D/g, '').length >= 7, 'Your WhatsApp number, with the country code.', el('whatsapp'), 'you');
     need(/^\d{4}-\d{2}-\d{2}$/.test(v('arrival_date')), 'Your arrival date in Dominica.', el('arrival_date'), 'you');
+    var leave = v('departure_date');
+    if (leave) {
+      need(/^\d{4}-\d{2}-\d{2}$/.test(leave), 'Your leaving date, or leave it blank.', el('departure_date'), 'you');
+      if (/^\d{4}-\d{2}-\d{2}$/.test(leave) && /^\d{4}-\d{2}-\d{2}$/.test(v('arrival_date'))) {
+        need(leave >= v('arrival_date'), 'Your leaving date can\u2019t be before your arrival date.', el('departure_date'), 'you');
+        need(daysBetween(v('arrival_date'), leave) <= 366, 'Your leaving date is more than a year after you arrive. Check the year, or leave it blank.', el('departure_date'), 'you');
+      }
+    }
+    need(plans().length > 0, 'What you\u2019d like to do with us: tick at least one.', planBoxes[0], 'you');
     var age = ageOn(v('dob'), today);
     need(age !== null && age >= 5 && age <= 100 && v('dob') <= today, 'Your date of birth.', el('dob'), 'you');
 
