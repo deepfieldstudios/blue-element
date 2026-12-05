@@ -16,13 +16,15 @@
     if (api && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) API = api.replace(/\/$/, '');
   } catch (e) {}
   var ENDPOINT = API + '/api/submit';
-  var LS_FIELDS = 'be-athlete-info:fields', LS_TOKEN = 'be-athlete-info:draft';
+  // March 2027 keys, so a November 2026 browser draft doesn't refill the form
+  var LS_FIELDS = 'be-athlete-info:mar-2027:fields', LS_TOKEN = 'be-athlete-info:mar-2027:draft';
 
   var MAX = 10 * 1024 * 1024;
   var OK_EXT = /\.(pdf|jpe?g|png|heic|heif|webp)$/i;
-  var COMP_START = '2026-11-08';
-  var MED_MIN = '2025-11-10'; // within 12 months of the first competition day
-  var PB_MIN = '2026-08-08', PB_MAX = '2026-11-07';
+  // AIDA USA Nationals 2027 (5 Dec 2026): registration Thu 18 Mar, first dive day Fri 19 Mar
+  var COMP_START = '2027-03-18';
+  var MED_MIN = '2026-03-19'; // within 12 months of the first competition day
+  var PB_MIN = '2026-12-18', PB_MAX = '2027-03-17';
 
   var COUNTRIES = ['Afghanistan','Albania','Algeria','Andorra','Angola','Antigua and Barbuda','Argentina','Armenia','Australia','Austria','Azerbaijan','Bahamas','Bahrain','Bangladesh','Barbados','Belarus','Belgium','Belize','Benin','Bermuda','Bhutan','Bolivia','Bosnia and Herzegovina','Botswana','Brazil','British Virgin Islands','Brunei','Bulgaria','Burkina Faso','Burundi','Cambodia','Cameroon','Canada','Cape Verde','Cayman Islands','Central African Republic','Chad','Chile','China','Colombia','Comoros','Congo','Costa Rica','Croatia','Cuba','Curaçao','Cyprus','Czech Republic','DR Congo','Denmark','Djibouti','Dominica','Dominican Republic','Ecuador','Egypt','El Salvador','Equatorial Guinea','Eritrea','Estonia','Eswatini','Ethiopia','Fiji','Finland','France','French Polynesia','Gabon','Gambia','Georgia','Germany','Ghana','Greece','Grenada','Guadeloupe','Guatemala','Guinea','Guinea-Bissau','Guyana','Haiti','Honduras','Hong Kong','Hungary','Iceland','India','Indonesia','Iran','Iraq','Ireland','Israel','Italy','Ivory Coast','Jamaica','Japan','Jordan','Kazakhstan','Kenya','Kiribati','Kosovo','Kuwait','Kyrgyzstan','Laos','Latvia','Lebanon','Lesotho','Liberia','Libya','Liechtenstein','Lithuania','Luxembourg','Macau','Madagascar','Malawi','Malaysia','Maldives','Mali','Malta','Marshall Islands','Martinique','Mauritania','Mauritius','Mexico','Micronesia','Moldova','Monaco','Mongolia','Montenegro','Montserrat','Morocco','Mozambique','Myanmar','Namibia','Nauru','Nepal','Netherlands','New Caledonia','New Zealand','Nicaragua','Niger','Nigeria','North Korea','North Macedonia','Norway','Oman','Pakistan','Palau','Palestine','Panama','Papua New Guinea','Paraguay','Peru','Philippines','Poland','Portugal','Puerto Rico','Qatar','Romania','Russia','Rwanda','Saint Kitts and Nevis','Saint Lucia','Saint Vincent and the Grenadines','Samoa','San Marino','São Tomé and Príncipe','Saudi Arabia','Senegal','Serbia','Seychelles','Sierra Leone','Singapore','Sint Maarten','Slovakia','Slovenia','Solomon Islands','Somalia','South Africa','South Korea','South Sudan','Spain','Sri Lanka','Sudan','Suriname','Sweden','Switzerland','Syria','Taiwan','Tajikistan','Tanzania','Thailand','Timor-Leste','Togo','Tonga','Trinidad and Tobago','Tunisia','Turkey','Turkmenistan','Turks and Caicos Islands','Tuvalu','Uganda','Ukraine','United Arab Emirates','United Kingdom','United States','Uruguay','US Virgin Islands','Uzbekistan','Vanuatu','Vatican City','Venezuela','Vietnam','Yemen','Zambia','Zimbabwe'];
 
@@ -45,7 +47,7 @@
 
   /* ---------- date limits ---------- */
   el('medical_date').min = MED_MIN; el('medical_date').max = today;
-  el('dob').max = '2010-12-31';
+  el('dob').max = '2011-12-31';  // same rule as Nov 2026 (born by 31 Dec, 16 years before the event year)
   el('last_injury').max = today; el('last_blackout').max = today;
 
   /* ---------- team ---------- */
@@ -227,7 +229,7 @@
     needFile('medical_file', 'Your medical certificate.', true);
     var med = v('medical_date');
     need(med, "Your medical certificate's examination date.", el('medical_date'));
-    if (med) need(med >= MED_MIN && med <= today, 'The medical certificate must be from the last 12 months (examined on or after 10 Nov 2025).', el('medical_date'));
+    if (med) need(med >= MED_MIN && med <= today, 'The medical certificate must be from the last 12 months (examined on or after 19 Mar 2026).', el('medical_date'));
 
     cur = 'compform';
     if (modeInput.value === 'upload') {
@@ -240,11 +242,11 @@
         if (el('pb_' + d + '_na').checked) return;
         var dep = v('pb_' + d + '_depth'), dt = v('pb_' + d + '_date');
         need(dep && dt, d.toUpperCase() + ' personal best: depth and date, or tick Not applicable.', !dep ? el('pb_' + d + '_depth') : el('pb_' + d + '_date'));
-        if (dt) need(dt >= PB_MIN && dt <= PB_MAX, d.toUpperCase() + ' personal best must be between 8 Aug and 7 Nov 2026.', el('pb_' + d + '_date'));
+        if (dt) need(dt >= PB_MIN && dt <= PB_MAX, d.toUpperCase() + ' personal best must be between 18 Dec 2026 and 17 Mar 2027.', el('pb_' + d + '_date'));
       });
       need(el('inj_na').checked || v('last_injury'), 'Your last pressure-related injury date, or tick Not applicable.', el('last_injury'));
       need(el('bo_na').checked || v('last_blackout'), 'Your last blackout date, or tick Not applicable.', el('last_blackout'));
-      var window3 = '2026-08-08';
+      var window3 = PB_MIN;  // the three months before the competition
       [['last_injury', 'pressure-related injury'], ['last_blackout', 'blackout']].forEach(function (p) {
         var d = v(p[0]);
         if (d && med && d >= window3 && med < d) need(false, 'Your ' + p[1] + ' on ' + d + ' was in the last three months, so you need a new medical certificate dated after it.', el('medical_date'));
@@ -453,7 +455,7 @@
     var mail = document.getElementById('aiSavedMail');
     var em = el('email').value.trim();
     mail.href = 'mailto:' + (/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(em) ? em : '') + '?subject=' + encodeURIComponent('My Blue Element athlete info link') +
-      '&body=' + encodeURIComponent('Continue my athlete info for Blue Element November 2026:\n' + link);
+      '&body=' + encodeURIComponent('Continue my athlete info for the AIDA USA Nationals 2027:\n' + link);
     savedBox.hidden = false;
   }
   document.getElementById('aiSavedCopy').addEventListener('click', function () {
