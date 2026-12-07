@@ -146,6 +146,15 @@
   .nd-plans.is-bad .nd-chip span{border-color:#9a2b2b;}
   .nd-plans.is-bad .nd-plabel{color:#9a2b2b;}
   .nd-else textarea{min-height:64px;}
+  /* depth range (radio chips) and the insurance note (7 Dec 2026) */
+  .nd-depth{margin-top:20px;}
+  .nd-chip input[type=radio] + span::before{border-radius:50%;}
+  .nd-ins{margin-top:22px;padding:14px 16px;border-radius:12px;background:var(--be-sky-50);border:1px solid transparent;font-size:14px;line-height:1.55;color:var(--be-text-soft);}
+  .nd-ins p{margin:0;}
+  .nd-ins p + p{margin-top:6px;}
+  .nd-ins a{color:var(--be-ocean-blue);font-weight:600;text-decoration:underline;text-underline-offset:2px;}
+  .nd-ins.is-req{background:rgba(42,147,168,.08);border-color:var(--be-teal);}
+  .nd-ins.is-req .nd-ins-note{font-weight:600;color:var(--be-ocean-blue);}
   .nd-done{display:none;padding:44px 32px;text-align:center;}
   .nd-card.is-done form{display:none;}
   .nd-card.is-done .nd-done{display:block;}
@@ -194,7 +203,7 @@
         <h2>Have these handy · about&nbsp;5&nbsp;minutes</h2>
         <ul>
           <li>The date you arrive in Dominica, and the date you leave if you know it.</li>
-          <li>Your dive insurance and any freediving certificate, if you have them. Both are optional.</li>
+          <li>Your dive insurance and policy number: required for competitions and autonomous training, optional otherwise. Any freediving certificate too.</li>
           <li>A finger or a mouse to sign with. If you're under 18, a parent or guardian signs too.</li>
           <li>When you're done, you get the link to our WhatsApp group, where training sessions are arranged.</li>
         </ul>
@@ -204,7 +213,7 @@
         <form id="ndForm" novalidate>
           <input class="nd-hp" type="text" id="ndHp" tabindex="-1" autocomplete="off" aria-hidden="true" />
           <input type="hidden" name="for" value="" />
-          <input type="hidden" name="form_v" value="2" />
+          <input type="hidden" name="form_v" value="3" />
 
           <!-- 01 You -->
           <fieldset class="nd-sec">
@@ -230,16 +239,27 @@
                 <label class="nd-chip"><input type="checkbox" name="plans" value="training" /><span>Training / autonomous sessions</span></label>
                 <label class="nd-chip"><input type="checkbox" name="plans" value="coaching" /><span>Coaching</span></label>
                 <label class="nd-chip"><input type="checkbox" name="plans" value="camp-event" /><span>Depth camp or event</span></label>
+                <label class="nd-chip"><input type="checkbox" name="plans" value="competition" /><span>Competitions</span></label>
                 <label class="nd-chip"><input type="checkbox" name="plans" value="not-sure" /><span>Not sure yet</span></label>
               </div>
             </div>
             <div class="ci-field nd-else"><label for="fPlansNote">Anything else? <span class="ci-opt">Optional</span></label><textarea id="fPlansNote" name="plans_note" rows="2" maxlength="500" placeholder="Depth goals, flexible dates, travelling with a friend…"></textarea></div>
           </fieldset>
 
-          <!-- 02 Experience and insurance (optional) -->
+          <!-- 02 Experience and insurance (depth range required; insurance required for competitions and autonomous training, Harry 7 Dec 2026) -->
           <fieldset class="nd-sec">
-            <div class="nd-head"><span class="nd-num">02</span><h2>Experience and insurance <span class="nd-opt">(optional)</span></h2></div>
-            <p class="nd-intro">Fill in what you have. Leave it blank if you're new to freediving or still sorting cover.</p>
+            <div class="nd-head"><span class="nd-num">02</span><h2>Experience and insurance</h2></div>
+            <p class="nd-intro">Your depth helps us plan your sessions and safety. New to freediving? That's fine: pick under 30&nbsp;m.</p>
+            <div class="ci-field nd-plans nd-depth" role="radiogroup" aria-labelledby="ndDepthLabel">
+              <span class="nd-plabel" id="ndDepthLabel">Your depth range</span>
+              <p class="nd-help">How deep you freedive now.</p>
+              <div class="nd-chips">
+                <label class="nd-chip"><input type="radio" name="depth" value="u30" /><span>Under 30&nbsp;m</span></label>
+                <label class="nd-chip"><input type="radio" name="depth" value="30-50" /><span>30–50&nbsp;m</span></label>
+                <label class="nd-chip"><input type="radio" name="depth" value="50-80" /><span>50–80&nbsp;m</span></label>
+                <label class="nd-chip"><input type="radio" name="depth" value="80plus" /><span>80&nbsp;m+</span></label>
+              </div>
+            </div>
             <div class="nd-row">
               <div class="ci-field"><label for="fCert">Highest freediving certificate <span class="ci-opt">Optional</span></label>
                 <select id="fCert" name="certification">
@@ -259,11 +279,15 @@
                   <option>Other</option>
                 </select>
               </div>
-              <div class="ci-field"><label for="fInsProvider">Dive insurance provider <span class="ci-opt">Optional</span></label><input id="fInsProvider" name="ins_provider" type="text" list="insList" placeholder="e.g. DAN" /><datalist id="insList"><option value="DAN"></option><option value="DiveAssure"></option><option value="Divers Alert Network Europe"></option></datalist></div>
+              <div></div>
+            </div>
+            <div class="nd-ins" id="ndIns">
+              <p class="nd-ins-note" id="ndInsNote">Dive insurance is required for competitions and autonomous training, and optional for everything else.</p>
+              <p>No cover yet? Get it from <a href="https://www.daneurope.org/en/diving-insurance/" target="_blank" rel="noopener">DAN Europe</a> or <a href="https://dan.org/membership-insurance/" target="_blank" rel="noopener">DAN North America</a>, and check it covers freediving to the depths you dive.</p>
             </div>
             <div class="nd-row">
-              <div class="ci-field"><label for="fInsNumber">Policy or member number <span class="ci-opt">Optional</span></label><input id="fInsNumber" name="ins_number" type="text" autocomplete="off" /></div>
-              <div></div>
+              <div class="ci-field"><label for="fInsProvider">Dive insurance provider <span class="ci-opt" data-ins-opt>Optional</span></label><input id="fInsProvider" name="ins_provider" type="text" list="insList" placeholder="e.g. DAN Europe" /><datalist id="insList"><option value="DAN Europe"></option><option value="DAN North America"></option><option value="DiveAssure"></option></datalist></div>
+              <div class="ci-field"><label for="fInsNumber">Policy or member number <span class="ci-opt" data-ins-opt>Optional</span></label><input id="fInsNumber" name="ins_number" type="text" autocomplete="off" /></div>
             </div>
           </fieldset>
 
@@ -390,6 +414,7 @@
               <p class="nd-count" id="ndCount" aria-live="polite"></p>
               <ul class="nd-checklist" id="ndChecklist">
                 <li data-sec="you"><span>Your details</span></li>
+                <li data-sec="exp"><span>Experience and insurance</span></li>
                 <li data-sec="medical"><span>Medical questions</span></li>
                 <li data-sec="medsign"><span>Medical statement signed</span></li>
                 <li data-sec="release"><span>Liability release signed</span></li>
@@ -422,7 +447,7 @@
   </div>
 </section>
 
-<script src="new-diver.js?v=20261202"></script>
+<script src="new-diver.js?v=20261207"></script>
 <script src="chrome.js" defer></script>
 <script src="pages.js" defer></script>
 </body>

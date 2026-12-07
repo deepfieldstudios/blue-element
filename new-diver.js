@@ -10,6 +10,10 @@
    ?for=<product> (same slugs as onboarding.html) is recorded with the
    submission. Built 26 Nov 2026. Leaving date (optional) and "What would
    you like to do with us?" (tick at least one) added 2 Dec 2026.
+   7 Dec 2026 (form_v 3, Harry): "Competitions" added to the plans; depth
+   range required (under 30 m, 30-50, 50-80, 80+); dive insurance provider
+   and number required once Competitions or Training / autonomous sessions
+   is ticked, with DAN Europe and DAN North America links.
    ============================================================ */
 (function () {
   var API = 'https://be-new-diver.deepfieldstudios.workers.dev';
@@ -69,11 +73,28 @@
       planBoxes.forEach(function (o) { if (o !== c && (c.value === 'not-sure' || o.value === 'not-sure')) o.checked = false; });
       c.closest('.nd-plans').classList.remove('is-bad');
     });
+    c.addEventListener('change', syncIns);
   });
+
+  /* ---------- depth range + insurance (required for competitions and autonomous training) ---------- */
+  var depthBoxes = [].slice.call(form.querySelectorAll('input[name="depth"]'));
+  function depth() { var r = form.querySelector('input[name="depth"]:checked'); return r ? r.value : ''; }
+  depthBoxes.forEach(function (r) { r.addEventListener('change', function () { r.closest('.nd-depth').classList.remove('is-bad'); }); });
+  var INS_PLANS = ['competition', 'training'];
+  function insRequired() { return plans().some(function (p) { return INS_PLANS.indexOf(p) >= 0; }); }
+  var insBox = document.getElementById('ndIns'), insNote = document.getElementById('ndInsNote'), insDefault = insNote.textContent;
+  function syncIns() {
+    var req = insRequired();
+    insBox.classList.toggle('is-req', req);
+    insNote.textContent = req ? 'You\u2019ve ticked competitions or autonomous training, so we need your dive insurance, and it must cover freediving.' : insDefault;
+    document.querySelectorAll('[data-ins-opt]').forEach(function (s) { s.hidden = req; });
+    if (!req) ['ins_provider', 'ins_number'].forEach(function (n) { var f = el(n).closest('.ci-field'); if (f) f.classList.remove('is-bad'); });
+  }
   // arriving from a booking email (?for=<product>): tick what they bought
   var PLAN_FOR = { 'course-freediver': 'aida-course', 'course-advanced': 'aida-course', 'course-master': 'aida-course', 'coaching-private': 'coaching', 'camp-week': 'camp-event', 'retreat-matt-hill': 'camp-event' };
-  var pre = PLAN_FOR[el('for').value] || (/^train-/.test(el('for').value) ? 'training' : '');
+  var pre = PLAN_FOR[el('for').value] || (/^train-/.test(el('for').value) ? 'training' : /^comp-/.test(el('for').value) ? 'competition' : '');
   planBoxes.forEach(function (c) { if (c.value === pre) c.checked = true; });
+  syncIns();
 
   /* ---------- echo name / dates into the documents ---------- */
   function echo() {
@@ -171,7 +192,7 @@
   function clearBad() { form.querySelectorAll('.is-bad').forEach(function (n) { n.classList.remove('is-bad'); }); }
 
   function validate(silent) {
-    var errs = [], first = null, sec = { you: true, medical: true, medsign: true, release: true, consent: true };
+    var errs = [], first = null, sec = { you: true, exp: true, medical: true, medsign: true, release: true, consent: true };
     function need(cond, msg, node, s) {
       if (cond) return;
       errs.push(msg); sec[s] = false;
@@ -192,6 +213,12 @@
     need(plans().length > 0, 'What you\u2019d like to do with us: tick at least one.', planBoxes[0], 'you');
     var age = ageOn(v('dob'), today);
     need(age !== null && age >= 5 && age <= 100 && v('dob') <= today, 'Your date of birth.', el('dob'), 'you');
+
+    need(!!depth(), 'Your depth range: pick one (new to freediving? under 30 m).', depthBoxes[0], 'exp');
+    if (insRequired()) {
+      need(v('ins_provider').length >= 2, 'Your dive insurance provider. It\u2019s required for competitions and autonomous training.', el('ins_provider'), 'exp');
+      need(v('ins_number').length >= 3, 'Your insurance policy or member number.', el('ins_number'), 'exp');
+    }
 
     var missingQ = [];
     for (var q = 1; q <= QUESTIONS; q++) {
