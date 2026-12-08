@@ -9,6 +9,10 @@
   var docEl = document.documentElement;
   var body = document.body;
   var current = body.getAttribute('data-page') || '';
+  // Static fallback links (#staticNav) are for crawlers and no-JS visitors only;
+  // the injected header and footer below replace them.
+  var staticNav = document.getElementById('staticNav');
+  if (staticNav) staticNav.parentNode.removeChild(staticNav);
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // ---- Analytics: Cloudflare Web Analytics (cookieless, no consent banner) ----
