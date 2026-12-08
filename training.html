@@ -164,6 +164,24 @@
  ]
 }
 </script>
+<style>
+  /* Training passes: buy rows inside the two track cards (same row pattern as book.html) */
+  .train-buy{display:flex;flex-direction:column;gap:10px;margin-top:22px;}
+  .train-buy .buy-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;
+    padding-top:10px;border-top:1px solid rgba(4,79,125,.12);}
+  .train-buy .buy-row:first-child{border-top:0;padding-top:0;}
+  .train-buy .tier{font-size:14px;font-weight:600;color:var(--be-ink,#0a1722);}
+  .train-buy .price-sm{font-size:17px;font-weight:800;color:var(--be-ocean-blue,#044f7d);}
+  .train-buy .shop-buy{white-space:nowrap;}
+  .train-buy .shop-buy.is-enquire{background:transparent;border:1.5px solid var(--be-teal,#207d92);color:var(--be-teal,#207d92);}
+  .card.dark .train-buy .buy-row{border-top-color:rgba(178,207,216,.18);}
+  .card.dark .train-buy .tier,.card.dark .train-buy .price-sm{color:#fff;}
+  .card.dark .train-buy .shop-buy{background:var(--be-surface-teal,#2a93a8);color:var(--be-abyss,#021b2e);border:0;}
+  .train-alt{margin-top:14px;font-size:12.5px;line-height:1.5;color:var(--be-text-soft,#4a5b66);}
+  .train-alt a{color:var(--be-teal,#207d92);font-weight:600;}
+  .card.dark .train-alt{color:var(--be-sky-blue,#b2cfd8);}
+  .card.dark .train-alt a{color:var(--be-surface-teal,#2a93a8);}
+</style>
 </head>
 <body data-page="training">
 
@@ -234,7 +252,12 @@
             <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Supervising buddy safety system</li>
             <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Daily, weekly &amp; monthly options</li>
           </ul>
-          <div class="card-foot"><span class="price">$35 / $125 / $375<small>Daily / weekly / monthly</small></span><a class="btn-link" style="color:var(--be-teal);" href="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20enquiry">Enquire →</a></div>
+          <div class="buy-rows train-buy">
+            <div class="buy-row"><span class="tier">Daily</span><span class="price-sm">$35</span><a class="btn btn-teal btn-sm shop-buy" data-buy="train-auto-day" data-fallback="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20enquiry" href="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20enquiry"><span class="buy-label">Book</span></a></div>
+            <div class="buy-row"><span class="tier">Weekly</span><span class="price-sm">$125</span><a class="btn btn-teal btn-sm shop-buy" data-buy="train-auto-week" data-fallback="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20enquiry" href="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20enquiry"><span class="buy-label">Book</span></a></div>
+            <div class="buy-row"><span class="tier">Monthly</span><span class="price-sm">$375</span><a class="btn btn-teal btn-sm shop-buy" data-buy="train-auto-month" data-fallback="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20enquiry" href="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20enquiry"><span class="buy-label">Book</span></a></div>
+          </div>
+          <p class="train-alt">Planning a longer block? <a href="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20enquiry">Enquire →</a></p>
         </div>
       </article>
       <article class="card dark reveal d1">
@@ -248,7 +271,11 @@
             <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Staged in-water safety + deco O₂ included</li>
             <li><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg> Coaching, video review &amp; debrief optional</li>
           </ul>
-          <div class="card-foot"><span class="price">From $75<small>Per day · $675 a month</small></span><a class="btn-link" style="color:var(--be-surface-teal);" href="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20training%20enquiry">Enquire →</a></div>
+          <div class="buy-rows train-buy">
+            <div class="buy-row"><span class="tier">Daily</span><span class="price-sm">$75</span><a class="btn btn-teal btn-sm shop-buy" data-buy="train-elite-day" data-fallback="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20training%20enquiry" href="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20training%20enquiry"><span class="buy-label">Book</span></a></div>
+            <div class="buy-row"><span class="tier">Monthly</span><span class="price-sm">$675</span><a class="btn btn-teal btn-sm shop-buy" data-buy="train-elite-month" data-fallback="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20training%20enquiry" href="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20training%20enquiry"><span class="buy-label">Book</span></a></div>
+          </div>
+          <p class="train-alt">Record attempt or a custom block? <a href="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20training%20enquiry">Enquire →</a></p>
           <p style="margin-top:14px;font-size:12.5px;line-height:1.55;color:#fff;">Full setup available 3 times a week — or every day the week before a competition.</p>
         </div>
       </article>
@@ -360,6 +387,7 @@
 </nav>
 <!-- static-nav:end -->
 
+<script src="shop-links.js"></script>
 <script src="chrome.js" defer></script>
 <script src="pages.js" defer></script>
 </body>
