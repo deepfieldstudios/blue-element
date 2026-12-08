@@ -248,7 +248,10 @@ and `retreat-matt-hill`.
 8 courses + 2 camps) and were verified in-browser routing to Stripe from `book.html`,
 `competition.html` and `camps.html`. URLs are `book.stripe.com` or `buy.stripe.com` (no `test_`),
 with a redemption limit on each capped item. **Deliberately unwired:** `coaching-private`
-(enquire only) and the five `train-*` passes.
+(enquire only) and the five `train-*` passes. *Later:* the `train-*` passes and
+`coaching-private` got live links and are sold on `book.html`; since 8 Dec 2026 also on
+`training.html`. November 2026 (`comp-nov-aida`, `comp-nov-aida-training`) is no longer
+rendered anywhere; its keys stay in `shop-links.js` until the Stripe links are deactivated.
 
 A multi-item cart is explicitly deferred to the Phase-1 Worker.
 
@@ -333,9 +336,38 @@ via WhatsApp).
 - The **May 2026 event** was never resolved.
 - Countdown "first official top" day is left at **Nov 10**, which is within the window but was
   never confirmed as the real date.
-- **MailerLite:** the subscribe endpoint still needs pasting into `november-2026.html`, and the
-  "on subscribe → send the pack" automation still needs building.
 - **FormSubmit** confirmation click for `onboarding.html` still outstanding.
-- Possible follow-ups, mirroring what shipped on Freeflow Dynamics: **JSON-LD**, `sitemap.xml`,
-  `robots.txt`, `llms.txt`, and image `loading="lazy"`.
 - Decide what to do with the partner-logo slots and the "Discover Dominica" section (keep or trim).
+
+### Growth phase 1 (branch `growth-phase1`, 8 Dec 2026)
+
+- **November 2026 is a past-event page.** No buy buttons; "November 2027, dates to be
+  announced" wherever the next edition is mentioned. Never invent the 2027 dates.
+- **Confirmed facts (Harry, 7 Dec 2026):** 150 m of water under the platform; about 90
+  minutes from the airport; the depth camp week is 6 days on the line; whales: "Blue Element
+  offers whale encounters only through trusted licensed providers, not directly." Say exactly
+  that wherever whales come up, no more. The event pages' 145 m line/depth limit is a
+  competition spec and was left alone.
+- **Images:** every `.jpg` in `assets/media` is real baseline JPEG now (PNG and MPO data were
+  re-encoded at quality 82). Long side max 2400 px, and the three portrait originals are 2000.
+  Every raster `<img>` carries `width`/`height`; below-the-fold ones `loading="lazy"
+  decoding="async"`; the hero `fetchpriority="high"` (never lazy). Keep it that way on new
+  images. `site.css` has `img { height:auto }`, so the attributes are safe.
+- **JSON-LD** sits in `<head>` as `<script type="application/ld+json" data-be-ld>`, built from
+  the visible page text by `../site-tools/jsonld.py` (Organization + SportsActivityLocation on
+  the home page, Course/Offer on courses, Service/Offer on training, SportsEvent for the USA
+  Nationals and the December camp, FAQPage on courses/training/plan-your-trip, BreadcrumbList
+  everywhere with a visible breadcrumb). **If you edit an FAQ, a course card, a price or a
+  breadcrumb, re-run it** (`python3 ../site-tools/jsonld.py .`) and then
+  `python3 ../site-tools/validate_ld.py .`. No Review or AggregateRating, ever. No Event
+  schema for may-open-2027 (on hold) and nothing on november-2026.
+- **Static fallback links:** every sitemap page has a `<nav id="staticNav">` block between
+  `static-nav:start/end` comments so crawlers that don't run JS see every public page;
+  `chrome.js` removes it on load. When you add or remove a public page, update `LINKS` in
+  `../site-tools/staticnav.py` and run `python3 ../site-tools/staticnav.py .`.
+- **Mobile:** below 1140 px the header keeps a compact Book Now. `chrome.js` adds the
+  WhatsApp button (`.wa-float`) on public pages; `WA_SKIP` lists the form/staff pages without it.
+- **facts.html** ("At a glance") and **llms.txt** repeat facts from other pages. Change them
+  together with their source page. facts.html is in the sitemap but not in the nav.
+- **Sitemap `lastmod`** = the file's last commit date (`git log -1 --format=%cs -- <file>`).
+
