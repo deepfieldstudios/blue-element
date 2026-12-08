@@ -71,12 +71,12 @@ These fifteen are live and working. Listed so nothing gets duplicated.
 | `course-nolimits` | No Limits Session | $150 |
 | `course-instructor` | AIDA Instructor Course | $1500 |
 | `eq-clinic` | Advanced EQ Clinic | $150 |
-| `camp-week` | Depth Camp — week | $750 |
+| `camp-week` | Depth Camp, December week: **DEACTIVATED 8 Dec 2026** (camp full) | $750 |
 | `retreat-matt-hill` | BE × Matt Hill retreat | — |
 | `comp-nov-aida` | November 2026 entry | $850 |
 | `comp-nov-aida-training` | November 2026 entry + 1 month training | $1100 |
 | `comp-mar-aida` | March Mini 2027 entry | $600 |
-| `comp-may-open` | May Open 2027 entry | $850 |
+| `comp-may-open` | May Open 2027 entry: **DEACTIVATED 8 Dec 2026** (now 8 days, 6–18 May; fee TBD) | $850 |
 
 ---
 
@@ -176,8 +176,8 @@ Every link gets "Let customers adjust quantity" turned on. Two settings only:
 | Blue Element November | `comp-nov-aida` |
 | Blue Element November 2026 — Entry + 1 month training | `comp-nov-aida-training` |
 | Blue Element March mini | `comp-mar-aida` |
-| Blue Element May Open | `comp-may-open` |
-| Blue Element Camp | `camp-week` |
+| Blue Element May Open (deactivated 8 Dec 2026) | `comp-may-open` |
+| Blue Element Camp (deactivated 8 Dec 2026) | `camp-week` |
 | Matt Hill depth camp | `retreat-matt-hill` |
 
 **Unlimited** (8 links) — maximum 99, Stripe's ceiling

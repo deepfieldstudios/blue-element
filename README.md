@@ -177,7 +177,9 @@ grown further pages (event pages, `plan-your-trip`, `host-with-us`, `enquire`, `
 | Nov AIDA | `comp-nov-aida` | WR | $850 | 44 |
 | Nov CMAS Invitational | `comp-nov-cmas` | NR | $600 | 12 |
 | March Mini AIDA | `comp-mar-aida` | NR | $600 | none (uncapped, Harry 2 Dec 2026; was 20) |
-| May Open (CMAS & AIDA) | `comp-may-open` | WR | $850 | 30 |
+| May Open | `comp-may-open` | TBD | TBD | TBD |
+
+- **8 Dec 2026:** the May Open becomes an 8-day event, 6–18 May 2027 (registration 6 May; competition days 8, 9, 11, 12, 14, 15, 17, 18 May), co-run with a partner (not named on the site yet). Entry fee, field size and record status are TBD, so the $850 `comp-may-open` Stripe link was **deactivated** and its buttons now say "Register interest" (email). The **December Depth Camp is full**: the `camp-week` link ("Blue Element Camp") was **deactivated** too and its buttons point to the March camp (`camps.html#march-camp`, up to nine divers a week). Both ids were taken out of `shop-links.js`. A footer enquiry form (chrome.js, same formsubmit.co endpoint as enquire.html) was added on every public page except enquire.html and the internal form pages.
 
 - Nov CMAS and March Mini were raised **$500 → $600 on 2026-08-22**.
 - The **competition page lists these four season events as clickable registration cards** (it used

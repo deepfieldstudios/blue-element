@@ -110,9 +110,42 @@
   drawer.id = 'mobileNav';
   drawer.innerHTML = mobileHtml;
 
+  // ---- Footer enquiry form (Harry, 8 Dec 2026: "inquiry forms on the site can be good in a footer") ----
+  // Email is the preferred channel, so the form sends to the team inbox through the same
+  // endpoint as enquire.html (inquiry.js). Not shown where a full form already fills the page.
+  var ASK_ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL;
+  var ASK_SKIP = ['enquire', 'athlete-info', 'headshot', 'new-diver', 'staff', 'onboarding', 'thankyou'];
+  var ASK_TOPICS = ['Courses', 'Training', 'Depth camps', 'Competitions', 'Something else'];
+  var ASK_DEFAULT = { courses: 'Courses', training: 'Training', camps: 'Depth camps', 'camp-dec': 'Depth camps',
+    competition: 'Competitions', 'march-mini-2027': 'Competitions', 'may-open-2027': 'Competitions', 'november-2026': 'Competitions' };
+  var askHtml = '';
+  if (ASK_SKIP.indexOf(current) === -1) {
+    var askPick = ASK_DEFAULT[current] || '';
+    askHtml =
+      '<section class="footer-ask" aria-labelledby="faTitle">' +
+        '<div class="footer-ask-intro">' +
+          '<h2 id="faTitle">Ask us anything</h2>' +
+          '<p>Email is the best way to reach us, for questions and for bookings. Send a note here and it goes straight to our inbox.</p>' +
+          '<p class="footer-ask-alt"><a href="mailto:' + MAIL + '">' + MAIL + '</a> · <a href="https://wa.me/447554739347" target="_blank" rel="noopener">WhatsApp us</a></p>' +
+        '</div>' +
+        '<form class="footer-ask-form" id="faForm" novalidate>' +
+          '<div class="fa-field"><label for="faName">Name</label><input id="faName" name="name" type="text" autocomplete="name" required /></div>' +
+          '<div class="fa-field"><label for="faEmail">Email</label><input id="faEmail" name="email" type="email" autocomplete="email" inputmode="email" required /></div>' +
+          '<div class="fa-field fa-wide"><label for="faTopic">I’m interested in</label><select id="faTopic" name="interest">' +
+            (askPick ? '' : '<option value="" selected>Choose a topic (optional)</option>') +
+            ASK_TOPICS.map(function (o) { return '<option' + (o === askPick ? ' selected' : '') + '>' + o + '</option>'; }).join('') +
+          '</select></div>' +
+          '<div class="fa-field fa-wide"><label for="faMsg">Message</label><textarea id="faMsg" name="message" rows="3" required></textarea></div>' +
+          '<div class="fa-hp" aria-hidden="true"><label for="faHoney">Leave this empty</label><input id="faHoney" name="_honey" type="text" tabindex="-1" autocomplete="off" /></div>' +
+          '<div class="fa-actions fa-wide"><button class="btn btn-teal" type="submit" id="faSend">Send</button>' +
+            '<p class="fa-status" id="faStatus" role="status" aria-live="polite"></p></div>' +
+        '</form>' +
+      '</section>';
+  }
+
   // ---- Build footer ----
   var footerHtml =
-    '<div class="container-wide"><div class="footer-top">' +
+    '<div class="container-wide">' + askHtml + '<div class="footer-top">' +
       '<div class="footer-brand"><img src="' + LOGO + '" alt="Blue Element Freediving" />' +
         '<p>World-class freediving courses, training and competition in Soufrière, Dominica — the Caribbean\u2019s Nature Island.</p>' +
         '<p class="three">No waves. No current. No depth limit.</p></div>' +
@@ -140,6 +173,62 @@
   body.insertBefore(drawer, body.firstChild);
   body.insertBefore(header, body.firstChild);
   body.appendChild(footer);
+
+  // ---- Footer enquiry form: send ----
+  var askForm = document.getElementById('faForm');
+  if (askForm) {
+    var askStatus = document.getElementById('faStatus');
+    var askSend = document.getElementById('faSend');
+    var askSay = function (msg, kind) {
+      askStatus.textContent = msg;
+      askStatus.className = 'fa-status' + (kind ? ' is-' + kind : '');
+    };
+    var askFail = function () {
+      askStatus.className = 'fa-status is-error';
+      askStatus.innerHTML = 'That didn’t send. Please email us at <a href="mailto:' + MAIL + '">' + MAIL + '</a>.';
+    };
+    askForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var f = askForm.elements;
+      [f.name, f.email, f.message].forEach(function (el) { el.removeAttribute('aria-invalid'); });
+      if (f._honey.value) { askForm.reset(); askSay('Thanks, we’ll be in touch.', 'ok'); return; }   // bot
+      var name = String(f.name.value || '').trim();
+      var email = String(f.email.value || '').trim();
+      var msg = String(f.message.value || '').trim();
+      var topic = f.interest.value || 'General';
+      var bad = !name ? f.name : (email.indexOf('@') < 1 || email.indexOf('.') < 0) ? f.email : !msg ? f.message : null;
+      if (bad) {
+        bad.setAttribute('aria-invalid', 'true');
+        bad.focus();
+        askSay(bad === f.email ? 'Please check your email address: we need it to reply.' :
+               'Please add your ' + (bad === f.name ? 'name' : 'message') + '.', 'error');
+        return;
+      }
+      askSend.disabled = true;
+      askSend.textContent = 'Sending…';
+      askSay('');
+      fetch(ASK_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name: name, email: email, interest: topic, message: msg,
+          page: location.href.split('#')[0],
+          _subject: 'Website enquiry (footer): ' + topic + ', ' + name,
+          _replyto: email, _template: 'table'
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('bad status');
+        return r.json().catch(function () { return {}; });
+      }).then(function (j) {
+        if (j && (j.success === false || j.success === 'false')) throw new Error('not sent');
+        askForm.reset();
+        askSay('Thanks, ' + name.split(' ')[0] + '. Your message is with the team and we’ll reply by email.', 'ok');
+      }).catch(askFail).then(function () {
+        askSend.disabled = false;
+        askSend.textContent = 'Send';
+      });
+    });
+  }
 
   // ---- WhatsApp quick contact (public pages only; forms and staff tools keep a clean screen) ----
   var WA_NUMBER = '447554739347';
