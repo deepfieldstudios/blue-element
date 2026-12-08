@@ -32,6 +32,24 @@
 <meta name="twitter:title" content="Deep Training — Autonomous & Elite Freediving · Blue Element, Dominica" />
 <meta name="twitter:description" content="Deep freediving training in Soufrière, Dominica: autonomous platform access or elite support to 90m+, with counter-ballast, sonar, safety divers and deco O₂." />
 <meta name="twitter:image" content="https://blueelementdominica.com/assets/media/og-default.jpg" />
+<style>
+  /* Training passes: buy rows inside the two track cards (same row pattern as book.html) */
+  .train-buy{display:flex;flex-direction:column;gap:10px;margin-top:22px;}
+  .train-buy .buy-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;
+    padding-top:10px;border-top:1px solid rgba(4,79,125,.12);}
+  .train-buy .buy-row:first-child{border-top:0;padding-top:0;}
+  .train-buy .tier{font-size:14px;font-weight:600;color:var(--be-ink,#0a1722);}
+  .train-buy .price-sm{font-size:17px;font-weight:800;color:var(--be-ocean-blue,#044f7d);}
+  .train-buy .shop-buy{white-space:nowrap;}
+  .train-buy .shop-buy.is-enquire{background:transparent;border:1.5px solid var(--be-teal,#207d92);color:var(--be-teal,#207d92);}
+  .card.dark .train-buy .buy-row{border-top-color:rgba(178,207,216,.18);}
+  .card.dark .train-buy .tier,.card.dark .train-buy .price-sm{color:#fff;}
+  .card.dark .train-buy .shop-buy{background:var(--be-surface-teal,#2a93a8);color:var(--be-abyss,#021b2e);border:0;}
+  .train-alt{margin-top:14px;font-size:12.5px;line-height:1.5;color:var(--be-text-soft,#4a5b66);}
+  .train-alt a{color:var(--be-teal,#207d92);font-weight:600;}
+  .card.dark .train-alt{color:var(--be-sky-blue,#b2cfd8);}
+  .card.dark .train-alt a{color:var(--be-surface-teal,#2a93a8);}
+</style>
 <script type="application/ld+json" data-be-ld>
 {
  "@context": "https://schema.org",
@@ -164,24 +182,6 @@
  ]
 }
 </script>
-<style>
-  /* Training passes: buy rows inside the two track cards (same row pattern as book.html) */
-  .train-buy{display:flex;flex-direction:column;gap:10px;margin-top:22px;}
-  .train-buy .buy-row{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:12px;
-    padding-top:10px;border-top:1px solid rgba(4,79,125,.12);}
-  .train-buy .buy-row:first-child{border-top:0;padding-top:0;}
-  .train-buy .tier{font-size:14px;font-weight:600;color:var(--be-ink,#0a1722);}
-  .train-buy .price-sm{font-size:17px;font-weight:800;color:var(--be-ocean-blue,#044f7d);}
-  .train-buy .shop-buy{white-space:nowrap;}
-  .train-buy .shop-buy.is-enquire{background:transparent;border:1.5px solid var(--be-teal,#207d92);color:var(--be-teal,#207d92);}
-  .card.dark .train-buy .buy-row{border-top-color:rgba(178,207,216,.18);}
-  .card.dark .train-buy .tier,.card.dark .train-buy .price-sm{color:#fff;}
-  .card.dark .train-buy .shop-buy{background:var(--be-surface-teal,#2a93a8);color:var(--be-abyss,#021b2e);border:0;}
-  .train-alt{margin-top:14px;font-size:12.5px;line-height:1.5;color:var(--be-text-soft,#4a5b66);}
-  .train-alt a{color:var(--be-teal,#207d92);font-weight:600;}
-  .card.dark .train-alt{color:var(--be-sky-blue,#b2cfd8);}
-  .card.dark .train-alt a{color:var(--be-surface-teal,#2a93a8);}
-</style>
 </head>
 <body data-page="training">
 
