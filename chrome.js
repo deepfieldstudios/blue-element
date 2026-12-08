@@ -16,7 +16,7 @@
   // OFF until the beacon token is set. To enable: create the site at
   // dash.cloudflare.com → Web Analytics (under the Blue Element account),
   // then paste its token below. No other change needed — it loads on every page.
-  var CF_ANALYTICS_TOKEN = '34116ececf0b42b0a244a489950fd9e5'; // blueelementstore.com
+  var CF_ANALYTICS_TOKEN = '34116ececf0b42b0a244a489950fd9e5'; // blueelementdominica.com
   if (CF_ANALYTICS_TOKEN) {
     var cfb = document.createElement('script');
     cfb.type = 'module';

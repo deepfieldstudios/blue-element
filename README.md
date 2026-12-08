@@ -1,9 +1,9 @@
 # 2026-BlueElement — website
 
-Built by Deep Field. Live: https://blueelementstore.com
+Built by Deep Field. Live: https://blueelementdominica.com (blueelementstore.com redirects here since 6 Dec 2026)
 
 - **Host:** GitHub Pages (`main` branch, root) under the Deep Field org
-- **Domain:** blueelementstore.com (Namecheap; apex A-records + `www` CNAME → Pages)
+- **Domain:** blueelementdominica.com (Namecheap; apex A-records + `www` CNAME → Pages). Was blueelementstore.com until 6 Dec 2026 (Harry: "better than store"); that domain now serves a redirect repo, `deepfieldstudios/blueelementstore-redirect`, which sends every path to the same path here. Keep it renewed (expires 25 Jun 2027).
 
 ## Deploy
 Push to `main` → Pages auto-deploys. `CNAME` pins the domain; `.nojekyll` keeps folders intact.
@@ -39,7 +39,7 @@ lives with the code. Dates are when the decision/change was made, not when it wa
 
 ### Domain, DNS and HTTPS
 
-- **Domain:** `blueelementstore.com`, registered at **Namecheap**.
+- **Domain:** `blueelementdominica.com` (registered 4 Dec 2026) at **Namecheap**. Old `blueelementstore.com` redirects (see top).
 - **DNS (done):** apex **A** records → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
   `185.199.111.153`; **`www` CNAME** → `deepfieldstudios.github.io.` No CAA record, no AAAA
   records.
@@ -292,7 +292,7 @@ via WhatsApp).
   `train-coaching`.
 - Marked **`noindex`**.
 - **How to use it:** when someone books, send them
-  `blueelementstore.com/onboarding.html?for=<product>`.
+  `blueelementdominica.com/onboarding.html?for=<product>`.
 - Status: committed and pushed (`bd885bc` + a follow-up endpoint commit); `ENDPOINT` is set to
   FormSubmit, but **the one-time FormSubmit confirmation email to
   `blueelementfreediving@gmail.com` still needs clicking after the first real submission**.

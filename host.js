@@ -98,7 +98,7 @@
     });
     L.push('', 'ESTIMATED TOTAL: ' + money(total) + ' USD');
     if (notes) L.push('', 'Notes: ' + notes);
-    L.push('', '(Sent from the Host with us builder — blueelementstore.com/host-with-us.html)');
+    L.push('', '(Sent from the Host with us builder — blueelementdominica.com/host-with-us.html)');
     return L.join('\n');
   }
 

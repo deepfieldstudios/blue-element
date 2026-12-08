@@ -372,7 +372,7 @@
 
   function briefText() {
     var lines = [
-      'Production brief (from blueelementstore.com/projects)',
+      'Production brief (from blueelementdominica.com/projects)',
       '',
       'Name: ' + val('pjName'),
       'Email: ' + val('pjEmail'),

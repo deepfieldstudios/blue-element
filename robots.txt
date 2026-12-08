@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://blueelementstore.com/sitemap.xml
+Sitemap: https://blueelementdominica.com/sitemap.xml

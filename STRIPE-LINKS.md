@@ -86,7 +86,7 @@ These fifteen are live and working. Listed so nothing gets duplicated.
   `shop-links.js` swaps the href and relabels "Enquire" → "Book Now".
 - Check one live: the button should go to `buy.stripe.com`, not open an email.
 - Still outstanding: add the refund policy URL in **Settings → Business details**:
-  `https://blueelementstore.com/terms.html`
+  `https://blueelementdominica.com/terms.html` (was blueelementstore.com until 6 Dec 2026; the old URL redirects)
   Stripe shows it at checkout and it is the single best defence against chargebacks.
 
 ---
@@ -126,7 +126,7 @@ These fifteen are live and working. Listed so nothing gets duplicated.
 
 ## Account settings changed on 11 September 2026
 
-- **Terms of service URL** set to `https://blueelementstore.com/terms.html` under
+- **Terms of service URL** set to `https://blueelementdominica.com/terms.html` (was blueelementstore.com until 6 Dec 2026; the old URL redirects) under
   Settings → Business → Business details → Customer-facing information. Stripe
   has no separate "refund policy" field; the terms page carries the refund policy
   as section 2, so this is the right home for it. Stripe surfaces it at checkout.
@@ -206,3 +206,14 @@ May Open **30** · December Depth Camp **9** · Matt Hill camp 16-payment link c
 
 The 42 is not currently stated anywhere on the site — the other three
 competition pages show their athlete count in the hero, November does not.
+
+---
+
+## Promotion codes
+
+| Code | Coupon | Applies to | Limit | Created |
+|---|---|---|---|---|
+| `AIDA150` | "AIDA 2 course: $300 (was $450)", US$150 off once | Freediver course at Blue Element ($450) only | 1 use in total | 6 Dec 2026, checked on live checkout: US$450 → US$300 |
+
+Payment links need "Allow promotion codes" on for a code to work; `course-freediver` has it.
+A USD amount-off coupon still works under Adaptive Pricing (the EC$ total converts too).
