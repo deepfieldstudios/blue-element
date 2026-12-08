@@ -343,11 +343,11 @@ via WhatsApp).
 
 - **November 2026 is a past-event page.** No buy buttons; "November 2027, dates to be
   announced" wherever the next edition is mentioned. Never invent the 2027 dates.
-- **Confirmed facts (Harry, 7 Dec 2026):** 150 m of water under the platform; about 90
+- **Confirmed facts (Harry, 7 Dec 2026):** about 150 m of water under the platform, and the
+  mainline is 145 m (every line/mainline mention stays 145 m; only water depth says 150 m); about 90
   minutes from the airport; the depth camp week is 6 days on the line; whales: "Blue Element
   offers whale encounters only through trusted licensed providers, not directly." Say exactly
-  that wherever whales come up, no more. The event pages' 145 m line/depth limit is a
-  competition spec and was left alone.
+  that wherever whales come up, no more.
 - **Images:** every `.jpg` in `assets/media` is real baseline JPEG now (PNG and MPO data were
   re-encoded at quality 82). Long side max 2400 px, and the three portrait originals are 2000.
   Every raster `<img>` carries `width`/`height`; below-the-fold ones `loading="lazy"

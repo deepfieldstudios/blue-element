@@ -103,7 +103,7 @@
 
   var SERVICES = [
     { id: 'platform', t: 'Exclusive platform hire', s: 'Our platforms closed to everyone else while you work, so nothing crosses your shot.', icon: 'platform' },
-    { id: 'depth', t: 'Depth to 150 m', s: '150 m of water under the platform, a sonar-tracked mainline, a second platform to 90 m and warm-up lines to 55 m.', icon: 'line' },
+    { id: 'depth', t: 'Depth to 145 m', s: 'A sonar-tracked mainline to 145 m, a second platform to 90 m and warm-up lines to 55 m.', icon: 'line' },
     { id: 'safety', t: 'Safety divers', s: 'A professional safety team with World Championship and world-record experience.', icon: 'safety' },
     { id: 'medical', t: 'Medics & oxygen', s: 'Medics on standby, deco oxygen, a defibrillator and a full evacuation plan.', icon: 'medical' },
     { id: 'boats', t: 'Boats', s: 'Crew transfers, camera and drone boats, and a radio-equipped evacuation boat.', icon: 'boat' },
