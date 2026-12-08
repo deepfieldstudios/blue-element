@@ -6,7 +6,7 @@
    optional note. Competitions only — courses and camps keep their
    own booking flows.
 
-   Add  data-comp="nov-2026"  to a trigger to preselect an event.
+   Add  data-comp="nov-2027"  to a trigger to preselect an event.
 
    ── TO GO LIVE — fill ENDPOINT once, here ────────────────────────
    Until ENDPOINT is set the form still works: it opens the
@@ -34,7 +34,7 @@
   var MAIL = 'blueelementfreediving@gmail.com';
 
   var COMPS = [
-    { id: 'nov-2026',    label: 'Blue Element · November — Nov 8–17, 2026' },
+    { id: 'nov-2027',    label: 'Blue Element · November 2027 — dates to be announced' },
     { id: 'mini-2027',   label: 'USA Depth Nationals (AIDA & CMAS) — Mar 18–23, 2027' },
     { id: 'may-2027',    label: 'Blue Element May · Open — May 8–17, 2027' },
     { id: 'undecided',   label: 'Not sure yet / more than one' }

@@ -39,7 +39,7 @@
     ]},
     { id: 'competition', label: 'Competitions', href: 'competition.html', pages: ['competition'], items: [
       { t: 'USA Nationals 2027', s: 'AIDA & CMAS · Mar 18–23, 2027', href: 'march-mini-2027.html' },
-      { t: 'Annual Competition', s: 'Nov 8–17, 2026 · Soufrière Bay', href: 'competition.html' },
+      { t: 'Annual Competition', s: 'Every November · 2027 dates TBA', href: 'competition.html' },
       { t: 'Results & Records', s: 'National & world records set here', href: 'competition.html#results' },
       { t: 'Past Events', s: 'A decade of deep diving', href: 'competition.html#past' },
       { t: 'Calendar', s: "26/27 season · what's on, when", href: 'calendar.html' }
