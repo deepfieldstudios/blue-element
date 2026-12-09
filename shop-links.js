@@ -20,6 +20,7 @@ window.STRIPE_LINKS = {
   'comp-nov-aida': 'https://book.stripe.com/14A5kC50Pa2Z39KdVkdby00',
   'comp-nov-aida-training': 'https://buy.stripe.com/6oU8wOfFt1wteSsaJ8dby0e',
   'comp-mar-aida': 'https://book.stripe.com/5kQ6oG9h5grn6lWg3sdby02',
+  'comp-mar-cmas': '', // TODO Stripe link (being created 8 Dec): $600 CMAS USA Nationals entry. Empty = the button uses its data-fallback mailto and reads "Enquire".
   // 'comp-may-open' removed 8 Dec 2026: May Open becomes an 8-day event, entry fee TBD; the $850 Stripe link is deactivated.
   'train-auto-day': 'https://buy.stripe.com/4gM9AS8d15MJaCceZodby0g',
   'train-auto-week': 'https://buy.stripe.com/fZu6oGctha2Z4dO7wWdby0h',
