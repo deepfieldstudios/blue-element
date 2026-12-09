@@ -221,7 +221,7 @@ h1, h2, h3, h4, p { margin: 0; }
   font-weight: 500; letter-spacing: .02em; max-width: 40ch; }
 .hero-ctas { margin-top: 0; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: center; }
 /* Homepage announcement pill above the hero CTAs (June 2027 CMAS, 8 Dec 2026) */
-.hero-ann { display: flex; justify-content: center; margin-bottom: 18px; }
+.hero-ann { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 18px; }
 .hero-ann a { display: inline-flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 12px; max-width: 100%;
   padding: 12px 24px; border-radius: 999px; background: rgba(2,27,46,.66); border: 1px solid rgba(143,220,255,.6);
   color: #fff; font-size: 15px; line-height: 1.4; text-decoration: none; text-align: center;

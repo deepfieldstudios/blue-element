@@ -16,11 +16,15 @@ window.STRIPE_LINKS = {
   'eq-clinic': 'https://buy.stripe.com/14AdR864Tdfb9y85oOdby0b',
   'coaching-private': 'https://buy.stripe.com/8x2aEW50P5MJfWwdVkdby0f',
   // 'camp-week' (December Depth Camp) removed 8 Dec 2026: camp full, Stripe link deactivated.
+  // 'comp-nov-aida' + 'comp-nov-aida-training' removed 9 Dec 2026: both Stripe links deactivated 8 Dec; no page uses them.
   'retreat-matt-hill': 'https://buy.stripe.com/00w8wO8d17UR25GcRgdby0d',
-  'comp-nov-aida': 'https://book.stripe.com/14A5kC50Pa2Z39KdVkdby00',
-  'comp-nov-aida-training': 'https://buy.stripe.com/6oU8wOfFt1wteSsaJ8dby0e',
   'comp-mar-aida': 'https://book.stripe.com/5kQ6oG9h5grn6lWg3sdby02',
-  'comp-mar-cmas': '', // TODO Stripe link (being created 8 Dec): $600 CMAS USA Nationals entry. Empty = the button uses its data-fallback mailto and reads "Enquire".
+  'comp-mar-cmas': 'https://book.stripe.com/00w9ASeBpfnj11C7wWdby0l', // CMAS USA Nationals with Blue Element – Entry, $600, created 9 Dec 2026
+  // USA Nationals entry + training packages (march-mini-2027.html). Prices awaiting Harry's OK, so no Stripe links yet:
+  // empty = the button opens its WhatsApp data-fallback. Each link needs a required "Federation" dropdown (AIDA / CMAS).
+  'pkg-mar-train-week': '',
+  'pkg-mar-elite-week': '',
+  'pkg-mar-camp': '',
   // 'comp-may-open' removed 8 Dec 2026: May Open becomes an 8-day event, entry fee TBD; the $850 Stripe link is deactivated.
   'train-auto-day': 'https://buy.stripe.com/4gM9AS8d15MJaCceZodby0g',
   'train-auto-week': 'https://buy.stripe.com/fZu6oGctha2Z4dO7wWdby0h',

@@ -49,7 +49,11 @@
       best_depth: best ? best + ' m' : 'Not given',
       event: 'Blue Element × DARS · CMAS · 5–14 June 2027',
       page: location.href.split('#')[0],
-      _subject: SUBJECT + ': ' + name, _replyto: email, _template: 'table'
+      _subject: SUBJECT + ': ' + name, _replyto: email, _template: 'table',
+      // FormSubmit emails this to the visitor straight away (9 Dec 2026: an automatic reply for every sign-up).
+      _autoresponse: 'Thanks for registering your interest in the CMAS June 2027 competition, Blue Element × DARS, 5–14 June 2027 in Soufrière Bay, Dominica. ' +
+        'Entry is $1,200 USD. We’ll email you the entry link and terms as soon as CMAS confirms the event. ' +
+        'Event page: https://blueelementdominica.com/june-2027.html. Questions? Email blueelementfreediving@gmail.com or WhatsApp +44 7554 739347. Blue Element Freediving, Soufrière, Dominica.'
     };
     send.disabled = true;
     send.textContent = 'Sending…';

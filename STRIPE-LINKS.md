@@ -75,7 +75,9 @@ These fifteen are live and working. Listed so nothing gets duplicated.
 | `retreat-matt-hill` | BE × Matt Hill retreat | — |
 | `comp-nov-aida` | November 2026 entry | $850 |
 | `comp-nov-aida-training` | November 2026 entry + 1 month training | $1100 |
-| `comp-mar-aida` | March Mini 2027 entry | $600 |
+| `comp-mar-aida` | AIDA USA Nationals 2027 entry (product renamed 9 Dec 2026 from "Blue Element March mini"; limit of 20 removed, uncapped) | $600 |
+| `comp-mar-cmas` | CMAS USA Nationals 2027 entry (created 9 Dec 2026, uncapped) | $600 |
+| `pkg-mar-train-week` / `pkg-mar-elite-week` / `pkg-mar-camp` | USA Nationals + training week / elite week / March Depth Camp: **no links yet**, prices awaiting Harry (suggested $725 / $1,125 / $1,350); each link needs a required "Federation" dropdown (AIDA, CMAS) | — |
 | `comp-may-open` | May Open 2027 entry: **DEACTIVATED 8 Dec 2026** (now 8 days, 6–18 May; fee TBD) | $850 |
 
 ---
@@ -175,7 +177,6 @@ Every link gets "Let customers adjust quantity" turned on. Two settings only:
 | Instructor course at Blue Element | `course-instructor` |
 | Blue Element November | `comp-nov-aida` |
 | Blue Element November 2026 — Entry + 1 month training | `comp-nov-aida-training` |
-| Blue Element March mini | `comp-mar-aida` |
 | Blue Element May Open (deactivated 8 Dec 2026) | `comp-may-open` |
 | Blue Element Camp (deactivated 8 Dec 2026) | `camp-week` |
 | Matt Hill depth camp | `retreat-matt-hill` |
@@ -184,6 +185,8 @@ Every link gets "Let customers adjust quantity" turned on. Two settings only:
 
 | Stripe product | Slot |
 |---|---|
+| AIDA USA Nationals with Blue Element – Entry (limit removed 9 Dec 2026) | `comp-mar-aida` |
+| CMAS USA Nationals with Blue Element – Entry (9 Dec 2026) | `comp-mar-cmas` |
 | No Limits freediving course | `course-nolimits` |
 | Advanced EQ Clinic | `eq-clinic` |
 | Private Coaching — Half Day | `coaching-private` |

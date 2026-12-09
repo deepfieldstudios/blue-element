@@ -91,9 +91,11 @@
     if (!req) ['ins_provider', 'ins_number'].forEach(function (n) { var f = el(n).closest('.ci-field'); if (f) f.classList.remove('is-bad'); });
   }
   // arriving from a booking email (?for=<product>): tick what they bought
-  var PLAN_FOR = { 'course-freediver': 'aida-course', 'course-advanced': 'aida-course', 'course-master': 'aida-course', 'coaching-private': 'coaching', 'camp-week': 'camp-event', 'retreat-matt-hill': 'camp-event' };
-  var pre = PLAN_FOR[el('for').value] || (/^train-/.test(el('for').value) ? 'training' : /^comp-/.test(el('for').value) ? 'competition' : '');
-  planBoxes.forEach(function (c) { if (c.value === pre) c.checked = true; });
+  var PLAN_FOR = { 'course-freediver': 'aida-course', 'course-advanced': 'aida-course', 'course-master': 'aida-course', 'coaching-private': 'coaching', 'camp-week': 'camp-event', 'retreat-matt-hill': 'camp-event',
+    // USA Nationals entry + training packages (9 Dec 2026): tick both
+    'pkg-mar-train-week': 'training competition', 'pkg-mar-elite-week': 'training competition', 'pkg-mar-camp': 'camp-event competition' };
+  var pre = (PLAN_FOR[el('for').value] || (/^train-/.test(el('for').value) ? 'training' : /^comp-/.test(el('for').value) ? 'competition' : '')).split(' ');
+  planBoxes.forEach(function (c) { if (c.value && pre.indexOf(c.value) >= 0) c.checked = true; });
   syncIns();
 
   /* ---------- echo name / dates into the documents ---------- */
