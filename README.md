@@ -359,7 +359,7 @@ via WhatsApp).
 - **JSON-LD** sits in `<head>` as `<script type="application/ld+json" data-be-ld>`, built from
   the visible page text by `../site-tools/jsonld.py` (Organization + SportsActivityLocation on
   the home page, Course/Offer on courses, Service/Offer on training, SportsEvent for the USA
-  Nationals and the December camp, FAQPage on courses/training/plan-your-trip, BreadcrumbList
+  Nationals and the December camp, FAQPage on courses/training/plan-your-trip/faq, BreadcrumbList
   everywhere with a visible breadcrumb). **If you edit an FAQ, a course card, a price or a
   breadcrumb, re-run it** (`python3 ../site-tools/jsonld.py .`) and then
   `python3 ../site-tools/validate_ld.py .`. No Review or AggregateRating, ever. No Event
@@ -373,5 +373,13 @@ via WhatsApp).
   WhatsApp button (`.wa-float`) on public pages; `WA_SKIP` lists the form/staff pages without it.
 - **facts.html** ("At a glance") and **llms.txt** repeat facts from other pages. Change them
   together with their source page. facts.html is in the sitemap but not in the nav.
+- **faq.html** (FAQ hub, 9 Dec 2026, branch `growth/faq-hub`) gathers every customer question in six
+  groups, each answer 1–3 sentences with a link to the page that holds the detail. It repeats facts
+  too: change it with facts.html and llms.txt, then re-run `jsonld.py` (its FAQPage is built from the
+  visible `.acc` answers). Keep answers to plain text plus `<a>` links, with a space (never
+  punctuation) right before `<a` and right after `</a>`, or `validate_ld.py` reports the answer as
+  not visible. Courses, training, camps, competition, plan-your-trip and facts carry a
+  "More questions? See all FAQs" link to it. It is in the static nav (`staticnav.py` LINKS, which
+  now skips any page missing from the tree); the chrome.js menu and footer don't list it yet.
 - **Sitemap `lastmod`** = the file's last commit date (`git log -1 --format=%cs -- <file>`).
 

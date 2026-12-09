@@ -2,7 +2,7 @@
 
 > Freediving school, training platform and competition host in Soufrière Bay, Dominica (the Caribbean's Nature Island). AIDA and Molchanovs courses from beginner to instructor, autonomous and elite depth training, depth camps, and AIDA/CMAS depth competitions. Prices are in USD.
 
-Every fact below is taken from the pages of blueelementdominica.com. The one-page summary is the "At a glance" page.
+Every fact below is taken from the pages of blueelementdominica.com. The one-page summary is the "At a glance" page, and the FAQ page answers the questions divers ask most.
 
 ## Key facts
 
@@ -32,6 +32,7 @@ Every fact below is taken from the pages of blueelementdominica.com. The one-pag
 ## Pages
 
 - [At a glance](https://blueelementdominica.com/facts.html): the key facts on one page
+- [FAQ](https://blueelementdominica.com/faq.html): straight answers on courses, training, depth camps, competitions, travel, safety, booking and refunds
 - [Courses](https://blueelementdominica.com/courses.html): AIDA and Molchanovs courses, beginner to instructor, with prices and FAQ
 - [Training](https://blueelementdominica.com/training.html): autonomous and elite platform training passes
 - [Camps & private coaching](https://blueelementdominica.com/camps.html): depth camp dates and 1:1 coaching
