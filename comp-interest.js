@@ -36,7 +36,8 @@
   var COMPS = [
     { id: 'nov-2027',    label: 'Blue Element · November 2027 — dates to be announced' },
     { id: 'mini-2027',   label: 'USA Depth Nationals (AIDA & CMAS) — Mar 18–23, 2027' },
-    { id: 'may-2027',    label: 'Blue Element May · Open · May 6–18, 2027' },
+    { id: 'may-2027',    label: 'May 2027 · run by DARS on our platform · May 6–18, 2027' },
+    { id: 'jun-2027',    label: 'June 2027 · CMAS with DARS · June 5–14, 2027' },
     { id: 'undecided',   label: 'Not sure yet / more than one' }
   ];
 

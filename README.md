@@ -180,6 +180,7 @@ grown further pages (event pages, `plan-your-trip`, `host-with-us`, `enquire`, `
 | May Open | `comp-may-open` | TBD | TBD | TBD |
 
 - **8 Dec 2026:** the May Open becomes an 8-day event, 6–18 May 2027 (registration 6 May; competition days 8, 9, 11, 12, 14, 15, 17, 18 May), co-run with a partner (not named on the site yet). Entry fee, field size and record status are TBD, so the $850 `comp-may-open` Stripe link was **deactivated** and its buttons now say "Register interest" (email). The **December Depth Camp is full**: the `camp-week` link ("Blue Element Camp") was **deactivated** too and its buttons point to the March camp (`camps.html#march-camp`, up to nine divers a week). Both ids were taken out of `shop-links.js`. A footer enquiry form (chrome.js, same formsubmit.co endpoint as enquire.html) was added on every public page except enquire.html and the internal form pages.
+- **8 Dec 2026 (night), branch `harry-8dec-june`:** May 2027 is now a **DARS** event on our platform (`may-open-2027.html`, same URL and dates). Its sign-up buttons carry `data-dars` and stay inert until `DARS_URL` is set in the one script at the end of that page (marked `TODO DARS landing URL`). Blue Element's own event is the new **`june-2027.html`**: Blue Element × DARS, CMAS, 5–14 June 2027, WR status applied for, entry fee not shown. Its register-interest form posts via `june-interest.js` to the same formsubmit.co endpoint as `inquiry.js`. There is no Stripe link. The homepage hero carries a `.hero-ann` pill linking to it (site.css). `march-mini-2027.html` gained three entry + training package cards at list-price sums, marked `PRICE:` and awaiting Harry's OK, booked by WhatsApp.
 
 - Nov CMAS and March Mini were raised **$500 → $600 on 2026-08-22**.
 - The **competition page lists these four season events as clickable registration cards** (it used
@@ -291,7 +292,7 @@ via WhatsApp).
   `https://formsubmit.co/ajax/blueelementfreediving@gmail.com` (needs one confirmation click) or a
   Formspree URL to post silently.
 - Supports **`?for=<value>` prefill** so Stripe Payment Link success URLs can preselect the
-  product. Dropdown values: `comp-nov-2026`, `comp-march-mini-2027`, `comp-may-open-2027`,
+  product. Dropdown values: `comp-nov-2026`, `comp-march-mini-2027`, `comp-may-open-2027`, `comp-june-2027`,
   `camp-depth-dec-2026`, `camp-other`, `course-try`, `course-freediver`, `course-advanced`,
   `course-master`, `course-safety`, `course-instructor`, `train-autonomous`, `train-elite`,
   `train-coaching`.
@@ -362,7 +363,8 @@ via WhatsApp).
   everywhere with a visible breadcrumb). **If you edit an FAQ, a course card, a price or a
   breadcrumb, re-run it** (`python3 ../site-tools/jsonld.py .`) and then
   `python3 ../site-tools/validate_ld.py .`. No Review or AggregateRating, ever. No Event
-  schema for may-open-2027 (on hold) and nothing on november-2026.
+  schema for may-open-2027 (a DARS event) or june-2027 (CMAS sanction applied for; add a SportsEvent only
+  once CMAS confirms and the entry fee is set), and nothing on november-2026.
 - **Static fallback links:** every sitemap page has a `<nav id="staticNav">` block between
   `static-nav:start/end` comments so crawlers that don't run JS see every public page;
   `chrome.js` removes it on load. When you add or remove a public page, update `LINKS` in

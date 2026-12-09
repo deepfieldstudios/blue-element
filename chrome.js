@@ -43,6 +43,8 @@
     ]},
     { id: 'competition', label: 'Competitions', href: 'competition.html', pages: ['competition'], items: [
       { t: 'USA Nationals 2027', s: 'AIDA & CMAS · Mar 18–23, 2027', href: 'march-mini-2027.html' },
+      { t: 'May 2027 · DARS', s: 'Run by DARS on our platform · May 6–18', href: 'may-open-2027.html' },
+      { t: 'June 2027 · CMAS', s: 'With DARS · Jun 5–14, 2027', href: 'june-2027.html' },
       { t: 'Annual Competition', s: 'Every November · 2027 dates TBA', href: 'competition.html' },
       { t: 'Results & Records', s: 'National & world records set here', href: 'competition.html#results' },
       { t: 'Past Events', s: 'A decade of deep diving', href: 'competition.html#past' },
@@ -117,7 +119,7 @@
   var ASK_SKIP = ['enquire', 'athlete-info', 'headshot', 'new-diver', 'staff', 'onboarding', 'thankyou'];
   var ASK_TOPICS = ['Courses', 'Training', 'Depth camps', 'Competitions', 'Something else'];
   var ASK_DEFAULT = { courses: 'Courses', training: 'Training', camps: 'Depth camps', 'camp-dec': 'Depth camps',
-    competition: 'Competitions', 'march-mini-2027': 'Competitions', 'may-open-2027': 'Competitions', 'november-2026': 'Competitions' };
+    competition: 'Competitions', 'march-mini-2027': 'Competitions', 'may-open-2027': 'Competitions', 'june-2027': 'Competitions', 'november-2026': 'Competitions' };
   var askHtml = '';
   if (ASK_SKIP.indexOf(current) === -1) {
     var askPick = ASK_DEFAULT[current] || '';
