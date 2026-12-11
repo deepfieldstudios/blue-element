@@ -392,3 +392,35 @@ via WhatsApp).
   now skips any page missing from the tree); the chrome.js menu and footer don't list it yet.
 - **Sitemap `lastmod`** = the file's last commit date (`git log -1 --format=%cs -- <file>`).
 
+
+### Bot check on the forms (Cloudflare Turnstile, 11 Dec 2026)
+
+Harry, 11 Dec 2026: "we need captcha as well to buff security". `guard.js` gets a Turnstile token for every form that
+posts to a server; the Workers check it with Cloudflare before storing or sending anything.
+
+| Form | Page / script | Goes to | Check |
+|---|---|---|---|
+| Enquiry | `enquire.html` / `inquiry.js` | be-new-diver `/api/enquiry` → team inbox (was FormSubmit) | token required |
+| Footer "Ask us anything" | every public page / `chrome.js` (loads `guard.js` on first focus) | same | token required |
+| June 2027 register interest | `june-2027.html` / `june-interest.js` | same, plus the auto-reply to the visitor | token required |
+| Arrival form | `onboarding.html` / `onboarding.js` | same (was a FormSubmit alias) | token required |
+| New diver forms | `new-diver.html` / `new-diver.js` | be-new-diver `/api/submit` | token required after the grace time |
+| Athlete info + "Save and finish later" | `athlete-info.html` / `athlete-info.js` | be-athlete-info `/api/submit`, `/api/draft` | same |
+| Headshot | `headshot.html` / `headshot.js` | be-athlete-info `/api/headshot` | same |
+
+Not covered, on purpose: `comp-interest.js`, `host.js` and the `projects.js` brief only open the visitor's own email or
+WhatsApp (no server, so nothing for a bot to hit); `lead.js` is loaded by no page; `staff.html` writes only with a
+per-person signed link (`#k=<id>.<HMAC>`), so a bot without one gets 401 and a CAPTCHA adds nothing.
+
+- **Invisible for nearly everyone:** Managed widget, `appearance: interaction-only`. Cloudflare's script loads only when
+  someone starts on a form (plain page views carry nothing extra). If Cloudflare wants a tick, the box appears above
+  the form's error line with a one-line note. A refused send says "The quick spam check didn't go through" plus the
+  form's usual fallback (email link, WhatsApp line); pressing send again fetches a fresh token.
+- **Site key:** `SITE_KEY` at the top of `guard.js` (public). Empty = no token sent (the Workers then refuse once their
+  secret is set, so set both). The secret is only in the Workers (`TURNSTILE_SECRET`).
+- **Local testing:** on localhost `guard.js` uses Cloudflare's test keys: `?ts=pass` (default), `?ts=fail`,
+  `?ts=ask` (forces the tick box); `?api=http://127.0.0.1:8788` points the enquiry forms and new-diver at a local
+  Worker (8787 for athlete-info/headshot). Details: `../workers/new-diver/README.md` "Bot check".
+- **Cache-busting:** the form scripts are loaded as `?v=20261211`. Bump it when you change one.
+- Bots that already know the old FormSubmit addresses can still post to FormSubmit directly; once this is live,
+  nothing legitimate arrives that way.
