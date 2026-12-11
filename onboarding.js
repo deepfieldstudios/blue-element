@@ -1,10 +1,11 @@
 /* ============================================================
    BLUE ELEMENT — Arrival form (onboarding.html)
 
-   Seven answers, one email. Same delivery pattern as
-   comp-interest.js: with ENDPOINT set it posts as JSON and the
-   guest never leaves the page; with it empty it opens the guest's
-   mail client with everything pre-written to MAIL.
+   Seven answers, one email. With ENDPOINT set it posts as JSON and
+   the guest never leaves the page; with it empty it opens the guest's
+   mail client with everything pre-written to MAIL. Since 11 Dec 2026
+   ENDPOINT is the be-new-diver Worker's /api/enquiry: Turnstile bot
+   check (guard.js), then the team inbox (was a FormSubmit alias).
 
    ── TO GO LIVE — fill ENDPOINT once ─────────────────────────────
    • FormSubmit (no account): ENDPOINT =
@@ -18,7 +19,12 @@
    the matching value so the guest lands with the right thing chosen.
    ============================================================ */
 (function () {
-  var ENDPOINT = 'https://formsubmit.co/ajax/8995b7e3f311cf1091ae8ea3f6a59973'; // FormSubmit alias for blueelementfreediving@gmail.com (activated 20 Sep 2026); keeps the address out of the source
+  var ENDPOINT = 'https://be-new-diver.deepfieldstudios.workers.dev/api/enquiry'; // Worker: bot check, then the team inbox (11 Dec 2026; was a FormSubmit alias)
+  // Local testing only: <page>?api=http://127.0.0.1:8788 sends to a local Worker
+  try {
+    var api = new URLSearchParams(location.search).get('api');
+    if (api && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ENDPOINT = api.replace(/\/$/, '') + '/api/enquiry';
+  } catch (e) {}
   var MAIL = 'blueelementfreediving@gmail.com';
 
   var form = document.getElementById('obForm');
@@ -26,6 +32,9 @@
   var card = document.getElementById('obCard');
   var err = document.getElementById('obError');
   var submit = document.getElementById('obSubmit');
+  // Bot check (guard.js) adds the Turnstile token; without guard.js the request still goes and the Worker decides.
+  function post(url, init) { return window.BeGuard ? BeGuard.fetch(form, url, init) : fetch(url, init); }
+  if (window.BeGuard) BeGuard.watch(form, 'onboarding', err);
 
   // Preselect from ?for=
   try {
@@ -91,9 +100,9 @@
       _subject: subject, name: name, email: email, _replyto: email,
       arrival_date: val('arrival_date'), signed_up_for: text('signed_up_for'),
       insured: text('insured'), highest_certificate: text('highest_certificate'),
-      pbs_last_3_months: pbs, note: val('note') || '', _template: 'table'
+      pbs_last_3_months: pbs, note: val('note') || '', _template: 'table', form: 'onboarding'
     };
-    fetch(ENDPOINT, {
+    post(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
@@ -102,7 +111,7 @@
       done();
     }).catch(function () {
       submit.disabled = false; submit.textContent = 'Send';
-      fail('That didn’t send. Try again, or email ' + MAIL + '.');
+      fail((window.BeGuard && BeGuard.refused(form) ? 'The quick spam check didn’t go through.' : 'That didn’t send.') + ' Try again, or email ' + MAIL + '.');
     });
   });
 })();

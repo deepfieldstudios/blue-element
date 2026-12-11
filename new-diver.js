@@ -31,6 +31,7 @@
   if (!form) return;
   var card = document.getElementById('ndCard');
   var errBox = document.getElementById('ndErrors');
+  if (window.BeGuard) BeGuard.watch(form, 'new-diver', errBox);   // Turnstile bot check (11 Dec 2026)
   var submitBtn = document.getElementById('ndSubmit');
   var progress = document.getElementById('ndProgress');
   var el = function (n) { return form.elements[n]; };
@@ -329,7 +330,8 @@
       fail(res.error || 'Something went wrong on our side (' + xhr.status + ').');
     };
     xhr.onerror = function () { fail('The form didn’t go through. Check your connection and press Submit again.'); };
-    xhr.send(fd);
+    // Bot check (guard.js): the Turnstile token goes with the form and the Worker checks it.
+    (window.BeGuard ? BeGuard.token(form) : Promise.resolve('')).then(function (t) { if (t) fd.set('cf-turnstile-response', t); xhr.send(fd); });
   }
 
   function done(ref, doctorStillNeeded, group) {

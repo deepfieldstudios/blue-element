@@ -32,6 +32,7 @@
   if (!form) return;
   var card = document.getElementById('aiCard');
   var errBox = document.getElementById('aiErrors');
+  if (window.BeGuard) BeGuard.watch(form, 'athlete-info', errBox);   // Turnstile bot check (11 Dec 2026), also for "Save and finish later"
   var submitBtn = document.getElementById('aiSubmit');
   var progress = document.getElementById('aiProgress');
   var el = function (n) { return form.elements[n]; };
@@ -361,7 +362,8 @@
       fail(res.error || 'Something went wrong on our side (' + xhr.status + ').');
     };
     xhr.onerror = function () { fail('The upload didn’t go through. Check your connection and press Submit again.'); };
-    xhr.send(fd);
+    // Bot check (guard.js): the Turnstile token goes with the form and the Worker checks it.
+    (window.BeGuard ? BeGuard.token(form) : Promise.resolve('')).then(function (t) { if (t) fd.set('cf-turnstile-response', t); xhr.send(fd); });
   }
 
   function fail(msg) {
@@ -500,7 +502,8 @@
         saveBtn.disabled = false; saveBtn.textContent = 'Save and finish later';
         showErrors(['Saving didn’t go through. Check your connection and try again. Your answers are still kept on this device.']);
       };
-      xhr.send(fd);
+      // Bot check (guard.js): the Turnstile token goes with the form and the Worker checks it.
+      (window.BeGuard ? BeGuard.token(form) : Promise.resolve('')).then(function (t) { if (t) fd.set('cf-turnstile-response', t); xhr.send(fd); });
     });
   });
 

@@ -27,6 +27,7 @@
   if (!form) return;
   var card = document.getElementById('hsCard');
   var errBox = document.getElementById('hsErrors');
+  if (window.BeGuard) BeGuard.watch(form, 'headshot', errBox);   // Turnstile bot check (11 Dec 2026)
   var submitBtn = document.getElementById('hsSubmit');
   var progress = document.getElementById('hsProgress');
   var drop = document.getElementById('hDrop');
@@ -149,7 +150,8 @@
       fail(res.error || 'Something went wrong on our side (' + xhr.status + ').');
     };
     xhr.onerror = function () { fail('The upload didn’t go through. Check your connection and press Upload photo again.'); };
-    xhr.send(fd);
+    // Bot check (guard.js): the Turnstile token goes with the form and the Worker checks it.
+    (window.BeGuard ? BeGuard.token(form) : Promise.resolve('')).then(function (t) { if (t) fd.set('cf-turnstile-response', t); xhr.send(fd); });
   }
 
   function fail(msg) {

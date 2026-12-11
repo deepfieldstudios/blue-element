@@ -1,13 +1,21 @@
 /* ============================================================
    BLUE ELEMENT: June 2027 CMAS register-interest form (june-2027.html)
 
-   Posts name, email, country, disciplines and best depth to the same
-   FormSubmit endpoint the enquire page uses (team inbox). No payment.
+   Posts name, email, country, disciplines and best depth to the
+   be-new-diver Worker's /api/enquiry, like the enquire page (11 Dec 2026,
+   was FormSubmit): Turnstile bot check (guard.js), then the team inbox,
+   plus the automatic reply to the visitor (its text is in the Worker,
+   src/enquiry.js). No payment.
    If the post fails, the visitor gets a mailto link with their answers
    already written in, so nothing is lost.
    ============================================================ */
 (function () {
-  var ENDPOINT = 'https://formsubmit.co/ajax/blueelementfreediving@gmail.com'; // same as inquiry.js (enquire.html)
+  var ENDPOINT = 'https://be-new-diver.deepfieldstudios.workers.dev/api/enquiry'; // same as inquiry.js (enquire.html)
+  // Local testing only: <page>?api=http://127.0.0.1:8788 sends to a local Worker
+  try {
+    var api = new URLSearchParams(location.search).get('api');
+    if (api && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ENDPOINT = api.replace(/\/$/, '') + '/api/enquiry';
+  } catch (e) {}
   var MAIL = 'blueelementfreediving@gmail.com';
   var SUBJECT = 'June 2027 CMAS – register interest';
 
@@ -16,6 +24,9 @@
   var card = document.getElementById('jnCard');
   var msg = document.getElementById('jnMsg');
   var send = document.getElementById('jnSend');
+  // Bot check (guard.js) adds the Turnstile token; without guard.js the request still goes and the Worker decides.
+  function post(url, init) { return window.BeGuard ? BeGuard.fetch(form, url, init) : fetch(url, init); }
+  if (window.BeGuard) BeGuard.watch(form, 'june', msg);
 
   function say(text, kind) {
     if (!text) { msg.hidden = true; msg.textContent = ''; return; }
@@ -49,16 +60,14 @@
       best_depth: best ? best + ' m' : 'Not given',
       event: 'Blue Element × DARS · CMAS · 5–14 June 2027',
       page: location.href.split('#')[0],
-      _subject: SUBJECT + ': ' + name, _replyto: email, _template: 'table',
-      // FormSubmit emails this to the visitor straight away (9 Dec 2026: an automatic reply for every sign-up).
-      _autoresponse: 'Thanks for registering your interest in the CMAS June 2027 competition, Blue Element × DARS, 5–14 June 2027 in Soufrière Bay, Dominica. ' +
-        'Entry is $1,200 USD. We’ll email you the entry link and terms as soon as CMAS confirms the event. ' +
-        'Event page: https://blueelementdominica.com/june-2027.html. Questions? Email blueelementfreediving@gmail.com or WhatsApp +44 7554 739347. Blue Element Freediving, Soufrière, Dominica.'
+      _subject: SUBJECT + ': ' + name, _replyto: email,
+      // The Worker sends the visitor the automatic reply (9 Dec 2026 text, src/enquiry.js JUNE_REPLY).
+      form: 'june-2027'
     };
     send.disabled = true;
     send.textContent = 'Sending…';
     say('');
-    fetch(ENDPOINT, {
+    post(ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(data)
@@ -76,7 +85,7 @@
       var a = document.createElement('a');
       a.href = href; a.textContent = 'email it to us instead'; a.style.color = 'var(--be-teal)';
       msg.hidden = false; msg.className = 'jn-msg error';
-      msg.textContent = 'That didn’t go through. Please try again, or ';
+      msg.textContent = (window.BeGuard && BeGuard.refused(form) ? 'The quick spam check didn’t go through. ' : 'That didn’t go through. ') + 'Please try again, or ';
       msg.appendChild(a);
       msg.appendChild(document.createTextNode(' (your answers are filled in).'));
     }).then(function () {

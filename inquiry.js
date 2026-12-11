@@ -10,12 +10,15 @@
         the info-pack automation fires. no-cors, non-blocking.
      2. Team inbox  — posts the full enquiry (all fields) so a human
         follows up personally. This is what gates the "done" state.
+        Since 11 Dec 2026 it goes to the be-new-diver Worker, which checks
+        the Turnstile bot check (guard.js) and emails the team inbox from
+        the BE Gmail with Reply-To = the enquirer (was FormSubmit).
    If the team endpoint is empty, it falls back to the visitor's
    mail client with everything pre-written (nothing is lost).
 
    ── TO GO LIVE ──────────────────────────────────────────────────
-   • FORM_ENDPOINT is already the shared FormSubmit inbox (same as
-     the arrival form). Enquiries land in blueelementfreediving@gmail.com.
+   • FORM_ENDPOINT is the Worker's /api/enquiry (same as the footer,
+     June and arrival forms). Enquiries land in blueelementfreediving@gmail.com.
    • ML_ENDPOINT — paste the MailerLite embedded-form subscribe URL
      (from its HTML snippet's <form action="…">) to switch on the
      auto info-pack:
@@ -27,7 +30,12 @@
    ============================================================ */
 (function () {
   // ---- Delivery config ----
-  var FORM_ENDPOINT = 'https://formsubmit.co/ajax/blueelementfreediving@gmail.com'; // team inbox (same as onboarding)
+  var FORM_ENDPOINT = 'https://be-new-diver.deepfieldstudios.workers.dev/api/enquiry'; // Worker: bot check, then the team inbox (11 Dec 2026; was FormSubmit)
+  // Local testing only: <page>?api=http://127.0.0.1:8788 sends to a local Worker
+  try {
+    var api = new URLSearchParams(location.search).get('api');
+    if (api && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) FORM_ENDPOINT = api.replace(/\/$/, '') + '/api/enquiry';
+  } catch (e) {}
   var ML_ENDPOINT   = 'https://assets.mailerlite.com/jsonp/2646617/forms/199111073877460919/subscribe'; // MailerLite (Website — Leads)
   var ML_EMAIL_FIELD = 'fields[email]';
   var ML_NAME_FIELD  = 'fields[name]';
@@ -51,6 +59,8 @@
 
   var form = document.getElementById('eqForm');
   if (!form) return;
+  // Bot check (guard.js) adds the Turnstile token; without guard.js the request still goes and the Worker decides.
+  function post(url, init) { return window.BeGuard ? BeGuard.fetch(form, url, init) : fetch(url, init); }
   var card = document.getElementById('eqCard');
   var err = document.getElementById('eqError');
   var submit = document.getElementById('eqSubmit');
@@ -59,6 +69,7 @@
   var blocks = document.querySelectorAll('.eq-block');
 
   var avenue = 'competition';
+  if (window.BeGuard) BeGuard.watch(form, 'enquire', err);
 
   function setAvenue(a) {
     if (!AVENUE_LABEL[a]) a = 'competition';
@@ -198,8 +209,9 @@
     payload._subject = subject;
     payload._replyto = email;
     payload._template = 'table';
+    payload.form = 'enquire';
 
-    fetch(FORM_ENDPOINT, {
+    post(FORM_ENDPOINT, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify(payload)
@@ -209,7 +221,9 @@
     }).catch(function () {
       submit.disabled = false;
       submit.textContent = 'Send enquiry';
-      fail('That didn’t send. Email us at ' + MAIL + ' and we’ll pick it up.');
+      fail(window.BeGuard && BeGuard.refused(form)
+        ? 'The quick spam check didn’t go through. Press Send enquiry to try again, or email us at ' + MAIL + '.'
+        : 'That didn’t send. Email us at ' + MAIL + ' and we’ll pick it up.');
     });
   });
 })();

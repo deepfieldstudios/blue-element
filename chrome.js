@@ -115,7 +115,23 @@
   // ---- Footer enquiry form (Harry, 8 Dec 2026: "inquiry forms on the site can be good in a footer") ----
   // Email is the preferred channel, so the form sends to the team inbox through the same
   // endpoint as enquire.html (inquiry.js). Not shown where a full form already fills the page.
-  var ASK_ENDPOINT = 'https://formsubmit.co/ajax/' + MAIL;
+  // 11 Dec 2026: that endpoint is the be-new-diver Worker (Turnstile bot check, then the team
+  // inbox), was FormSubmit. guard.js loads only once someone starts on the form.
+  var ASK_ENDPOINT = 'https://be-new-diver.deepfieldstudios.workers.dev/api/enquiry';
+  try {   // local testing only: <page>?api=http://127.0.0.1:8788
+    var askApi = new URLSearchParams(location.search).get('api');
+    if (askApi && /^(localhost|127\.0\.0\.1)$/.test(location.hostname)) ASK_ENDPOINT = askApi.replace(/\/$/, '') + '/api/enquiry';
+  } catch (e) {}
+  var askGuard = function () {
+    if (window.BeGuard) return Promise.resolve(window.BeGuard);
+    return new Promise(function (ok) {
+      var s = document.createElement('script');
+      s.src = 'guard.js?v=20261211';
+      s.onload = function () { ok(window.BeGuard || null); };
+      s.onerror = function () { ok(null); };
+      document.head.appendChild(s);
+    });
+  };
   var ASK_SKIP = ['enquire', 'athlete-info', 'headshot', 'new-diver', 'staff', 'onboarding', 'thankyou'];
   var ASK_TOPICS = ['Courses', 'Training', 'Depth camps', 'Competitions', 'Something else'];
   var ASK_DEFAULT = { courses: 'Courses', training: 'Training', camps: 'Depth camps', 'camp-dec': 'Depth camps',
@@ -187,8 +203,14 @@
     };
     var askFail = function () {
       askStatus.className = 'fa-status is-error';
-      askStatus.innerHTML = 'That didn’t send. Please email us at <a href="mailto:' + MAIL + '">' + MAIL + '</a>.';
+      askStatus.innerHTML = (window.BeGuard && BeGuard.refused(askForm) ? 'The quick spam check didn’t go through. Press Send to try again, or email' : 'That didn’t send. Please email') +
+        ' us at <a href="mailto:' + MAIL + '">' + MAIL + '</a>.';
     };
+    var askStart = function () {
+      askForm.removeEventListener('focusin', askStart);
+      askGuard().then(function (G) { if (G) G.watch(askForm, 'footer', askForm.querySelector('.fa-actions'), true); });
+    };
+    askForm.addEventListener('focusin', askStart);
     askForm.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var f = askForm.elements;
@@ -209,16 +231,17 @@
       askSend.disabled = true;
       askSend.textContent = 'Sending…';
       askSay('');
-      fetch(ASK_ENDPOINT, {
+      var askInit = {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify({
-          name: name, email: email, interest: topic, message: msg,
+          form: 'footer', name: name, email: email, interest: topic, message: msg,
           page: location.href.split('#')[0],
           _subject: 'Website enquiry (footer): ' + topic + ', ' + name,
           _replyto: email, _template: 'table'
         })
-      }).then(function (r) {
+      };
+      askGuard().then(function (G) { return G ? G.fetch(askForm, ASK_ENDPOINT, askInit) : fetch(ASK_ENDPOINT, askInit); }).then(function (r) {
         if (!r.ok) throw new Error('bad status');
         return r.json().catch(function () { return {}; });
       }).then(function (j) {
