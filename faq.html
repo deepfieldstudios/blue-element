@@ -40,8 +40,14 @@
   then re-run ../site-tools/jsonld.py . so the FAQPage JSON-LD matches the visible answers.
   Markup rule for jsonld.py/validate_ld.py: keep each answer inside one .inner, plain text plus
   <a> links only, with a space (never punctuation) right before <a> and right after </a>.
-  Left out until Harry settles them: certification fees, founders, records totals, minimum age,
-  the March package prices and the proposed USA Nationals terms (packages, CMAS fee, forms due).
+  Harry's answers, 11 Dec 2026: certification included; Jonathan Sunnex is the founder, Harry
+  McCahill Managing Director; multiple world records (no national-record total is sourced, so
+  none is given); under-18s with parental consent; insurance required for competitions and
+  autonomous training, course students covered by the instructor insurance; whale swims only
+  through permit-holding licensed operators; under $1,000 paid in full, $1,000+ may pay a 50%
+  deposit with the balance 6 weeks before the start.
+  Still left out: the March package prices and the proposed USA Nationals terms (packages, CMAS
+  fee, forms due), until Harry approves them.
 -->
 <style>
   /* ---- FAQ hub (scoped) ---- */
@@ -109,6 +115,14 @@
     },
     {
      "@type": "Question",
+     "name": "Is certification included in the course price?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. Course prices include certification, all freediving equipment and platform fees, per person in US dollars. The courses page lists what every course includes."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "AIDA or Molchanovs: which should I choose?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -169,6 +183,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "A few hundred metres. On courses and camps you swim out to it in about five minutes, with no boat and no waiting around. Read more about the platform and the bay."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Who runs Blue Element?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Blue Element was founded by Jonathan Sunnex, who leads coaching and elite support, and Harry McCahill is Managing Director. Meet them and the rest of the crew on the about page before you come."
      }
     },
     {
@@ -257,6 +279,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Three more this season on our platform in Soufrière Bay: the USA Depth Nationals under AIDA and CMAS (18–23 March 2027), an eight-day event run by DARS (6–18 May 2027) and a CMAS competition with DARS (5–14 June 2027). The November competition returns in November 2027, dates to be announced. Every event has its own page, listed on the competitions page with dates and entry details."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What records have been set at Blue Element?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Multiple freediving world records have been set on our line, and national and continental records fall almost every edition. Athletes from more than 30 nations have competed here; see results and records on the competitions page."
      }
     },
     {
@@ -392,7 +422,7 @@
      "name": "Can I see whales while I'm here?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Blue Element offers whale encounters only through trusted licensed providers, not directly. Ask us and we'll put you in touch; the Dominica page covers the island's wildlife."
+      "text": "Blue Element doesn’t run whale trips itself. We arrange whale watching, or permitted swimming with the whales, through licensed local operators who hold the permits; ask us and we’ll put you in touch, and see the camps page for more."
      }
     },
     {
@@ -416,7 +446,7 @@
      "name": "What dive insurance do I need?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Insurance that covers freediving to the depths you intend to dive, including emergency medical treatment, hyperbaric treatment and repatriation; many standard travel policies exclude freediving, so check the wording. DAN is the usual choice, and cover is required for competitions and autonomous training. Our terms set out exactly what a policy must cover."
+      "text": "Dive insurance is required for competitions and autonomous (solo) training, and it must cover freediving to the depths you intend to dive, including emergency medical treatment, hyperbaric treatment and repatriation; DAN is the usual choice. Course students are covered by our instructor insurance during their course. Our terms set out exactly what a policy must cover."
      }
     },
     {
@@ -425,6 +455,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Yes. Everyone signs Blue Element's liability release and the relevant agency's medical and liability forms before entering the water: no signature, no diving. After you book a course, training, coaching or a camp, we email you a link to sign them on screen in about five minutes; section 6 of our terms has the full rule."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is there a minimum age?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Under-18s are welcome with parental consent: a parent or guardian signs the medical statement and liability release too. The certifying agency’s minimum ages still apply to each course, and section 8 of our terms has the rule."
      }
     },
     {
@@ -448,7 +486,7 @@
      "name": "When do I pay?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Courses, coaching, training and camps are paid in full at booking, and competition entries in full at registration. All prices are in US dollars, payment is taken by card through Stripe, and a place is only held once payment has cleared. The booking terms have the detail."
+      "text": "Bookings under $1,000 are paid in full at booking. For bookings of $1,000 or more you can pay a 50% deposit instead, with the balance due 6 weeks before the start; email us before you book to pay this way. Prices are in US dollars, payment is by card through Stripe, and the booking terms have the detail."
      }
     },
     {
@@ -571,6 +609,7 @@
       <div class="acc-item"><button class="acc-q">Which course should I start with? <span class="ico"></span></button><div class="acc-a"><div class="inner">If you've never freedived, Try Freediving is a half-day taste with first dives to around 6 m, for $175. Most divers begin with the Freediver course (AIDA 2 / Wave 1): two to three days and dives to 16–20 m, for $450. The <a href="courses.html">courses page</a> sets out every level side by side.</div></div></div>
       <div class="acc-item"><button class="acc-q">How deep will I go on a course? <span class="ico"></span></button><div class="acc-a"><div class="inner">It depends on the course and on you. AIDA 2 divers usually reach 16–20 m, AIDA 3 divers 24–30 m and AIDA 4 divers go beyond 38 m, and we never push: depth comes from comfort and clean equalisation. Target depths and prerequisites for each level are in the table on the <a href="courses.html">courses page</a> under Find your level.</div></div></div>
       <div class="acc-item"><button class="acc-q">How much do courses cost? <span class="ico"></span></button><div class="acc-a"><div class="inner">Per person, in US dollars: Try Freediving $175, Freediver $450, Advanced Freediver $525, Master Freediver $650 and the AIDA Instructor Course $1,500. Every course can be <a href="book.html#courses">booked and paid online</a> on our booking page.</div></div></div>
+      <div class="acc-item"><button class="acc-q">Is certification included in the course price? <span class="ico"></span></button><div class="acc-a"><div class="inner">Yes. Course prices include certification, all freediving equipment and platform fees, per person in US dollars. The <a href="courses.html">courses page</a> lists what every course includes.</div></div></div>
       <div class="acc-item"><button class="acc-q">AIDA or Molchanovs: which should I choose? <span class="ico"></span></button><div class="acc-a"><div class="inner">Both are world-class and we certify in either. AIDA is the most widely recognised competitive curriculum, while Molchanovs adds a strong online training community and the Wave pathway to Wave 4; the water, coaching and safety are the same either way. Tell us your goals on the <a href="enquire.html?for=course">course enquiry form</a> and we'll recommend the best fit.</div></div></div>
       <div class="acc-item"><button class="acc-q">Can I combine courses on one trip? <span class="ico"></span></button><div class="acc-a"><div class="inner">Yes. Many divers do AIDA 2 and 3 back to back, or AIDA 3 and 4, and we plan the schedule with recovery and rest days and discount combined and group bookings. Send your dates on the <a href="enquire.html?for=course">course enquiry form</a> and we'll put it together.</div></div></div>
       <div class="acc-item"><button class="acc-q">How many students are there per instructor? <span class="ico"></span></button><div class="acc-a"><div class="inner">No more than four students per instructor, and every course has a dedicated in-water safety diver. See what else every course includes on the <a href="courses.html">courses page</a> before you book.</div></div></div>
@@ -579,6 +618,7 @@
       <div class="acc-item"><button class="acc-q">What should I bring? <span class="ico"></span></button><div class="acc-a"><div class="inner">Swimwear, a towel and reef-safe sun protection. We provide all freediving equipment, but you're welcome to bring your own mask, wetsuit, fins or computer if you have gear you prefer. The <a href="plan-your-trip.html">plan your trip</a> page covers everything else to sort before you come.</div></div></div>
       <div class="acc-item"><button class="acc-q">What's the water like? <span class="ico"></span></button><div class="acc-a"><div class="inner">Warm and clear: 26–30°C all year (coolest in March, warmest in September), with 20–30 m visibility and almost no current. Soufrière Bay is a sheltered volcanic crater that drops steeply a few metres from shore, and the <a href="facts.html">at a glance</a> page has all the conditions in one place.</div></div></div>
       <div class="acc-item"><button class="acc-q">How far is the platform from the beach? <span class="ico"></span></button><div class="acc-a"><div class="inner">A few hundred metres. On courses and camps you swim out to it in about five minutes, with no boat and no waiting around. Read more <a href="about.html#platform">about the platform</a> and the bay.</div></div></div>
+      <div class="acc-item"><button class="acc-q">Who runs Blue Element? <span class="ico"></span></button><div class="acc-a"><div class="inner">Blue Element was founded by Jonathan Sunnex, who leads coaching and elite support, and Harry McCahill is Managing Director. Meet them and the rest of the crew on the <a href="about.html#team">about page</a> before you come.</div></div></div>
     </div>
   </div>
 </section>
@@ -616,6 +656,7 @@
     </div>
     <div class="acc reveal">
       <div class="acc-item"><button class="acc-q">Which competitions are coming up? <span class="ico"></span></button><div class="acc-a"><div class="inner">Three more this season on our platform in Soufrière Bay: the USA Depth Nationals under AIDA and CMAS (18–23 March 2027), an eight-day event run by DARS (6–18 May 2027) and a CMAS competition with DARS (5–14 June 2027). The November competition returns in November 2027, dates to be announced. Every event has its own page, listed on the <a href="competition.html">competitions page</a> with dates and entry details.</div></div></div>
+      <div class="acc-item"><button class="acc-q">What records have been set at Blue Element? <span class="ico"></span></button><div class="acc-a"><div class="inner">Multiple freediving world records have been set on our line, and national and continental records fall almost every edition. Athletes from more than 30 nations have competed here; see <a href="competition.html#results">results and records</a> on the competitions page.</div></div></div>
       <div class="acc-item"><button class="acc-q">When is the 2027 USA Depth Nationals? <span class="ico"></span></button><div class="acc-a"><div class="inner">18–23 March 2027 in Soufrière Bay: registration on Thursday 18 March, competition days on 19, 20, 22 and 23 March, and a rest day on Sunday 21. Plan to arrive by the 17th; the full schedule and event pack are on the <a href="march-mini-2027.html">USA Nationals page</a> with everything you need to enter.</div></div></div>
       <div class="acc-item"><button class="acc-q">How much is entry to the USA Nationals, and when do entries close? <span class="ico"></span></button><div class="acc-a"><div class="inner">$600 USD per athlete under either AIDA or CMAS, and entries close 1 March 2027. It's open to international athletes, with the USA national titles decided among USA athletes. <a href="march-mini-2027.html">Register and pay</a> on the event page.</div></div></div>
       <div class="acc-item"><button class="acc-q">How does CMAS entry work for the USA Nationals? <span class="ico"></span></button><div class="acc-a"><div class="inner">Pay your $600 entry on our site, then we email you the CMAS registration link so you can pay your CMAS fee to CMAS. The CMAS event is Category D, a National Open Competition with Senior and Masters age categories; the <a href="march-mini-2027.html">USA Nationals page</a> has the details.</div></div></div>
@@ -645,7 +686,7 @@
       <div class="acc-item"><button class="acc-q">How long should I come for? <span class="ico"></span></button><div class="acc-a"><div class="inner">A single course takes a few days, and back-to-back courses or a first depth trip suit a week or two. For a real progression block most divers come for 1–3 months, because the conditions are consistent year-round. The <a href="plan-your-trip.html">plan your trip</a> page helps you shape the visit.</div></div></div>
       <div class="acc-item"><button class="acc-q">Can my non-diving partner come too? <span class="ico"></span></button><div class="acc-a"><div class="inner">Of course. Dominica is one of the Caribbean's great nature islands, with rainforest, rivers, hot springs and hikes. Mention it on your <a href="enquire.html">enquiry</a> and we'll point them at the best of it.</div></div></div>
       <div class="acc-item"><button class="acc-q">What can I do on days off the line? <span class="ico"></span></button><div class="acc-a"><div class="inner">Snorkel over the volcanic vents at Champagne Reef, a short hop from the bay, or head inland to Trafalgar Falls, Victoria Falls, Emerald Pool, Titou Gorge and the Waitukubuli National Trail. The <a href="dominica.html">Dominica page</a> has more ideas.</div></div></div>
-      <div class="acc-item"><button class="acc-q">Can I see whales while I'm here? <span class="ico"></span></button><div class="acc-a"><div class="inner">Blue Element offers whale encounters only through trusted licensed providers, not directly. Ask us and we'll put you in touch; the <a href="dominica.html">Dominica page</a> covers the island's wildlife.</div></div></div>
+      <div class="acc-item"><button class="acc-q">Can I see whales while I'm here? <span class="ico"></span></button><div class="acc-a"><div class="inner">Blue Element doesn&rsquo;t run whale trips itself. We arrange whale watching, or permitted swimming with the whales, through licensed local operators who hold the permits; ask us and we&rsquo;ll put you in touch, and see the <a href="camps.html">camps page</a> for more.</div></div></div>
     </div>
   </div>
 </section>
@@ -661,8 +702,9 @@
     <div class="acc reveal">
       <div class="acc-item"><button class="acc-q">How do you keep divers safe? <span class="ico"></span></button><div class="acc-a"><div class="inner">The platform runs a counter-ballast mainline with sonar depth tracking, a dedicated safety chief, in-water safety divers staged through the dive and surface oxygen on hand. Every course has a dedicated in-water safety diver, and deep dives have three or more safety divers. The <a href="facts.html">at a glance</a> page lists the full safety setup.</div></div></div>
       <div class="acc-item"><button class="acc-q">Do I need a medical before I dive? <span class="ico"></span></button><div class="acc-a"><div class="inner">Everyone completes the AIDA medical statement before diving. If you answer yes to any question, a doctor signs you off first: that's normal and doesn't rule you out, so check with your doctor early if in doubt. The <a href="plan-your-trip.html">plan your trip</a> page lists what to sort before you land.</div></div></div>
-      <div class="acc-item"><button class="acc-q">What dive insurance do I need? <span class="ico"></span></button><div class="acc-a"><div class="inner">Insurance that covers freediving to the depths you intend to dive, including emergency medical treatment, hyperbaric treatment and repatriation; many standard travel policies exclude freediving, so check the wording. DAN is the usual choice, and cover is required for competitions and autonomous training. Our <a href="terms.html#insurance">terms</a> set out exactly what a policy must cover.</div></div></div>
+      <div class="acc-item"><button class="acc-q">What dive insurance do I need? <span class="ico"></span></button><div class="acc-a"><div class="inner">Dive insurance is required for competitions and autonomous (solo) training, and it must cover freediving to the depths you intend to dive, including emergency medical treatment, hyperbaric treatment and repatriation; DAN is the usual choice. Course students are covered by our instructor insurance during their course. Our <a href="terms.html#insurance">terms</a> set out exactly what a policy must cover.</div></div></div>
       <div class="acc-item"><button class="acc-q">Do I sign a waiver? <span class="ico"></span></button><div class="acc-a"><div class="inner">Yes. Everyone signs Blue Element's liability release and the relevant agency's medical and liability forms before entering the water: no signature, no diving. After you book a course, training, coaching or a camp, we email you a link to sign them on screen in about five minutes; section 6 of our <a href="terms.html#fitness">terms</a> has the full rule.</div></div></div>
+      <div class="acc-item"><button class="acc-q">Is there a minimum age? <span class="ico"></span></button><div class="acc-a"><div class="inner">Under-18s are welcome with parental consent: a parent or guardian signs the medical statement and liability release too. The certifying agency&rsquo;s minimum ages still apply to each course, and section 8 of our <a href="terms.html#safety">terms</a> has the rule.</div></div></div>
       <div class="acc-item"><button class="acc-q">What medical cover is there at competitions? <span class="ico"></span></button><div class="acc-a"><div class="inner">Two medics on standby, two deco oxygen kits, a full face-mask deco kit, CPAP kits and an on-site defibrillator, with an evacuation plan by boat and road to hospital in Roseau and the Coast Guard on alert. Each event page, such as the <a href="march-mini-2027.html">USA Nationals</a> page, sets out the full safety plan.</div></div></div>
     </div>
   </div>
@@ -678,7 +720,7 @@
     </div>
     <div class="acc reveal">
       <div class="acc-item"><button class="acc-q">How do I book? <span class="ico"></span></button><div class="acc-a"><div class="inner">Courses, training, private coaching, camps and competition entries can be booked and paid online on the <a href="book.html">booking page</a> by card, Apple Pay or Google Pay. Not sure what's right for you? Tell us your level and dates on the <a href="enquire.html">enquiry form</a> and we'll plan it with you.</div></div></div>
-      <div class="acc-item"><button class="acc-q">When do I pay? <span class="ico"></span></button><div class="acc-a"><div class="inner">Courses, coaching, training and camps are paid in full at booking, and competition entries in full at registration. All prices are in US dollars, payment is taken by card through Stripe, and a place is only held once payment has cleared. The <a href="terms.html#booking">booking terms</a> have the detail.</div></div></div>
+      <div class="acc-item"><button class="acc-q">When do I pay? <span class="ico"></span></button><div class="acc-a"><div class="inner">Bookings under $1,000 are paid in full at booking. For bookings of $1,000 or more you can pay a 50% deposit instead, with the balance due 6 weeks before the start; email us before you book to pay this way. Prices are in US dollars, payment is by card through Stripe, and the <a href="terms.html#booking">booking terms</a> have the detail.</div></div></div>
       <div class="acc-item"><button class="acc-q">What's the cancellation policy for courses and coaching? <span class="ico"></span></button><div class="acc-a"><div class="inner">For courses, private coaching and single training days: 14 days' notice or more gets a full refund or a free reschedule, 7–13 days gets 50% or one free reschedule, and under 7 days or a no-show gets no refund. Cancel in writing by email; the full <a href="terms.html#refunds">cancellation table</a> is in our terms.</div></div></div>
       <div class="acc-item"><button class="acc-q">What's the cancellation policy for depth camps? <span class="ico"></span></button><div class="acc-a"><div class="inner">With 30 days' notice or more you get 50% of the fee back. Under 30 days there's no refund, but your place is transferable to someone who meets the entry requirements; see <a href="terms.html#refunds">depth camps</a> in our terms.</div></div></div>
       <div class="acc-item"><button class="acc-q">Can I cancel a multi-day training block? <span class="ico"></span></button><div class="acc-a"><div class="inner">With 60 days' notice or more you get a full refund less a $75 administration fee, with 30–59 days 50% of the fee, and under 30 days no refund, though your place is transferable. The <a href="terms.html#refunds">refund tables</a> cover every case.</div></div></div>
