@@ -30,7 +30,7 @@
    ============================================================ */
 (function () {
   if (window.BeGuard) return;
-  var SITE_KEY = '';   // the "Blue Element forms" widget, Deep Field Cloudflare account (public key)
+  var SITE_KEY = '0x4AAAAAAGq15SGam_f66PU1';   // the "Blue Element forms" widget, Deep Field Cloudflare account (public key)
   var TEST_KEYS = { pass: '1x00000000000000000000BB', fail: '2x00000000000000000000BB', ask: '3x00000000000000000000FF' };
   var API = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=beGuardReady';
   var FIELD = 'cf-turnstile-response';
