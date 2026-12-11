@@ -189,7 +189,7 @@ grown further pages (event pages, `plan-your-trip`, `host-with-us`, `enquire`, `
 - Course prices: Try **$150 → $175**; Freediver **$395 → $450**. Specialist cards added: Vertical
   Blue Safety **$450**, No Limits Session **$150**, AIDA Instructor **$1500**, Advanced EQ Clinic
   **$150**.
-- Camps: BE Camp `camp-week` **$725, cap 12**; Matt Hill retreat `retreat-matt-hill` **$750**.
+- Camps: BE Camp `camp-week` **$725, cap 12**; March Depth Camp with Arron Walker, slot `retreat-matt-hill` **$750** (the slot id is historical; every visible name says March Depth Camp).
 - Training passes: autonomous day/week/month **$35 / $125 / $375**; elite day/month **$75 / $675**.
   Private coaching **from $95**. Courses are **unlimited** (no cap).
 - Pricing reconciliation rule used when merging the old WordPress `courses-training` page into the
@@ -227,8 +227,8 @@ grown further pages (event pages, `plan-your-trip`, `host-with-us`, `enquire`, `
 - **Checkout field decisions (2026-08-22):** competition checkout collects **name + email only**
   (Stripe default fields, no custom fields). **Private coaching stays an email enquiry** — variable
   price, no Stripe link. Capped items use Stripe's **redemption limit = cap**.
-- **Matt Hill retreat = ONE shared Payment Link** across both March weeks (Harry's call), with a
-  Stripe "which week?" dropdown and a cap equal to the combined total.
+- **March Depth Camp = ONE shared Payment Link** across both March weeks (Harry's call), with a
+  Stripe "which week?" dropdown and a cap equal to the combined total (18: nine a week).
 - Checklist for creating the links: `04_Build/PAYMENT_LINKS_CHECKLIST.md`.
 
 ### `shop-links.js` — the single source of checkout wiring
@@ -332,9 +332,8 @@ via WhatsApp).
 
 ### Open items
 
-- **Capacities still unconfirmed:** Depth Camp ($725) and the Matt Hill retreat ($750) — the camp
-  caps recorded above (camp-week 12; Matt Hill = combined total across both March weeks) came
-  later, so reconcile before relying on them.
+- **Capacities:** the December Depth Camp was capped at 9 (full, closed 8 Dec 2026); the March Depth
+  Camp link is capped at 18, nine a week across both weeks (8 Dec 2026).
 - Coaching **full-day price** not set.
 - The **May 2026 event** was never resolved.
 - Countdown "first official top" day is left at **Nov 10**, which is within the window but was
@@ -351,6 +350,16 @@ via WhatsApp).
   minutes from the airport; the depth camp week is 6 days on the line; whales: "Blue Element
   offers whale encounters only through trusted licensed providers, not directly." Say exactly
   that wherever whales come up, no more.
+- **Confirmed facts (Harry, 11 Dec 2026), applied site-wide on `growth/faq-hub`:** course prices
+  include certification; Jonathan Sunnex is the founder (one founder) and Harry McCahill is Managing
+  Director (also in the Organization JSON-LD); multiple world records have been set here (no
+  all-time national-record count is sourced, so none is shown: no "100+", no "hundreds"); under-18s
+  are welcome with a parent or guardian's consent and signature; a depth camp is 6 days on the line
+  and the March camps are Arron Walker's; dive insurance is required for competitions and autonomous
+  training, while course students are covered by the instructor insurance; whale watching and
+  permitted whale swims only through licensed operators who hold the permits, never run by Blue
+  Element; bookings under $1,000 are paid in full, $1,000 or more may pay a 50% deposit with the
+  balance 6 weeks before the start.
 - **Images:** every `.jpg` in `assets/media` is real baseline JPEG now (PNG and MPO data were
   re-encoded at quality 82). Long side max 2400 px, and the three portrait originals are 2000.
   Every raster `<img>` carries `width`/`height`; below-the-fold ones `loading="lazy"

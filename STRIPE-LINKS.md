@@ -72,7 +72,7 @@ These fifteen are live and working. Listed so nothing gets duplicated.
 | `course-instructor` | AIDA Instructor Course | $1500 |
 | `eq-clinic` | Advanced EQ Clinic | $150 |
 | `camp-week` | Depth Camp, December week: **DEACTIVATED 8 Dec 2026** (camp full) | $750 |
-| `retreat-matt-hill` | BE × Matt Hill retreat | — |
+| `retreat-matt-hill` | March Depth Camp with Arron Walker, 6–11 / 13–18 Mar 2027 (one link for both weeks; slot id is historical) | $750 |
 | `comp-nov-aida` | November 2026 entry | $850 |
 | `comp-nov-aida-training` | November 2026 entry + 1 month training | $1100 |
 | `comp-mar-aida` | AIDA USA Nationals 2027 entry (product renamed 9 Dec 2026 from "Blue Element March mini"; limit of 20 removed, uncapped) | $600 |
@@ -179,7 +179,7 @@ Every link gets "Let customers adjust quantity" turned on. Two settings only:
 | Blue Element November 2026 — Entry + 1 month training | `comp-nov-aida-training` |
 | Blue Element May Open (deactivated 8 Dec 2026) | `comp-may-open` |
 | Blue Element Camp (deactivated 8 Dec 2026) | `camp-week` |
-| Matt Hill depth camp | `retreat-matt-hill` |
+| March Depth Camp with Arron Walker (renamed 5 Dec 2026) | `retreat-matt-hill` |
 
 **Unlimited** (8 links) — maximum 99, Stripe's ceiling
 
@@ -205,7 +205,7 @@ field. **Entry numbers still have to be watched manually.**
 ### Field sizes, for reference
 
 November 2026 **42** · March Mini **uncapped** (Harry, 2 Dec 2026; was 20) ·
-May Open **30** · December Depth Camp **9** · Matt Hill camp 16-payment link cap.
+May Open **30** · December Depth Camp **9** · March Depth Camp **18** (nine a week, both weeks on one link).
 
 The 42 is not currently stated anywhere on the site — the other three
 competition pages show their athlete count in the hero, November does not.
