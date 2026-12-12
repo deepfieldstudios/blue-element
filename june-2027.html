@@ -32,6 +32,8 @@
 <meta name="twitter:image" content="https://blueelementdominica.com/assets/media/comp/jun-hero.jpg" />
 <style>
   /* Register-interest form (June page only); field styles come from .ci-field in site.css */
+  .jn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(16px,2.4vw,26px);margin-top:clamp(30px,4vw,48px);align-items:start;}
+  .jn-grid .jn-card{margin-top:0;}
   .jn-card{background:#fff;border:1px solid rgba(4,79,125,.14);border-radius:20px;padding:34px 30px;max-width:760px;}
   @media(max-width:560px){.jn-card{padding:26px 20px;}}
   .jn-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px;}
@@ -169,7 +171,19 @@
       <h2 class="display">5–14 June 2027.</h2>
       <p class="lead">Registration is Saturday 5 June; the first competition day is Monday 7 June. <strong>Entry $1,200 USD.</strong> Register your interest now; we&rsquo;ll send payment details once CMAS confirms the event.</p>
     </div>
-    <div class="jn-card reveal d1" id="jnCard">
+    <!-- June entry (Harry, 12 Dec 2026): register interest until the CMAS Board approves; then a $1,200 Stripe link.
+         CMAS Cat C (Olga, 9 Dec), responsible federation USFF, Seniors + Masters M1–M3, CMAS Portal registration closes 15 May 2027. -->
+    <div class="jn-grid">
+    <div class="ev-tiers reveal d1" style="--tier-on-light:1;margin-top:0;grid-template-columns:1fr;">
+      <div class="ev-tier lead">
+        <img class="tier-logo" src="assets/logo/agencies/cmas.svg" width="439" height="502" alt="CMAS, World Underwater Federation" decoding="async" />
+        <p class="lbl" style="flex:none;">CMAS · Category C · World Record status applied for</p>
+        <p class="amt" style="flex:none;">$1,200<u>USD</u></p>
+        <p>Six competition days, any depth discipline on any day: CWT, CWTB, CNF or FIM. Seniors and Masters (M1, M2, M3) ranked separately. The CMAS competition fee is separate and paid on the CMAS Portal, where registration closes 15 May 2027.</p>
+        <p style="flex:none;margin-top:10px;"><strong>No payment yet.</strong> Register your interest and we&rsquo;ll email you the payment link as soon as CMAS confirms the event.</p>
+      </div>
+    </div>
+    <div class="jn-card reveal d2" id="jnCard">
       <form id="jnForm" novalidate>
         <!-- honeypot: real people never see this -->
         <input class="jn-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
@@ -211,6 +225,27 @@
         <p>Thanks. We&rsquo;ll email you payment details as soon as CMAS confirms the event.</p>
       </div>
     </div>
+    </div>
+    <!-- Training before the competition: same table as the March page (Harry, 12 Dec 2026). -->
+    <div class="reveal d2" id="training" style="margin-top:clamp(40px,5vw,64px);">
+      <p class="eyebrow">Train before the competition</p>
+      <h3 style="color:var(--be-ocean-blue);margin-top:12px;">Arrive early and train on the line.</h3>
+      <p style="margin-top:12px;max-width:760px;font-size:15px;line-height:1.65;color:var(--be-text-soft);">Training is booked separately from your entry, by the week or the month, at one of two levels. <a href="training.html#levels" style="color:var(--be-teal);font-weight:600;">Read about both levels →</a></p>
+    </div>
+    <div class="ltable cmp reveal d2" role="table" aria-label="Autonomous and Elite training compared">
+      <div class="row head" role="row"><div class="cell" role="columnheader">Training level</div><div class="cell" role="columnheader">Autonomous<span class="s">Self-directed</span></div><div class="cell" role="columnheader">Elite<span class="s">Full support</span></div></div>
+      <div class="row price" role="row"><div class="cell" role="rowheader"><span class="t">Per week</span></div><div class="cell" role="cell"><span class="big">$125</span></div><div class="cell" role="cell"><span class="big">$225</span></div></div>
+      <div class="row price" role="row"><div class="cell" role="rowheader"><span class="t">Per month</span></div><div class="cell" role="cell"><span class="big">$375</span></div><div class="cell" role="cell"><span class="big">$675</span></div></div>
+      <div class="row" role="row"><div class="cell" role="rowheader"><span class="t">Counter-ballasted mainline, to 145&nbsp;m</span></div><div class="cell" role="cell"><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="sr-only">Included</span></span></div><div class="cell" role="cell"><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="sr-only">Included</span></span></div></div>
+      <div class="row" role="row"><div class="cell" role="rowheader"><span class="t">Fully rigged platform: lanyard, bottom plate, set depths</span></div><div class="cell" role="cell"><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="sr-only">Included</span></span></div><div class="cell" role="cell"><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="sr-only">Included</span></span></div></div>
+      <div class="row" role="row"><div class="cell" role="rowheader"><span class="t">Safety</span></div><div class="cell" role="cell">Buddy system, supervised by Blue Element</div><div class="cell" role="cell">Blue Element safety divers staged through the dive</div></div>
+      <div class="row" role="row"><div class="cell" role="rowheader"><span class="t">Sonar depth tracking</span></div><div class="cell" role="cell"><span class="no" aria-label="Not included">—</span></div><div class="cell" role="cell"><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="sr-only">Included</span></span></div></div>
+      <div class="row" role="row"><div class="cell" role="rowheader"><span class="t">Deco O₂</span></div><div class="cell" role="cell"><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="sr-only">Included</span></span></div><div class="cell" role="cell"><span class="ok"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span class="sr-only">Included</span></span></div></div>
+      <div class="row" role="row"><div class="cell" role="rowheader"><span class="t">Coaching, video review &amp; debrief</span></div><div class="cell" role="cell"><span class="no" aria-label="Not included">—</span></div><div class="cell" role="cell">Optional</div></div>
+      <div class="row" role="row"><div class="cell" role="rowheader"><span class="t">Level</span></div><div class="cell" role="cell">AIDA&nbsp;3 or equivalent, about 30&nbsp;m</div><div class="cell" role="cell">No upper limit: we regularly support divers past 90&nbsp;m</div></div>
+      <div class="row book" role="row"><div class="cell" role="rowheader"><span class="t">Book</span></div><div class="cell" role="cell"><div class="cmp-btns"><a class="btn btn-teal btn-sm shop-buy" data-buy="train-auto-week" data-fallback="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20%E2%80%94%20CMAS%20June%202027" href="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20%E2%80%94%20CMAS%20June%202027"><span class="buy-label">Week</span></a><a class="btn btn-teal btn-sm shop-buy" data-buy="train-auto-month" data-fallback="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20%E2%80%94%20CMAS%20June%202027" href="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20%E2%80%94%20CMAS%20June%202027"><span class="buy-label">Month</span></a></div></div><div class="cell" role="cell"><div class="cmp-btns"><a class="btn btn-teal btn-sm shop-buy" data-buy="train-elite-week" data-fallback="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20%E2%80%94%20CMAS%20June%202027" href="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20%E2%80%94%20CMAS%20June%202027"><span class="buy-label">Week</span></a><a class="btn btn-teal btn-sm shop-buy" data-buy="train-elite-month" data-fallback="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20%E2%80%94%20CMAS%20June%202027" href="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20%E2%80%94%20CMAS%20June%202027"><span class="buy-label">Month</span></a></div></div></div>
+    </div>
+    <p class="reveal d2" style="margin-top:16px;font-size:13px;color:var(--be-text-soft);">Training is paid separately from your $1,200 entry. Not sure which level suits you? <a href="mailto:blueelementfreediving@gmail.com?subject=CMAS%20June%202027%20%E2%80%94%20training" style="color:var(--be-teal);">Email us</a>.</p>
   </div>
 </section>
 
