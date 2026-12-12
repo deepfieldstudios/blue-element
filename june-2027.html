@@ -23,14 +23,39 @@
 <meta property="og:title" content="Blue Element × DARS · CMAS June 2027 · Depth Competition, Dominica" />
 <meta property="og:description" content="A six-day CMAS depth competition in Soufrière Bay, Dominica, 5–14 June 2027, with DARS. Entry $1,200 USD. World Record status applied for. Register your interest." />
 <meta property="og:url" content="https://blueelementdominica.com/june-2027.html" />
-<meta property="og:image" content="https://blueelementdominica.com/assets/media/comp/jun-hero.jpg" />
+<meta property="og:image" content="https://blueelementdominica.com/assets/media/comp/jun-hero-2027.jpg" />
 <meta property="og:image:alt" content="A freediver descending the competition line in Soufrière Bay, Dominica" />
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="Blue Element × DARS · CMAS June 2027 · Depth Competition, Dominica" />
 <meta name="twitter:description" content="A six-day CMAS depth competition in Soufrière Bay, Dominica, 5–14 June 2027, with DARS. Entry $1,200 USD. World Record status applied for. Register your interest." />
-<meta name="twitter:image" content="https://blueelementdominica.com/assets/media/comp/jun-hero.jpg" />
+<meta name="twitter:image" content="https://blueelementdominica.com/assets/media/comp/jun-hero-2027.jpg" />
 <style>
+  /* June 2027 (Harry, 12 Dec 2026): DARS lockup, bolder schedule. DARS logo = official white SVG from DARS (freediveranking.com). */
+  .jn-lockup{display:flex;align-items:center;gap:14px;margin-top:22px;color:#fff;}
+  .jn-lockup span{font-family:var(--be-font-impact);font-stretch:var(--be-width-impact);font-weight:var(--be-w-impact);font-size:clamp(15px,1.6vw,20px);letter-spacing:.14em;text-transform:uppercase;}
+  .jn-lockup i{font-style:normal;font-size:clamp(18px,2vw,26px);color:var(--be-surface-teal);}
+  .jn-lockup img{height:clamp(30px,3.4vw,44px);width:auto;}
+  .ev-band .jn-band-logo{display:block;height:clamp(56px,9vw,120px);width:auto;margin:18px auto 0;}
+  .jn-itin{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(6px,.9vw,12px);margin-top:clamp(30px,4vw,48px);}
+  .jn-day{border-radius:14px;padding:clamp(14px,1.8vw,22px) 4px clamp(16px,2vw,24px);text-align:center;border:1px solid rgba(178,207,216,.22);background:rgba(255,255,255,.04);}
+  .jn-day .wd{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:rgba(178,207,216,.75);}
+  .jn-day u{display:block;margin-top:8px;text-decoration:none;font-family:var(--be-font-impact);font-stretch:var(--be-width-impact);font-weight:var(--be-w-impact);font-size:clamp(26px,3.6vw,48px);line-height:1;color:#fff;}
+  .jn-day b{display:block;margin-top:10px;font-size:clamp(9px,.85vw,11px);letter-spacing:.12em;text-transform:uppercase;font-weight:700;color:var(--be-sky-blue);}
+  .jn-day.comp{background:var(--be-teal);border-color:var(--be-surface-teal);box-shadow:0 10px 28px -14px rgba(42,147,168,.9);}
+  .jn-day.comp .wd,.jn-day.comp b{color:#e6f6fa;}
+  .jn-day.rest{background:transparent;border-style:dashed;}
+  .jn-day.rest u{color:rgba(178,207,216,.55);}
+  .jn-day.rest b{color:rgba(178,207,216,.6);}
+  .jn-day.key{background:#fff;border-color:#fff;}
+  .jn-day.key u{color:var(--be-ocean-blue);} .jn-day.key .wd,.jn-day.key b{color:var(--be-teal);}
+  .jn-day.key2{outline:2px solid #fff;outline-offset:3px;}
+  .jn-day.key b{letter-spacing:.02em;font-size:clamp(8px,.75vw,10px);}
+  .jn-legend{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--be-sky-blue);}
+  .jn-legend span{display:inline-flex;align-items:center;gap:9px;}
+  .jn-legend .sw{width:14px;height:14px;border-radius:4px;display:inline-block;}
+  .jn-legend .sw.comp{background:var(--be-teal);} .jn-legend .sw.rest{border:1px dashed rgba(178,207,216,.7);} .jn-legend .sw.key{background:#fff;}
+  @media(max-width:760px){.jn-itin{grid-template-columns:repeat(5,minmax(0,1fr));} #heroImg{object-position:47% 45% !important;}}
   /* Register-interest form (June page only); field styles come from .ci-field in site.css */
   .jn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(16px,2.4vw,26px);margin-top:clamp(30px,4vw,48px);align-items:start;}
   .jn-grid .jn-card{margin-top:0;}
@@ -103,8 +128,8 @@
 <!-- ============================== HERO ============================== -->
 <section class="page-hero" id="ev-0" data-ev-tick="0" data-ev-own="0 1" data-screen-label="June 2027 · CMAS — Hero">
   <div class="page-hero-media">
-    <img id="heroImg" src="assets/media/comp/jun-hero.jpg" width="1315" height="1700" fetchpriority="high" style="object-position:center 40%;"
-         alt="A freediver descending the competition line in Soufrière Bay, with sunlight from the surface" />
+    <img id="heroImg" src="assets/media/comp/jun-hero-2027.jpg" width="2400" height="1600" fetchpriority="high" style="object-position:58% 45%;"
+         alt="An athlete on the competition line with arms spread, flanked by two Blue Element safety divers, in Soufrière Bay" />
   </div>
   <div class="page-hero-inner container">
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -113,6 +138,7 @@
       <span>June 2027 · CMAS</span>
     </nav>
     <h1 class="reveal d1">June<br />CMAS</h1>
+    <div class="jn-lockup reveal d2" aria-label="Blue Element in partnership with DARS"><span>Blue Element</span><i aria-hidden="true">×</i><img src="assets/logo/partners/dars-white.svg" width="215" height="62" alt="DARS" /></div>
     <p class="ph-sub reveal d2">5–14 June 2027 · Soufrière Bay, Dominica.<br />Blue Element × DARS. A CMAS depth competition with World Record status applied for: six competition days, and any discipline on any day.</p>
     <div class="ph-meta reveal d3">
       <div class="mi"><span class="v">6</span><span class="l">Competition days</span></div>
@@ -254,20 +280,21 @@
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow on-dark">Itinerary</p>
-      <h2 class="display" style="color:#fff;">Ten days in the bay.</h2>
+      <h2 class="display" style="color:#fff;">Six dives. Two on, one off.</h2>
     </div>
-    <div class="ev-itin reveal d1" style="grid-template-columns:repeat(auto-fit,minmax(76px,1fr));">
-      <div class="ev-day key"><u>5</u><b style="letter-spacing:.04em;">Registration</b></div>
-      <div class="ev-day rest"><u>6</u><b>Rest</b></div>
-      <div class="ev-day"><u>7</u><b>Day 1</b></div>
-      <div class="ev-day"><u>8</u><b>Day 2</b></div>
-      <div class="ev-day rest"><u>9</u><b>Rest</b></div>
-      <div class="ev-day"><u>10</u><b>Day 3</b></div>
-      <div class="ev-day"><u>11</u><b>Day 4</b></div>
-      <div class="ev-day rest"><u>12</u><b>Rest</b></div>
-      <div class="ev-day"><u>13</u><b>Day 5</b></div>
-      <div class="ev-day key"><u>14</u><b>Day 6 · closing</b></div>
+    <div class="jn-itin reveal d1" role="list" aria-label="June 2027 schedule">
+      <div class="jn-day key"><span class="wd">Sat</span><u>5</u><b>Registration</b></div>
+      <div class="jn-day rest"><span class="wd">Sun</span><u>6</u><b>Rest</b></div>
+      <div class="jn-day comp"><span class="wd">Mon</span><u>7</u><b>Day 1</b></div>
+      <div class="jn-day comp"><span class="wd">Tue</span><u>8</u><b>Day 2</b></div>
+      <div class="jn-day rest"><span class="wd">Wed</span><u>9</u><b>Rest</b></div>
+      <div class="jn-day comp"><span class="wd">Thu</span><u>10</u><b>Day 3</b></div>
+      <div class="jn-day comp"><span class="wd">Fri</span><u>11</u><b>Day 4</b></div>
+      <div class="jn-day rest"><span class="wd">Sat</span><u>12</u><b>Rest</b></div>
+      <div class="jn-day comp"><span class="wd">Sun</span><u>13</u><b>Day 5</b></div>
+      <div class="jn-day comp key2"><span class="wd">Mon</span><u>14</u><b>Day 6 · closing</b></div>
     </div>
+    <div class="jn-legend reveal d2"><span><i class="sw comp"></i>Competition day</span><span><i class="sw rest"></i>Rest day</span><span><i class="sw key"></i>Registration</span></div>
   </div>
 </section>
 
@@ -311,11 +338,12 @@
 
 <!-- ============================== WITH DARS ============================== -->
 <section class="ev-band" id="ev-6" data-ev-tick="6" data-ev-own="7" data-screen-label="June 2027 · CMAS — With DARS">
-  <img src="assets/media/comp/jun-deep.jpg" width="1800" height="1201" decoding="async" loading="lazy"
-       alt="Freedivers and safety divers on the line in deep blue water" />
+  <img src="assets/media/comp/jun-dars-2027.jpg" width="2000" height="1374" decoding="async" loading="lazy" style="object-position:50% 60%;"
+       alt="Looking up at the Blue Element platforms from below, with an athlete on the competition line" />
   <div class="scrim"></div>
   <div class="ev-band-in reveal">
-    <h2>Blue Element<br />× DARS</h2>
+    <h2>Blue Element ×</h2>
+    <img class="jn-band-logo" src="assets/logo/partners/dars-white.svg" width="215" height="62" alt="DARS" loading="lazy" decoding="async" />
     <div class="rule"></div>
     <p>June 2027 · Soufrière Bay · Dominica</p>
   </div>
