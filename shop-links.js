@@ -26,7 +26,7 @@ window.STRIPE_LINKS = {
   'train-auto-week': 'https://buy.stripe.com/fZu6oGctha2Z4dO7wWdby0h',
   'train-auto-month': 'https://buy.stripe.com/fZu6oG1OD8YV39K4kKdby0i',
   'train-elite-day': 'https://buy.stripe.com/aFa7sK8d18YVaCc7wWdby0j',
-  'train-elite-week': '', // Elite support, 1 week, $225 (Harry, 11 Dec 2026): no Stripe link yet, so the button opens its email fallback.
+  'train-elite-week': 'https://buy.stripe.com/7sY00i0Kz4IFaCc8B0dby0m', // Elite Support — Weekly, $225 (Harry, 11 Dec 2026; link created 12 Dec)
   'train-elite-month': 'https://buy.stripe.com/aFa8wO8d1b734dO8B0dby0k',
 };
 (function () {
