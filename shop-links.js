@@ -20,16 +20,13 @@ window.STRIPE_LINKS = {
   'retreat-matt-hill': 'https://buy.stripe.com/00w8wO8d17UR25GcRgdby0d',
   'comp-mar-aida': 'https://book.stripe.com/5kQ6oG9h5grn6lWg3sdby02',
   'comp-mar-cmas': 'https://book.stripe.com/00w9ASeBpfnj11C7wWdby0l', // CMAS USA Nationals with Blue Element – Entry, $600, created 9 Dec 2026
-  // USA Nationals entry + training packages (march-mini-2027.html). Prices awaiting Harry's OK, so no Stripe links yet:
-  // empty = the button opens its WhatsApp data-fallback. Each link needs a required "Federation" dropdown (AIDA / CMAS).
-  'pkg-mar-train-week': '',
-  'pkg-mar-elite-week': '',
-  'pkg-mar-camp': '',
+  // 'pkg-mar-*' (USA Nationals entry + training packages) dropped 11 Dec 2026, Harry: "no bundles". Training is booked separately.
   // 'comp-may-open' removed 8 Dec 2026: May Open becomes an 8-day event, entry fee TBD; the $850 Stripe link is deactivated.
   'train-auto-day': 'https://buy.stripe.com/4gM9AS8d15MJaCceZodby0g',
   'train-auto-week': 'https://buy.stripe.com/fZu6oGctha2Z4dO7wWdby0h',
   'train-auto-month': 'https://buy.stripe.com/fZu6oG1OD8YV39K4kKdby0i',
   'train-elite-day': 'https://buy.stripe.com/aFa7sK8d18YVaCc7wWdby0j',
+  'train-elite-week': '', // Elite support, 1 week, $225 (Harry, 11 Dec 2026): no Stripe link yet, so the button opens its email fallback.
   'train-elite-month': 'https://buy.stripe.com/aFa8wO8d1b734dO8B0dby0k',
 };
 (function () {

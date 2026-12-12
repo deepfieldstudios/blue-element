@@ -77,7 +77,8 @@ These fifteen are live and working. Listed so nothing gets duplicated.
 | `comp-nov-aida-training` | November 2026 entry + 1 month training | $1100 |
 | `comp-mar-aida` | AIDA USA Nationals 2027 entry (product renamed 9 Dec 2026 from "Blue Element March mini"; limit of 20 removed, uncapped) | $600 |
 | `comp-mar-cmas` | CMAS USA Nationals 2027 entry (created 9 Dec 2026, uncapped) | $600 |
-| `pkg-mar-train-week` / `pkg-mar-elite-week` / `pkg-mar-camp` | USA Nationals + training week / elite week / March Depth Camp: **no links yet**, prices awaiting Harry (suggested $725 / $1,125 / $1,350); each link needs a required "Federation" dropdown (AIDA, CMAS) | — |
+| `pkg-mar-train-week` / `pkg-mar-elite-week` / `pkg-mar-camp` | USA Nationals packages: **dropped 11 Dec 2026** (Harry: "no bundles"; the March page shows entry $600 plus a training comparison table instead). Never created | — |
+| `train-elite-week` | Elite support, 1 week (Harry, 11 Dec 2026): **no link yet**, button opens email. Needs a Stripe link + its plink id in the Worker `PLINKS` | $225 |
 | `comp-may-open` | May Open 2027 entry: **DEACTIVATED 8 Dec 2026** (now 8 days, 6–18 May; fee TBD) | $850 |
 
 ---
