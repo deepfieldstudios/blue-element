@@ -6,8 +6,8 @@
    universal contact fields and the lower section stay put.
 
    DUAL DELIVERY — both fire on submit, independently:
-     1. MailerLite  — subscribes the enquirer to your list/group so
-        the info-pack automation fires. no-cors, non-blocking.
+     1. MailerLite  — subscribes the enquirer to your list/group ONLY if
+        they ticked the marketing box (11 Dec 2026). no-cors, non-blocking.
      2. Team inbox  — posts the full enquiry (all fields) so a human
         follows up personally. This is what gates the "done" state.
         Since 11 Dec 2026 it goes to the be-new-diver Worker, which checks
@@ -181,8 +181,10 @@
     var email = String(form.elements.email.value || '').trim();
     var subject = 'Enquiry — ' + AVENUE_LABEL[avenue] + ' — ' + who;
 
-    // 1) MailerLite subscribe (background, non-blocking)
-    if (ML_ENDPOINT) {
+    // 1) MailerLite subscribe (background, non-blocking): ONLY when the enquirer ticked the
+    //    marketing box (Harry, 11 Dec 2026). Before this, every enquirer was sent MailerLite's
+    //    double opt-in email whether or not they had asked for news.
+    if (ML_ENDPOINT && data.consent) {
       try {
         var p = new URLSearchParams();
         p.append(ML_EMAIL_FIELD, email);
