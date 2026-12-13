@@ -111,6 +111,14 @@
   .sl-gate{max-width:420px;margin:80px auto;padding:0 20px;text-align:center;color:var(--be-text-soft);}
   .sl-gate h1{font-family:var(--be-font-display);font-stretch:var(--be-width-display);text-transform:uppercase;color:var(--be-ocean-blue);font-size:26px;}
   .sl-load{text-align:center;padding:40px 0;color:var(--be-text-soft);}
+  .sl-tracker{display:flex;align-items:center;gap:12px;margin-top:12px;background:#fff;border:1.5px solid var(--be-sky-100);border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--be-text);}
+  .sl-tracker:hover,.sl-tracker:focus-visible{border-color:var(--be-teal);}
+  .sl-tracker svg{width:22px;height:22px;stroke:var(--be-teal);flex:none;}
+  .sl-tracker span{flex:1;line-height:1.3;}
+  .sl-tracker b{display:block;font-size:15px;color:var(--be-ocean-blue);}
+  .sl-tracker small{font-size:12.5px;color:var(--be-text-soft);}
+  .sl-tracker i{font-style:normal;font-size:18px;color:var(--be-teal);}
+  .sl-gate .sl-tracker{text-align:left;margin-top:22px;}
   [hidden]{display:none !important;}
 </style>
 </head>
@@ -120,6 +128,7 @@
   <img src="assets/logo/be_logo_darkblue.png" alt="Blue Element" style="height:54px;width:auto" />
   <h1>Staff log</h1>
   <p id="slGateMsg">Open this page from your personal staff link. Ask Harry if you don't have it.</p>
+  <a class="sl-tracker" href="https://be-new-diver.deepfieldstudios.workers.dev/admin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span><b>Diver tracker</b><small>New divers, calendar and pack. Uses its own login.</small></span><i aria-hidden="true">↗</i></a>
 </div>
 
 <div id="slApp" hidden>
@@ -147,6 +156,8 @@
       <p class="sl-msg" id="slMsg"></p>
       <div class="sl-break" id="slBreak"></div>
     </section>
+
+    <a class="sl-tracker" href="https://be-new-diver.deepfieldstudios.workers.dev/admin" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span><b>Diver tracker</b><small>New divers, calendar and pack. Uses its own login.</small></span><i aria-hidden="true">↗</i></a>
 
     <div id="slEdit">
       <div class="sl-actions" id="slActions" role="group" aria-label="Log work">
