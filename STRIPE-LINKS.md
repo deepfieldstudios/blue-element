@@ -79,6 +79,11 @@ These fifteen are live and working. Listed so nothing gets duplicated.
 | `comp-mar-cmas` | CMAS USA Nationals 2027 entry (created 9 Dec 2026, uncapped) | $600 |
 | `pkg-mar-train-week` / `pkg-mar-elite-week` / `pkg-mar-camp` | USA Nationals packages: **dropped 11 Dec 2026** (Harry: "no bundles"; the March page shows entry $600 plus a training comparison table instead). Never created | — |
 | `train-elite-week` | Elite Support — Weekly (Harry, 11 Dec 2026; created 12 Dec, plink_1UlrxKBz5w4gBnPUckynxmeC, names on, tax off, redirect thank-you.html) · https://buy.stripe.com/7sY00i0Kz4IFaCc8B0dby0m | $225 |
+| `retreat-matt-hill-deposit` | March Depth Camp – 50% deposit or balance (21 Dec 2026; one link takes both payments; required dropdown "Which week?") · plink_1Up6YeBz5w4gBnPUaqY0fCOO · https://buy.stripe.com/eVqcN41OD2Ax5hSg3sdby0o | $375 |
+| `course-freediver-deposit` | Freediver course – 50% deposit or balance (21 Dec 2026; optional "Planned start date") · plink_1Up6a3Bz5w4gBnPUKY0uV7b9 · https://buy.stripe.com/14AfZg9h5dfb39KbNcdby0p | $225 |
+| `course-advanced-deposit` | Advanced Freediver course – 50% deposit or balance (21 Dec 2026) · plink_1Up6b4Bz5w4gBnPUXE1Wh4Pk · https://buy.stripe.com/dRmfZg1OD5MJaCc7wWdby0q | $262.50 |
+| `course-master-deposit` | Master Freediver course – 50% deposit or balance (21 Dec 2026) · plink_1Up6c2Bz5w4gBnPU0I2eMh7R · https://buy.stripe.com/aFa8wOcth8YVaCc9F4dby0r | $325 |
+| `course-instructor-deposit` | AIDA Instructor course – 50% deposit or balance (21 Dec 2026) · plink_1Up6cxBz5w4gBnPUvH3kFgJV · https://buy.stripe.com/aFaeVcbpd6QN9y88B0dby0s | $750 |
 | `comp-may-open` | May Open 2027 entry: **DEACTIVATED 8 Dec 2026** (now 8 days, 6–18 May; fee TBD) | $850 |
 
 ---
