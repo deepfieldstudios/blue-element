@@ -28,6 +28,15 @@ window.STRIPE_LINKS = {
   'train-elite-day': 'https://buy.stripe.com/aFa7sK8d18YVaCc7wWdby0j',
   'train-elite-week': 'https://buy.stripe.com/7sY00i0Kz4IFaCc8B0dby0m', // Elite Support — Weekly, $225 (Harry, 11 Dec 2026; link created 12 Dec)
   'train-elite-month': 'https://buy.stripe.com/aFa8wO8d1b734dO8B0dby0k',
+  // 50% deposits (Harry, 21 Dec 2026): camps + Freediver, Advanced, Master and Instructor courses, for starts
+  // more than 30 days away. One half-price Stripe link per product takes the deposit and, from the balance
+  // email, the balance. Empty = no deposit option shown (the [data-deposit] line stays hidden).
+  // Keep in step with DEPOSITS in workers/new-diver/src/products.js.
+  'retreat-matt-hill-deposit': '',   // $375
+  'course-freediver-deposit': '',    // $225
+  'course-advanced-deposit': '',     // $262.50
+  'course-master-deposit': '',       // $325
+  'course-instructor-deposit': '',   // $750
 };
 (function () {
   var MAIL = 'blueelementfreediving@gmail.com';
@@ -35,6 +44,9 @@ window.STRIPE_LINKS = {
   document.querySelectorAll('[data-buy]').forEach(function (el) {
     var id = el.getAttribute('data-buy');
     var url = links[id];
+    var dep = el.closest('[data-deposit]');   // a "pay a 50% deposit" line: shown only once its link exists
+    if (dep) dep.hidden = !url;
+    if (dep && !url) return;
     if (url) {
       // Tells the be-new-diver Worker which product was bought, so course, training, camp and
       // coaching buyers are emailed the new diver forms (27 Nov 2026). Keep ids [a-z0-9-].
