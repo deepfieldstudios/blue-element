@@ -32,11 +32,11 @@ window.STRIPE_LINKS = {
   // more than 30 days away. One half-price Stripe link per product takes the deposit and, from the balance
   // email, the balance. Empty = no deposit option shown (the [data-deposit] line stays hidden).
   // Keep in step with DEPOSITS in workers/new-diver/src/products.js.
-  'retreat-matt-hill-deposit': '',   // $375
-  'course-freediver-deposit': '',    // $225
-  'course-advanced-deposit': '',     // $262.50
-  'course-master-deposit': '',       // $325
-  'course-instructor-deposit': '',   // $750
+  'retreat-matt-hill-deposit': 'https://buy.stripe.com/eVqcN41OD2Ax5hSg3sdby0o',   // $375, March Depth Camp – 50% deposit or balance (plink_1Up6YeBz5w4gBnPUaqY0fCOO)
+  'course-freediver-deposit': 'https://buy.stripe.com/14AfZg9h5dfb39KbNcdby0p',    // $225 (plink_1Up6a3Bz5w4gBnPUKY0uV7b9)
+  'course-advanced-deposit': 'https://buy.stripe.com/dRmfZg1OD5MJaCc7wWdby0q',     // $262.50 (plink_1Up6b4Bz5w4gBnPUXE1Wh4Pk)
+  'course-master-deposit': 'https://buy.stripe.com/aFa8wOcth8YVaCc9F4dby0r',       // $325 (plink_1Up6c2Bz5w4gBnPU0I2eMh7R)
+  'course-instructor-deposit': 'https://buy.stripe.com/aFaeVcbpd6QN9y88B0dby0s',   // $750 (plink_1Up6cxBz5w4gBnPUvH3kFgJV)
 };
 (function () {
   var MAIL = 'blueelementfreediving@gmail.com';
