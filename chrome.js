@@ -29,6 +29,12 @@
     document.head.appendChild(cfb);
   }
 
+  // ---- Double K Christmas offer (Harry, 25 Dec 2026): corner card with Harry's code, off after 6 Jan 2027 ----
+  var XMAS_SKIP = ['book', 'enquire', 'athlete-info', 'headshot', 'new-diver', 'staff', 'onboarding', 'thankyou'];
+  if (XMAS_SKIP.indexOf(current) === -1 && Date.now() < Date.parse('2027-01-07T04:00:00Z')) {
+    var xo = document.createElement('script'); xo.src = 'xmas-offer.js?v=20261225'; xo.defer = true; document.head.appendChild(xo);
+  }
+
   var LOGO = 'assets/logo/be_logo_darkblue_white.png';
   var MAIL = 'blueelementfreediving@gmail.com';
 
