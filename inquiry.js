@@ -68,11 +68,11 @@
   var segBtns = document.querySelectorAll('.eq-seg-btn');
   var blocks = document.querySelectorAll('.eq-block');
 
-  var avenue = 'competition';
+  var avenue = 'course';   // default topic (Harry, 26 Dec 2026): course, not competition
   if (window.BeGuard) BeGuard.watch(form, 'enquire', err);
 
   function setAvenue(a) {
-    if (!AVENUE_LABEL[a]) a = 'competition';
+    if (!AVENUE_LABEL[a]) a = 'course';
     avenue = a;
     interestInput.value = a;
     Array.prototype.forEach.call(segBtns, function (b) {
@@ -93,8 +93,8 @@
   // Preselect from ?for=
   try {
     var pre = new URLSearchParams(location.search).get('for');
-    setAvenue(pre || 'competition');
-  } catch (e) { setAvenue('competition'); }
+    setAvenue(pre || 'course');
+  } catch (e) { setAvenue('course'); }
 
   function labelText(el) {
     var l = el.id ? form.querySelector('label[for="' + el.id + '"]') : null;
