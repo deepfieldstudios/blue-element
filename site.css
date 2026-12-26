@@ -1284,3 +1284,46 @@ html.anim .reveal.d1 { transition-delay: .08s; } html.anim .reveal.d2 { transiti
   .legal-tiers td { border: 0; padding: 3px 0; }
   .legal-tiers td:first-child { font-size: 15px; }
 }
+
+/* ============================================================
+   26 Dec 2026 (Harry): text-link CTAs instead of rounded pills, taller page heroes.
+   Underlined text; on hover the underline thickens, the colour lifts and the arrow slides.
+   Light sections: ocean blue. Dark sections/heroes/header: white. 44px tap target kept.
+   ============================================================ */
+.btn, .btn-sm, .btn-lg {
+  --cta: var(--be-ocean-blue); --cta-hover: var(--be-teal);
+  background: none !important; border: 0 !important; border-radius: 0; box-shadow: none !important; filter: none !important;
+  color: var(--cta); padding: 10px 2px; min-height: 44px; font-size: 13px; letter-spacing: .16em; font-weight: 700;
+  background-image: linear-gradient(currentColor, currentColor) !important; background-repeat: no-repeat !important;
+  background-position: 0 calc(100% - 9px) !important; background-size: 100% 2px !important;
+  transition: color var(--be-dur) var(--be-ease-out), background-size var(--be-dur) var(--be-ease-out), letter-spacing var(--be-dur) var(--be-ease-out);
+}
+.btn::after { content: "\2192"; display: inline-block; margin-left: 2px; transition: transform var(--be-dur) var(--be-ease-out); }
+.btn:hover, .btn:focus-visible { transform: none; color: var(--cta-hover); background-size: 100% 5px !important; letter-spacing: .19em; }
+.btn:hover::after, .btn:focus-visible::after { transform: translateX(6px); }
+.btn:active { transform: none; color: var(--cta-hover); }
+.btn-lg { font-size: 14px; padding: 12px 2px; }
+.btn[href*="book"]:not(.btn-outline)::after, .btn-link::after { content: "\2192"; }
+.hero .btn, .page-hero .btn, .bg-deep .btn, .bg-ocean .btn, .bg-steel .btn, .convert .btn, .site-header .btn, .site-footer .btn,
+.btn-ghost-light, .btn-teal.on-dark { --cta: #fff; --cta-hover: var(--be-surface-teal); }
+.btn-ghost-light { backdrop-filter: none; }
+/* hero button row: more air between text links */
+.hero .btn + .btn, .page-hero .btn + .btn { margin-left: 14px; }
+.actions .btn, .hero-actions .btn { margin-right: 14px; }
+
+/* Freedive-with-us row: text tabs, current one underlined solid */
+.freedive-nav { gap: 6px 30px; }
+.fdn, .fdn-courses, .fdn-training, .fdn-camps, .fdn-host, .fdn-calendar {
+  background: none !important; box-shadow: none !important; border-radius: 0 !important; filter: none !important;
+  color: var(--be-ocean-blue) !important; padding: 10px 2px !important; min-height: 44px; display: inline-flex; align-items: center;
+  font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: 13px;
+  background-image: linear-gradient(currentColor, currentColor) !important; background-repeat: no-repeat !important;
+  background-position: 0 calc(100% - 8px) !important; background-size: 0 2px !important; transform: none !important;
+  transition: background-size var(--be-dur) var(--be-ease-out), color var(--be-dur) var(--be-ease-out), letter-spacing var(--be-dur) var(--be-ease-out);
+}
+.fdn:hover { color: var(--be-teal) !important; background-size: 100% 4px !important; letter-spacing: .19em; }
+.fdn.is-current { background-size: 100% 2px !important; box-shadow: none !important; }
+
+/* taller page heroes: image fills most of the first screen */
+.page-hero { min-height: clamp(520px, 88vh, 940px); }
+@media (max-width: 700px) { .page-hero { min-height: clamp(520px, 82vh, 760px); } }
