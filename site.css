@@ -1286,43 +1286,47 @@ html.anim .reveal.d1 { transition-delay: .08s; } html.anim .reveal.d2 { transiti
 }
 
 /* ============================================================
-   26 Dec 2026 (Harry): text-link CTAs instead of rounded pills, taller page heroes.
-   Underlined text; on hover the underline thickens, the colour lifts and the arrow slides.
-   Light sections: ocean blue. Dark sections/heroes/header: white. 44px tap target kept.
+   26 Dec 2026 (Harry): text-link CTAs on every page EXCEPT the home page (home keeps the pills).
+   Light weight, wide tracking, hairline underline. Hover: colour lifts to teal, underline goes 1px -> 2px,
+   arrow slides. Light sections: ocean blue. Dark sections/heroes/header/footer: white. 44px tap target kept.
+   Delete this block to revert to pills everywhere.
    ============================================================ */
-.btn, .btn-sm, .btn-lg {
+body:not([data-page="home"]) .btn,
+body:not([data-page="home"]) .btn-sm,
+body:not([data-page="home"]) .btn-lg {
   --cta: var(--be-ocean-blue); --cta-hover: var(--be-teal);
   background: none !important; border: 0 !important; border-radius: 0; box-shadow: none !important; filter: none !important;
-  color: var(--cta); padding: 10px 2px; min-height: 44px; font-size: 13px; letter-spacing: .16em; font-weight: 700;
+  color: var(--cta); padding: 10px 1px; min-height: 44px; font-size: 12px; letter-spacing: .24em; font-weight: 500;
   background-image: linear-gradient(currentColor, currentColor) !important; background-repeat: no-repeat !important;
-  background-position: 0 calc(100% - 9px) !important; background-size: 100% 2px !important;
+  background-position: 0 calc(100% - 8px) !important; background-size: 100% 1px !important;
   transition: color var(--be-dur) var(--be-ease-out), background-size var(--be-dur) var(--be-ease-out), letter-spacing var(--be-dur) var(--be-ease-out);
 }
-.btn::after { content: "\2192"; display: inline-block; margin-left: 2px; transition: transform var(--be-dur) var(--be-ease-out); }
-.btn:hover, .btn:focus-visible { transform: none; color: var(--cta-hover); background-size: 100% 5px !important; letter-spacing: .19em; }
-.btn:hover::after, .btn:focus-visible::after { transform: translateX(6px); }
-.btn:active { transform: none; color: var(--cta-hover); }
-.btn-lg { font-size: 14px; padding: 12px 2px; }
-.btn[href*="book"]:not(.btn-outline)::after, .btn-link::after { content: "\2192"; }
-.hero .btn, .page-hero .btn, .bg-deep .btn, .bg-ocean .btn, .bg-steel .btn, .convert .btn, .site-header .btn, .site-footer .btn,
-.btn-ghost-light, .btn-teal.on-dark { --cta: #fff; --cta-hover: var(--be-surface-teal); }
-.btn-ghost-light { backdrop-filter: none; }
-/* hero button row: more air between text links */
-.hero .btn + .btn, .page-hero .btn + .btn { margin-left: 14px; }
-.actions .btn, .hero-actions .btn { margin-right: 14px; }
+body:not([data-page="home"]) .btn::after { content: "\2192"; display: inline-block; margin-left: 6px; font-weight: 400; transition: transform var(--be-dur) var(--be-ease-out); }
+body:not([data-page="home"]) .btn:hover, body:not([data-page="home"]) .btn:focus-visible { transform: none; color: var(--cta-hover); background-size: 100% 2px !important; letter-spacing: .27em; }
+body:not([data-page="home"]) .btn:hover::after, body:not([data-page="home"]) .btn:focus-visible::after { transform: translateX(6px); }
+body:not([data-page="home"]) .btn:active { transform: none; color: var(--cta-hover); }
+body:not([data-page="home"]) .btn-lg { font-size: 12.5px; padding: 12px 1px; }
+body:not([data-page="home"]) .hero .btn, body:not([data-page="home"]) .page-hero .btn, body:not([data-page="home"]) .bg-deep .btn,
+body:not([data-page="home"]) .bg-ocean .btn, body:not([data-page="home"]) .bg-steel .btn, body:not([data-page="home"]) .convert .btn,
+body:not([data-page="home"]) .site-header .btn, body:not([data-page="home"]) .site-footer .btn, body:not([data-page="home"]) .btn-ghost-light
+{ --cta: #fff; --cta-hover: var(--be-surface-teal); }
+body:not([data-page="home"]) .btn-ghost-light { backdrop-filter: none; }
+/* more air between text links */
+body:not([data-page="home"]) .hero .btn + .btn, body:not([data-page="home"]) .page-hero .btn + .btn { margin-left: 30px; }
+body:not([data-page="home"]) .actions, body:not([data-page="home"]) .hero-actions { gap: 14px 34px; }
 
-/* Freedive-with-us row: text tabs, current one underlined solid */
-.freedive-nav { gap: 6px 30px; }
-.fdn, .fdn-courses, .fdn-training, .fdn-camps, .fdn-host, .fdn-calendar {
+/* Freedive-with-us row: light text tabs, current one underlined */
+body:not([data-page="home"]) .freedive-nav { gap: 6px 38px; }
+body:not([data-page="home"]) .fdn {
   background: none !important; box-shadow: none !important; border-radius: 0 !important; filter: none !important;
-  color: var(--be-ocean-blue) !important; padding: 10px 2px !important; min-height: 44px; display: inline-flex; align-items: center;
-  font-weight: 700; letter-spacing: .16em; text-transform: uppercase; font-size: 13px;
+  color: var(--be-ocean-blue) !important; padding: 10px 1px !important; min-height: 44px; display: inline-flex; align-items: center;
+  font-weight: 500; letter-spacing: .24em; text-transform: uppercase; font-size: 12px;
   background-image: linear-gradient(currentColor, currentColor) !important; background-repeat: no-repeat !important;
-  background-position: 0 calc(100% - 8px) !important; background-size: 0 2px !important; transform: none !important;
+  background-position: 0 calc(100% - 8px) !important; background-size: 0 1px !important; transform: none !important;
   transition: background-size var(--be-dur) var(--be-ease-out), color var(--be-dur) var(--be-ease-out), letter-spacing var(--be-dur) var(--be-ease-out);
 }
-.fdn:hover { color: var(--be-teal) !important; background-size: 100% 4px !important; letter-spacing: .19em; }
-.fdn.is-current { background-size: 100% 2px !important; box-shadow: none !important; }
+body:not([data-page="home"]) .fdn:hover { color: var(--be-teal) !important; background-size: 100% 2px !important; letter-spacing: .27em; }
+body:not([data-page="home"]) .fdn.is-current { background-size: 100% 1px !important; box-shadow: none !important; }
 
 /* taller page heroes: image fills most of the first screen */
 .page-hero { min-height: clamp(520px, 88vh, 940px); }
