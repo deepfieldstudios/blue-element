@@ -32,7 +32,7 @@
   // ---- Double K Christmas offer (Harry, 25 Dec 2026): corner card with Harry's code, off after 6 Jan 2027 ----
   var XMAS_SKIP = ['book', 'enquire', 'athlete-info', 'headshot', 'new-diver', 'staff', 'onboarding', 'thankyou'];
   if (XMAS_SKIP.indexOf(current) === -1 && Date.now() < Date.parse('2027-01-07T04:00:00Z')) {
-    var xo = document.createElement('script'); xo.src = 'xmas-offer.js?v=20261225'; xo.defer = true; document.head.appendChild(xo);
+    var xo = document.createElement('script'); xo.src = 'xmas-offer.js?v=20261226'; xo.defer = true; document.head.appendChild(xo);
   }
 
   var LOGO = 'assets/logo/be_logo_darkblue_white.png';
@@ -40,39 +40,31 @@
 
   // ---- Navigation model (single source of truth) ----
   var NAV = [
-    { id: 'freedive', label: 'Freedive With Us', href: 'courses.html', pages: ['courses', 'training', 'camps', 'host', 'calendar'], items: [
-      { t: 'Courses', s: 'AIDA & Molchanovs · to instructor', href: 'courses.html' },
+    { id: 'courses', label: 'Courses', href: 'courses.html', pages: ['courses'], items: null },
+    { id: 'train', label: 'Training & Camps', href: 'training.html', pages: ['training', 'camps', 'host', 'calendar', 'camp-dec'], items: [
       { t: 'Training', s: 'Autonomous & elite · to 90m+', href: 'training.html' },
       { t: 'Private Coaching & Camps', s: 'Depth camps · from $750 a week', href: 'camps.html' },
-      { t: 'Host with us', s: 'Instructors · bring your camp to our platform', href: 'host-with-us.html' },
-      { t: 'Calendar', s: "26/27 season · what's on, when", href: 'calendar.html' }
+      { t: 'Season calendar', s: "26/27 season · what's on, when", href: 'calendar.html' },
+      { t: 'Host with us', s: 'Instructors · bring your camp to our platform', href: 'host-with-us.html' }
     ]},
-    { id: 'competition', label: 'Competitions', href: 'competition.html', pages: ['competition'], items: [
+    { id: 'competition', label: 'Competitions', href: 'competition.html', pages: ['competition', 'march-mini-2027', 'may-open-2027', 'june-2027', 'november-2026'], items: [
       { t: 'USA Nationals 2027', s: 'AIDA & CMAS · Mar 18–23, 2027', href: 'march-mini-2027.html' },
       { t: 'Depth Games · May 2027', s: 'Freedive Ranking × DARS · May 6–19', href: 'may-open-2027.html' },
       { t: 'June 2027 · CMAS', s: 'With DARS · Jun 5–14, 2027', href: 'june-2027.html' },
-      { t: 'Annual Competition', s: 'Every November · 2027 dates TBA', href: 'competition.html' },
-      { t: 'Results & Records', s: 'National & world records set here', href: 'competition.html#results' },
-      { t: 'Past Events', s: 'A decade of deep diving', href: 'competition.html#past' },
-      { t: 'Calendar', s: "26/27 season · what's on, when", href: 'calendar.html' }
+      { t: 'Results & past events', s: 'National & world records set here', href: 'competition.html#past' }
     ]},
-    { id: 'athletes', label: 'Athletes', href: 'athletes.html', pages: ['athletes', 'sponsorship'], items: [
-      { t: 'Harry McCahill', s: 'Managing Director · UK · CNF #1', href: 'athlete-harry.html' },
-      { t: 'Arron Walker', s: 'Depth · UK · to 90m', href: 'athlete-arron.html' },
-      { t: 'Natalie Bruce', s: 'Pool & Depth · USA · World #7', href: 'athlete-natalie.html' },
-      { t: 'Kathleen Greubel', s: 'Depth · Germany · NR holder', href: 'athlete-kathleen.html' }
+    { id: 'plan', label: 'Plan your trip', href: 'plan-your-trip.html', pages: ['plan', 'dominica', 'facts', 'faq'], items: [
+      { t: 'Getting here & where to stay', s: 'Airport, transfers, stays, travel guide', href: 'plan-your-trip.html#travel' },
+      { t: 'Discover Dominica', s: "The Caribbean's Nature Island", href: 'plan-your-trip.html#dominica' },
+      { t: 'Questions & answers', s: 'Courses, training, booking, safety', href: 'faq.html' }
     ]},
-    { id: 'projects', label: 'Projects', href: 'projects.html', pages: ['projects'], items: null },
-    { id: 'about', label: 'About', href: 'about.html', pages: ['about'], items: [
+    { id: 'about', label: 'About', href: 'about.html', pages: ['about', 'athletes', 'projects', 'gallery'], items: [
       { t: 'Our Story', s: 'Why Blue Element exists', href: 'about.html' },
-      { t: 'Meet the Team', s: 'Learn from record holders', href: 'about.html#team' },
-      { t: 'Platform & Conditions', s: 'Built for performance & safety', href: 'about.html#platform' }
-    ]},
-    { id: 'dominica', label: 'Dominica', href: 'dominica.html', pages: ['dominica'], items: [
-      { t: 'Discover Dominica', s: "The Caribbean's Nature Island", href: 'dominica.html' },
-      { t: 'Travel & Logistics', s: 'Getting here, stay, transport', href: 'dominica.html#travel' }
-    ]},
-    { id: 'gallery', label: 'Gallery', href: 'gallery.html', pages: ['gallery'], items: null }
+      { t: 'Team & athletes', s: 'Learn from record holders', href: 'about.html#team' },
+      { t: 'Platform & Conditions', s: 'Built for performance & safety', href: 'about.html#platform' },
+      { t: 'Projects', s: 'Expeditions, broadcasts, shoots', href: 'projects.html' },
+      { t: 'Gallery', s: 'Photo & video from the bay', href: 'gallery.html' }
+    ]}
   ];
 
   function isActive(group) { return group.pages.indexOf(current) !== -1; }
@@ -174,11 +166,11 @@
         '<p>World-class freediving courses, training and competition in Soufrière, Dominica — the Caribbean\u2019s Nature Island.</p>' +
         '<p class="three">No waves. No current. No depth limit.</p></div>' +
       '<div class="footer-col"><h4>Freedive</h4>' +
-        '<a href="courses.html">Courses</a><a href="training.html">Training</a><a href="camps.html">Private Coaching &amp; Camps</a><a href="enquire.html">Enquire</a><a href="about.html#platform">Platform &amp; Conditions</a></div>' +
+        '<a href="courses.html">Courses</a><a href="training.html">Training</a><a href="camps.html">Private Coaching &amp; Camps</a><a href="calendar.html">Season calendar</a><a href="enquire.html">Enquire</a></div>' +
       '<div class="footer-col"><h4>Competition</h4>' +
-        '<a href="competition.html">Annual Competition</a><a href="athletes.html">Athletes</a><a href="gallery.html">Gallery &amp; Media</a><a href="projects.html">Projects &amp; Productions</a></div>' +
+        '<a href="march-mini-2027.html">USA Nationals 2027</a><a href="may-open-2027.html">Depth Games · May 2027</a><a href="june-2027.html">June 2027 · CMAS</a><a href="competition.html#past">Results &amp; past events</a></div>' +
       '<div class="footer-col"><h4>Visit</h4>' +
-        '<a href="dominica.html">Discover Dominica</a><a href="dominica.html#travel">Travel &amp; Logistics</a><a href="plan-your-trip.html">Plan Your Trip</a><a href="faq.html">FAQ</a><a href="about.html">About Us</a><a href="mailto:' + MAIL + '">Book / Contact</a><a href="terms.html">Terms &amp; Refunds</a><a href="privacy.html">Privacy</a></div>' +
+        '<a href="plan-your-trip.html">Plan Your Trip</a><a href="plan-your-trip.html#dominica">Discover Dominica</a><a href="faq.html">FAQ</a><a href="about.html">About Us</a><a href="about.html#team">Team &amp; athletes</a><a href="projects.html">Projects</a><a href="gallery.html">Gallery</a><a href="mailto:' + MAIL + '">Book / Contact</a><a href="terms.html">Terms &amp; Refunds</a><a href="privacy.html">Privacy</a></div>' +
     '</div>' +
     '<div class="footer-bottom">' +
       '<span>© 2026 Blue Element Freediving · Soufrière, Dominica · <a href="mailto:' + MAIL + '" style="color:var(--be-surface-teal);">' + MAIL + '</a> · <a href="terms.html" style="color:var(--be-surface-teal);">Terms &amp; refunds</a> · <a href="privacy.html" style="color:var(--be-surface-teal);">Privacy</a></span>' +

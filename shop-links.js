@@ -20,6 +20,7 @@ window.STRIPE_LINKS = {
   'retreat-matt-hill': 'https://buy.stripe.com/00w8wO8d17UR25GcRgdby0d',
   'comp-mar-aida': 'https://book.stripe.com/5kQ6oG9h5grn6lWg3sdby02',
   'comp-mar-cmas': 'https://book.stripe.com/00w9ASeBpfnj11C7wWdby0l', // CMAS USA Nationals with Blue Element – Entry, $600, created 9 Dec 2026
+  'comp-mar-ot': 'https://buy.stripe.com/fZudR8al90sp11CaJ8dby0n', // USA Nationals with Blue Element – Official Training, $250 per athlete (link made 18 Dec 2026; on the site from 26 Dec, Harry's 'add')
   // 'pkg-mar-*' (USA Nationals entry + training packages) dropped 11 Dec 2026, Harry: "no bundles". Training is booked separately.
   // 'comp-may-open' removed 8 Dec 2026: May Open becomes an 8-day event, entry fee TBD; the $850 Stripe link is deactivated.
   'train-auto-day': 'https://buy.stripe.com/4gM9AS8d15MJaCceZodby0g',

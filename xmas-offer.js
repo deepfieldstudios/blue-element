@@ -38,9 +38,14 @@
     '.dk-offer__shop{border:1px solid rgba(4,79,125,.32);background:transparent;color:var(--be-ocean-blue,#044f7d);font-size:12px;letter-spacing:.15em;text-transform:uppercase;padding:13px 18px}',
     '.dk-offer__shop:hover{background:rgba(4,79,125,.06);transform:translateY(-1px)}',
     '.dk-offer :focus-visible{outline:2px solid var(--be-surface-teal,#2a93a8);outline-offset:3px}',
-    '@media (max-width:560px){.dk-offer{left:12px;right:12px;bottom:12px;width:auto;max-width:none;padding:22px 20px 20px}',
-    '.dk-offer__title{font-size:22px}.dk-offer__row{flex-wrap:nowrap}.dk-offer__code,.dk-offer__shop{flex:1 1 auto}',
-    '.has-wa-float .dk-offer{bottom:calc(80px + env(safe-area-inset-bottom,0px))}}',
+    '.dk-offer__line{display:none;margin:0;font-weight:700;font-size:15px;line-height:1.2;color:var(--be-deep,#033c62)}',
+    '.dk-offer__line em{font-style:normal;color:var(--be-teal,#207d92)}',
+    /* Phones (Harry, 25 Dec 2026 review): a one-line bar above the WhatsApp button, shown only after the visitor has scrolled, so it never covers the hero buttons */
+    '@media (max-width:560px){.dk-offer{left:12px;right:12px;bottom:12px;width:auto;max-width:none;padding:8px 46px 8px 14px;display:flex;align-items:center;gap:10px;border-radius:999px}',
+    '.dk-offer__head,.dk-offer__body,.dk-offer__shop{display:none}.dk-offer__line{display:block;flex:1 1 auto}',
+    '.dk-offer__row{flex:none;flex-wrap:nowrap}.dk-offer__code{padding:11px 16px;font-size:15px;min-height:44px}',
+    '.dk-offer__close{top:50%;right:4px;margin-top:-22px;width:44px;height:44px}',
+    '.has-wa-float .dk-offer{bottom:calc(84px + env(safe-area-inset-bottom,0px))}}',
     '@media (prefers-reduced-motion:reduce){.dk-offer{transition:none}}'
   ].join('');
 
@@ -56,6 +61,7 @@
     box.setAttribute('aria-labelledby', 'dk-offer-title');
     box.innerHTML =
       '<button class="dk-offer__close" type="button" aria-label="Close">&times;</button>' +
+      '<p class="dk-offer__line">30% off <em>at Double K</em></p>' +
       '<div class="dk-offer__head">' +
         '<img class="dk-offer__logo" src="assets/logo/partners/double-k.png" alt="Double K" width="109" height="128">' +
         '<div><p class="dk-offer__eyebrow">Christmas offer</p>' +
@@ -101,11 +107,12 @@
     window.removeEventListener('scroll', onScroll);
     build();
   }
-  function onScroll() { if (window.scrollY > window.innerHeight * 0.6) show(); }
+  var PHONE = window.matchMedia && matchMedia('(max-width:560px)').matches;
+  function onScroll() { if (window.scrollY > window.innerHeight * (PHONE ? 1.6 : 0.6)) show(); }
   function start() {
     if (force) return show();
     window.addEventListener('scroll', onScroll, { passive: true });
-    setTimeout(show, 15000);
+    if (!PHONE) setTimeout(show, 15000); // phones: scroll only, never a timer over the hero
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
