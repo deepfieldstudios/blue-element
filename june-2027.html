@@ -47,6 +47,7 @@
   .jn-day.rest{background:transparent;border-style:dashed;}
   .jn-day.rest u{color:rgba(178,207,216,.55);}
   .jn-day.rest b{color:rgba(178,207,216,.6);}
+  .jn-day.open{background:transparent;border-color:rgba(178,207,216,.55);}
   .jn-day.key{background:#fff;border-color:#fff;}
   .jn-day.key u{color:var(--be-ocean-blue);} .jn-day.key .wd,.jn-day.key b{color:var(--be-teal);}
   .jn-day.key2{outline:2px solid #fff;outline-offset:3px;}
@@ -54,7 +55,7 @@
   .jn-legend{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:22px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--be-sky-blue);}
   .jn-legend span{display:inline-flex;align-items:center;gap:9px;}
   .jn-legend .sw{width:14px;height:14px;border-radius:4px;display:inline-block;}
-  .jn-legend .sw.comp{background:var(--be-teal);} .jn-legend .sw.rest{border:1px dashed rgba(178,207,216,.7);} .jn-legend .sw.key{background:#fff;}
+  .jn-legend .sw.comp{background:var(--be-teal);} .jn-legend .sw.rest{border:1px dashed rgba(178,207,216,.7);} .jn-legend .sw.open{border:1px solid rgba(178,207,216,.7);} .jn-legend .sw.key{background:#fff;}
   @media(max-width:760px){.jn-itin{grid-template-columns:repeat(5,minmax(0,1fr));} #heroImg{object-position:47% 45% !important;}}
   /* Register-interest form (June page only); field styles come from .ci-field in site.css */
   .jn-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(16px,2.4vw,26px);margin-top:clamp(30px,4vw,48px);align-items:start;}
@@ -163,9 +164,11 @@
       <div class="split-body reveal d1">
         <p class="eyebrow on-dark">June 5–14 · 2027</p>
         <h2 class="display" style="color:#fff;">The competition.</h2>
-        <p class="lead" style="color:var(--be-sky-blue);">Blue Element and DARS bring a CMAS depth competition to Soufrière Bay: six competition days on the counter-ballasted platform, two days on and one day off. All four CMAS depth disciplines are open, and you choose your discipline each day. We have applied to CMAS for World Record status and will confirm it here as soon as CMAS does.</p>
+        <p class="lead" style="color:var(--be-sky-blue);">Blue Element and DARS bring a CMAS depth competition to Soufrière Bay: six competition days on the counter-ballasted platform, with three days on, one rest day and three days on. All four CMAS depth disciplines are open, and you choose your discipline each day. We have applied to CMAS for World Record status and will confirm it here as soon as CMAS does.</p>
         <ul class="dot-list">
-          <li>Six competition days, two on and one off</li>
+          <li>Six competition days: three on, one rest day, three on</li>
+          <li>Two days of official training, 6 and 7 June, included in the entry</li>
+          <li>Limited to 20 athletes</li>
           <li>CWT, CWTB, CNF and FIM: choose any discipline each day</li>
           <li>CMAS World Record status applied for</li>
           <li>The full counter-ballasted competition platform in Soufrière Bay</li>
@@ -183,7 +186,7 @@
        alt="An athlete at the surface by the competition line, with Scotts Head behind" />
   <div class="scrim"></div>
   <div class="ev-band-in reveal">
-    <h2>Six days.<br />Any discipline.<br />Two on, one off.</h2>
+    <h2>Six days.<br />Any discipline.<br />One rest day.</h2>
     <div class="rule"></div>
     <p>CMAS · World Record status applied for · Soufrière Bay</p>
   </div>
@@ -195,7 +198,7 @@
     <div class="section-head reveal">
       <p class="eyebrow">Register interest</p>
       <h2 class="display">5–14 June 2027.</h2>
-      <p class="lead">Registration is Saturday 5 June; the first competition day is Monday 7 June. <strong>Entry $1,200 USD.</strong> Register your interest now; we&rsquo;ll send payment details once CMAS confirms the event.</p>
+      <p class="lead">Registration is Saturday 5 June; the first competition day is Tuesday 8 June. <strong>Entry $1,200 USD.</strong> Register your interest now; we&rsquo;ll send payment details once CMAS confirms the event.</p>
     </div>
     <!-- June entry (Harry, 12 Dec 2026): register interest until the CMAS Board approves; then a $1,200 Stripe link.
          CMAS Cat C (Olga, 9 Dec), responsible federation USFF, Seniors + Masters M1–M3, CMAS Portal registration closes 22 May 2027. -->
@@ -205,7 +208,7 @@
         <img class="tier-logo" src="assets/logo/agencies/cmas.svg" width="439" height="502" alt="CMAS, World Underwater Federation" decoding="async" />
         <p class="lbl" style="flex:none;">CMAS · Category C · World Record status applied for</p>
         <p class="amt" style="flex:none;">$1,200<u>USD</u></p>
-        <p>Six competition days, any depth discipline on any day: CWT, CWTB, CNF or FIM. Seniors and Masters (M1, M2, M3) ranked separately. The CMAS competition fee is separate and paid on the CMAS Portal, where registration closes 22 May 2027.</p>
+        <p>Six competition days plus two days of official training (6 and 7 June). Any depth discipline on any day: CWT, CWTB, CNF or FIM. Seniors and Masters (M1, M2, M3) ranked separately. Limited to 20 athletes. The CMAS competition fee is separate and paid on the CMAS Portal, where registration closes 22 May 2027.</p>
         <p style="flex:none;margin-top:10px;"><strong>No payment yet.</strong> Register your interest and we&rsquo;ll email you the payment link as soon as CMAS confirms the event.</p>
       </div>
     </div>
@@ -271,7 +274,7 @@
       <div class="row" role="row"><div class="cell" role="rowheader"><span class="t">Level</span></div><div class="cell" role="cell">AIDA&nbsp;3 or equivalent, about 30&nbsp;m</div><div class="cell" role="cell">No upper limit: we regularly support divers past 90&nbsp;m</div></div>
       <div class="row book" role="row"><div class="cell" role="rowheader"><span class="t">Book</span></div><div class="cell" role="cell"><div class="cmp-btns"><a class="btn btn-teal btn-sm shop-buy" data-buy="train-auto-week" data-fallback="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20%E2%80%94%20CMAS%20June%202027" href="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20%E2%80%94%20CMAS%20June%202027"><span class="buy-label">Week</span></a><a class="btn btn-teal btn-sm shop-buy" data-buy="train-auto-month" data-fallback="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20%E2%80%94%20CMAS%20June%202027" href="mailto:blueelementfreediving@gmail.com?subject=Autonomous%20training%20%E2%80%94%20CMAS%20June%202027"><span class="buy-label">Month</span></a></div></div><div class="cell" role="cell"><div class="cmp-btns"><a class="btn btn-teal btn-sm shop-buy" data-buy="train-elite-week" data-fallback="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20%E2%80%94%20CMAS%20June%202027" href="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20%E2%80%94%20CMAS%20June%202027"><span class="buy-label">Week</span></a><a class="btn btn-teal btn-sm shop-buy" data-buy="train-elite-month" data-fallback="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20%E2%80%94%20CMAS%20June%202027" href="mailto:blueelementfreediving@gmail.com?subject=Elite%20support%20%E2%80%94%20CMAS%20June%202027"><span class="buy-label">Month</span></a></div></div></div>
     </div>
-    <p class="reveal d2" style="margin-top:16px;font-size:13px;color:var(--be-text-soft);">Training is paid separately from your $1,200 entry. Not sure which level suits you? <a href="mailto:blueelementfreediving@gmail.com?subject=CMAS%20June%202027%20%E2%80%94%20training" style="color:var(--be-teal);">Email us</a>.</p>
+    <p class="reveal d2" style="margin-top:16px;font-size:13px;color:var(--be-text-soft);">Training in the weeks before is paid separately from your $1,200 entry; the official training on 6 and 7 June is included. Not sure which level suits you? <a href="mailto:blueelementfreediving@gmail.com?subject=CMAS%20June%202027%20%E2%80%94%20training" style="color:var(--be-teal);">Email us</a>.</p>
   </div>
 </section>
 
@@ -280,21 +283,21 @@
   <div class="container">
     <div class="section-head reveal">
       <p class="eyebrow on-dark">Itinerary</p>
-      <h2 class="display" style="color:#fff;">Six dives. Two on, one off.</h2>
+      <h2 class="display" style="color:#fff;">Six dives. Three on, one off, three on.</h2>
     </div>
     <div class="jn-itin reveal d1" role="list" aria-label="June 2027 schedule">
       <div class="jn-day key"><span class="wd">Sat</span><u>5</u><b>Registration</b></div>
-      <div class="jn-day rest"><span class="wd">Sun</span><u>6</u><b>Rest</b></div>
-      <div class="jn-day comp"><span class="wd">Mon</span><u>7</u><b>Day 1</b></div>
-      <div class="jn-day comp"><span class="wd">Tue</span><u>8</u><b>Day 2</b></div>
-      <div class="jn-day rest"><span class="wd">Wed</span><u>9</u><b>Rest</b></div>
+      <div class="jn-day open"><span class="wd">Sun</span><u>6</u><b>Training</b></div>
+      <div class="jn-day open"><span class="wd">Mon</span><u>7</u><b>Training</b></div>
+      <div class="jn-day comp"><span class="wd">Tue</span><u>8</u><b>Day 1</b></div>
+      <div class="jn-day comp"><span class="wd">Wed</span><u>9</u><b>Day 2</b></div>
       <div class="jn-day comp"><span class="wd">Thu</span><u>10</u><b>Day 3</b></div>
-      <div class="jn-day comp"><span class="wd">Fri</span><u>11</u><b>Day 4</b></div>
-      <div class="jn-day rest"><span class="wd">Sat</span><u>12</u><b>Rest</b></div>
+      <div class="jn-day rest"><span class="wd">Fri</span><u>11</u><b>Rest</b></div>
+      <div class="jn-day comp"><span class="wd">Sat</span><u>12</u><b>Day 4</b></div>
       <div class="jn-day comp"><span class="wd">Sun</span><u>13</u><b>Day 5</b></div>
       <div class="jn-day comp key2"><span class="wd">Mon</span><u>14</u><b>Day 6 · closing</b></div>
     </div>
-    <div class="jn-legend reveal d2"><span><i class="sw comp"></i>Competition day</span><span><i class="sw rest"></i>Rest day</span><span><i class="sw key"></i>Registration</span></div>
+    <div class="jn-legend reveal d2"><span><i class="sw comp"></i>Competition day</span><span><i class="sw rest"></i>Rest day</span><span><i class="sw open"></i>Official training</span><span><i class="sw key"></i>Registration</span></div>
   </div>
 </section>
 
