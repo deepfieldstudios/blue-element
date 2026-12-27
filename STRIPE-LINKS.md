@@ -167,7 +167,9 @@ Written down because several changes silently failed the first time:
 
 ---
 
-## Quantity selectors — agreed 11 Sep, not yet applied
+## Quantity selectors — agreed 11 Sep, APPLIED 27 Dec 2026 (Harry: "qty option on all")
+
+Done in the dashboard on 27 Dec 2026: minimum 1 everywhere; max 4 on the six course links and the Nov training link; max 99 on the March entries, Official Training, No Limits, EQ Clinic, private coaching and all six training links. NOT done: the March full-price camp link (it has "Limit the number of payments" = 16, and Stripe greys out quantity when a payment limit is set), the March deposit link (left at 1: the Worker's deposit flow likely assumes one), and the deactivated Nov, May Open and Dec camp links.
 
 Every link gets "Let customers adjust quantity" turned on. Two settings only:
 
