@@ -768,6 +768,9 @@ html.anim .reveal.d1 { transition-delay: .08s; } html.anim .reveal.d2 { transiti
 .team-card .tc-body p { color: var(--be-text-soft); font-size: 14.5px; line-height: 1.6; margin-top: 12px; }
 .team-card .tc-tags { margin-top: auto; padding-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
 .team-card .tc-tags .badge { background: var(--be-sky-50); color: var(--be-ocean-blue); }
+/* crew + athlete cards use the same pale-blue pills (28 Dec 2026: they were plain text) */
+.crew-card .tc-tags { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.crew-card .tc-tags .badge { background: var(--be-sky-50); color: var(--be-ocean-blue); }
 
 /* ---------- gallery (filterable) ---------- */
 .gal-filter { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; margin-bottom: clamp(28px, 3vw, 44px); }
