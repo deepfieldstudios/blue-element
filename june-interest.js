@@ -4,8 +4,8 @@
    Posts name, email, country, disciplines and best depth to the
    be-new-diver Worker's /api/enquiry, like the enquire page (11 Dec 2026,
    was FormSubmit): Turnstile bot check (guard.js), then the team inbox,
-   plus the automatic reply to the visitor (its text is in the Worker,
-   src/enquiry.js). No payment.
+   plus the welcome email to the visitor with the info pack (29 Dec 2026;
+   its text is in the Worker, src/june.js). No payment.
    If the post fails, the visitor gets a mailto link with their answers
    already written in, so nothing is lost.
    ============================================================ */
@@ -61,7 +61,7 @@
       event: 'Blue Element × DARS · CMAS · 5–14 June 2027',
       page: location.href.split('#')[0],
       _subject: SUBJECT + ': ' + name, _replyto: email,
-      // The Worker sends the visitor the automatic reply (9 Dec 2026 text, src/enquiry.js JUNE_REPLY).
+      // The Worker records them and sends the welcome email with the info pack (src/june.js, 29 Dec 2026).
       form: 'june-2027'
     };
     send.disabled = true;
