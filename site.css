@@ -203,16 +203,21 @@ h1, h2, h3, h4, p { margin: 0; }
 /* ============================================================
    HERO
    ============================================================ */
-.hero { position: relative; min-height: 100svh; display: flex; align-items: center;
+/* The headline and the event boxes + buttons sit in one column (31 Dec 2026). They were
+   positioned separately (headline centred, buttons pinned to the bottom), so on phones the
+   buttons ran over "No Depth Limit." Now the headline centres in the space above the
+   buttons, a gap is guaranteed, and the hero grows taller instead of overlapping. */
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column;
+  padding-top: var(--header-h); padding-bottom: clamp(104px, 13vh, 148px);
   overflow: hidden; color: #fff; background: var(--be-abyss); }
 .hero-media { position: absolute; inset: 0; z-index: 0; }
 .hero-media img { width: 100%; height: 116%; object-fit: cover; object-position: center 66%; will-change: transform; }
 .hero-media::after { content: ""; position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(2,27,46,.58) 0%, rgba(2,27,46,.3) 20%, rgba(2,27,46,.04) 44%, rgba(2,27,46,.06) 62%, rgba(2,27,46,.72) 100%); }
-.hero-inner { position: relative; z-index: 2; width: 100%; padding-block: var(--header-h); transform: translateY(-16vh); }
+.hero-inner { position: relative; z-index: 2; width: 100%; flex: 1 0 auto; display: grid; align-content: center; padding-block: 20px max(24px, 15vh - 60px); }
 .hero-head { width: max-content; max-width: 100%; margin-inline: auto; text-align: center; }
 .hero-head .eyebrow::after { content: ""; width: 26px; height: 2px; background: currentColor; border-radius: 2px; flex: none; }
-.hero-ctas-wrap { position: absolute; left: 0; right: 0; bottom: clamp(92px, 13vh, 148px); z-index: 2; }
+.hero-ctas-wrap { position: relative; width: 100%; margin-top: 16px; z-index: 2; }
 .hero .eyebrow { color: var(--be-sky-blue); text-shadow: 0 1px 14px rgba(2,27,46,.6); }
 .hero h1 { font-size: clamp(34px, 6.1vw, 94px); letter-spacing: .06em; text-shadow: 0 2px 22px rgba(2,27,46,.55); }
 .hero h1 .b1, .hero h1 .b2 { color: rgba(255,255,255,.85); display: inline; }
