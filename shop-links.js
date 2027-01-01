@@ -10,6 +10,7 @@ window.STRIPE_LINKS = {
   'course-freediver': 'https://buy.stripe.com/8x23cueBp1wt39K04udby05',
   'course-advanced': 'https://buy.stripe.com/eVqcN48d10sp4dOaJ8dby06',
   'course-master': 'https://buy.stripe.com/fZuaEW2SHb735hS6sSdby07',
+  'course-cnf': 'https://buy.stripe.com/cNi5kC50Pfnjh0A6sSdby0t', // CNF Course with Harry McCahill, $600, 3 days (created 1 Jan 2027)
   'course-vb-safety': 'https://buy.stripe.com/8x2fZgeBp2Ax6lW8B0dby08',
   'course-nolimits': 'https://buy.stripe.com/aFacN4gJx4IF8u4eZodby09',
   'course-instructor': 'https://buy.stripe.com/cNi8wO78XdfbfWw8B0dby0a',

@@ -67,6 +67,7 @@ These fifteen are live and working. Listed so nothing gets duplicated.
 | `course-freediver` | Freediver (AIDA 2 / Wave 1) | $450 |
 | `course-advanced` | Advanced Freediver (AIDA 3 / Wave 2) | $525 |
 | `course-master` | Master Freediver (AIDA 4 / Wave 3) | $650 |
+| `course-cnf` | CNF Course with Harry McCahill (plink_1Ut6MkBz5w4gBnPUnHNmg2t3, created 1 Jan 2027 as a copy of the Safety link's settings: names, "How did you hear", promo codes on, qty 1–4, redirect to thank-you.html) | $600 |
 | `course-vb-safety` | Vertical Blue Safety Course | $450 |
 | `course-nolimits` | No Limits Session | $150 |
 | `course-instructor` | AIDA Instructor Course | $1500 |
@@ -225,6 +226,7 @@ competition pages show their athlete count in the hero, November does not.
 | Code | Coupon | Applies to | Limit | Created |
 |---|---|---|---|---|
 | `AIDA150` | "AIDA 2 course: $300 (was $450)", US$150 off once | Freediver course at Blue Element ($450) only | 1 use in total | 6 Dec 2026, checked on live checkout: US$450 → US$300 |
+| (rolls weekly, not written here: this file is public on the site) | `train-month-20` "Monthly training - 20% off", 20% off once | Autonomous Platform Access — Monthly ($375 → $300) only | a new code each week, expiring Sunday 23:59 AST | 1 Jan 2027, checked on live checkout: US$375 → US$300 |
 
-Payment links need "Allow promotion codes" on for a code to work; `course-freediver` has it.
+Payment links need "Allow promotion codes" on for a code to work; `course-freediver`, private coaching (31 Dec) and `train-auto-month` (1 Jan 2027) have it.
 A USD amount-off coupon still works under Adaptive Pricing (the EC$ total converts too).

@@ -642,6 +642,20 @@ html.anim .reveal.d1 { transition-delay: .08s; } html.anim .reveal.d2 { transiti
 .card-body .price { font-family: var(--be-font-impact); font-stretch: var(--be-width-impact); font-weight: var(--be-w-impact); font-size: 26px; color: var(--be-ocean-blue); line-height: 1; }
 .card-body .price small { display: block; font-family: var(--be-font-body); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--be-text-soft); font-weight: 600; margin-top: 5px; }
 
+/* Full-row feature card inside a .cards grid (1 Jan 2027: CNF course with Harry McCahill, courses.html).
+   Spans every column; photo left, text right; stacks on phones. */
+.card.card-wide { grid-column: 1 / -1; flex-direction: row; }
+.card.card-wide .card-media { flex: 0 0 40%; aspect-ratio: auto; min-height: 340px; }
+.card.card-wide .card-media img { position: absolute; inset: 0; }
+.card.card-wide .card-body { justify-content: center; padding: clamp(24px, 3.2vw, 48px); }
+.card.card-wide .card-body h3 { font-size: clamp(24px, 2.4vw, 32px); }
+.card.card-wide .card-body p { font-size: 15.5px; max-width: 62ch; }
+.card.card-wide .card-foot { margin-top: 8px; justify-content: flex-start; gap: 28px; }
+@media (max-width: 560px) {
+  .card.card-wide { flex-direction: column; }
+  .card.card-wide .card-media { flex: none; aspect-ratio: 4 / 3; min-height: 0; }
+}
+
 /* dark card variant */
 .card.dark { background: var(--be-steel-navy); border-color: var(--be-border); color: #fff; }
 .card.dark h3 { color: #fff; }
