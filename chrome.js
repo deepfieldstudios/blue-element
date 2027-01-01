@@ -33,7 +33,7 @@
   //      fixture"); seasonal visuals only (dk-offer.js). Was the Christmas card of 25 Dec 2026. ----
   var DK_SKIP = ['book', 'enquire', 'athlete-info', 'headshot', 'new-diver', 'staff', 'onboarding', 'thankyou'];
   if (DK_SKIP.indexOf(current) === -1) {
-    var xo = document.createElement('script'); xo.src = 'dk-offer.js?v=20270101'; xo.defer = true; document.head.appendChild(xo);
+    var xo = document.createElement('script'); xo.src = 'dk-offer.js?v=20270101b'; xo.defer = true; document.head.appendChild(xo);
   }
 
   var LOGO = 'assets/logo/be_logo_darkblue_white.png';

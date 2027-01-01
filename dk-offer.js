@@ -1,7 +1,8 @@
 /* Blue Element site: Double K partner offer. A permanent fixture (Harry, 1 Jan 2027: "I want the double K
    discount thing back on the website forever"). Started as the Christmas card of 25 Dec 2026 (xmas-offer.js).
    Small, dismissible card, not a blocking modal. Loaded from chrome.js on every page except booking and form pages.
-   - Shows once the visitor scrolls past the first screen (or after 15 s on desktop), so it never covers the hero.
+   - Shows about 3 s after the page opens (4 s on phones), or sooner if the visitor scrolls. Harry, 1 Jan 2027: "I dont see
+     the discount double k thing on the site" (it used to wait 15 s, or 1.6 screens of scrolling on phones).
    - Seasonal visuals only, the words never change. Season is worked out in Dominica time. Each season has a
      photo banner (assets/media/dk/<season>.jpg, 8–22 KB, only the current one loads) and moving particles:
        winter  (Dec–Feb)  snow: near flakes big and soft, far flakes small and sharp, drifting side to side
@@ -212,7 +213,9 @@
     box.querySelector('.dk-offer__close').addEventListener('click', close);
     document.addEventListener('keydown', onKey);
 
-    requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('is-in'); }); });
+    var fadeIn = function () { box.classList.add('is-in'); };
+    requestAnimationFrame(function () { requestAnimationFrame(fadeIn); });
+    setTimeout(fadeIn, 120); // in case animation frames are paused
   }
 
   var shown = false;
@@ -222,11 +225,11 @@
     build();
   }
   var PHONE = window.matchMedia && matchMedia('(max-width:560px)').matches;
-  function onScroll() { if (window.scrollY > window.innerHeight * (PHONE ? 1.6 : 0.6)) show(); }
+  function onScroll() { if (window.scrollY > window.innerHeight * 0.35) show(); }
   function start() {
     if (force) return show();
     window.addEventListener('scroll', onScroll, { passive: true });
-    if (!PHONE) setTimeout(show, 15000); // phones: scroll only, never a timer over the hero
+    setTimeout(show, PHONE ? 4000 : 3000);
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
