@@ -29,10 +29,11 @@
     document.head.appendChild(cfb);
   }
 
-  // ---- Double K Christmas offer (Harry, 25 Dec 2026): corner card with Harry's code, off after 6 Jan 2027 ----
-  var XMAS_SKIP = ['book', 'enquire', 'athlete-info', 'headshot', 'new-diver', 'staff', 'onboarding', 'thankyou'];
-  if (XMAS_SKIP.indexOf(current) === -1 && Date.now() < Date.parse('2027-01-07T04:00:00Z')) {
-    var xo = document.createElement('script'); xo.src = 'xmas-offer.js?v=20261226'; xo.defer = true; document.head.appendChild(xo);
+  // ---- Double K partner offer: corner card with Harry's code. Permanent since 1 Jan 2027 (Harry: "a permanent
+  //      fixture"); seasonal visuals only (dk-offer.js). Was the Christmas card of 25 Dec 2026. ----
+  var DK_SKIP = ['book', 'enquire', 'athlete-info', 'headshot', 'new-diver', 'staff', 'onboarding', 'thankyou'];
+  if (DK_SKIP.indexOf(current) === -1) {
+    var xo = document.createElement('script'); xo.src = 'dk-offer.js?v=20270101'; xo.defer = true; document.head.appendChild(xo);
   }
 
   var LOGO = 'assets/logo/be_logo_darkblue_white.png';
